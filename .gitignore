@@ -1,0 +1,8 @@
+# Bảo mật tuyệt đối: Chặn toàn bộ mọi file mặc định, không đưa tài liệu/tài chính/ảnh/PDF/quy hoạch phụ lên GitHub
+*
+
+# Chỉ cho phép duy nhất cấu hình và mã nguồn 3 tab chính (3D, 2D, 3D Thực Tế)
+!.gitignore
+!index.html
+!2d.html
+!3d-thuc-te.html
