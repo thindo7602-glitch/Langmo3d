@@ -4558,10 +4558,28 @@
 
         <div class="divider"></div>
 
-        <!-- MẶT BẰNG CHUẨN 2D CAD -->
-        <select id="presetSelect" class="preset-select" style="display:none;" onchange="loadPreset(this.value)">
-          <option value="preset2026_pdf" selected>★ Mẫu Chuẩn 34 Mộ (7.35m × 11.00m)</option>
-        </select>
+        <!-- CHỌN MẪU QUY HOẠCH NHANH -->
+        <div style="display:flex; align-items:center; gap:2px;">
+          <span style="font-size:10px; font-weight:700; color:var(--text-muted); white-space:nowrap;">Mẫu:</span>
+          <select id="presetSelect" class="preset-select" style="max-width:210px;" onchange="loadPreset(this.value)">
+            <option value="preset2026_pdf" selected>★ Mẫu Chuẩn 34 Mộ (Lòng 6.8m - Móng 90×127/180)</option>
+            <option value="preset735">★ Mẫu Chuẩn: 34 Ngôi Mộ (7.35m × 11.00m)</option>
+            <option value="rowReserve17">Mẫu Tối Ưu: 28 Mộ (7.0x11m)</option>
+            <option value="grand32">Mẫu Đại Gia Tộc: 32 Mộ (7.5x12m)</option>
+            <option value="standard28">Mẫu Chuẩn Bản Vẽ (28 Mộ)</option>
+            <option value="spacious22">Mẫu Thông Thoáng: 22 Mộ (6.5x10.5m)</option>
+            <option value="medium20">Mẫu Vừa Vặn: 20 Mộ (6x10m)</option>
+            <option value="compact16">Mẫu Nhỏ Gọn: 16 Mộ (5.5x9m)</option>
+            <option value="contractCurrent">Mẫu Hiện Trạng (3 Mộ Nổi)</option>
+            <option value="blank">Mẫu Trống (Tự Do)</option>
+          </select>
+        </div>
+
+        <!-- TÙY BIẾN ĐẤT & MỘ -->
+        <button class="btn btn-amber" onclick="openPresetGeneratorModal()"
+          title="Bộ công cụ sinh mặt bằng linh hoạt theo kích thước đất và mộ tùy ý">
+          📐 Tùy Biến
+        </button>
 
         <!-- NÚT CHUYỂN CHẾ ĐỘ MẶT BẰNG MÓNG THI CÔNG -->
         <button class="btn" id="btnHeaderFoundationMode" onclick="toggleFoundationPlanMode()"
@@ -4569,6 +4587,13 @@
           style="font-weight:700; padding:3.5px 10px;">
           🏗️ Móng Thi Công
         </button>
+
+        <!-- NÚT MỞ ĐỒ HỌA 3D TƯƠNG TÁC -->
+        <a href="./index.html" class="btn" id="btnHeader3DView"
+          title="Mở không gian Đồ Họa 3D Tương Tác: Khám phá toàn cảnh 360°, đi dạo thực tế ảo và kiểm tra các lớp móng, đá, phong thủy"
+          style="font-weight:800; background:linear-gradient(135deg, #059669, #10b981); color:#ffffff; border:1px solid #34d399; box-shadow:0 0 14px rgba(16,185,129,0.45); padding:3.5px 10px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+          <span>🏛️</span> Đồ Họa 3D
+        </a>
 
         <!-- CHỌN GIAO DIỆN -->
         <select id="themeSelect" class="theme-select" style="max-width:98px;" onchange="changeTheme(this.value)"
@@ -4597,6 +4622,7 @@
 
         <div class="divider"></div>
 
+        <!-- DỰ TOÁN KHỐI LƯỢNG -->
         <!-- BẬT/TẮT NHÃN CHỮ TRÊN BẢN VẼ (MẶC ĐỊNH ẨN, NHẤN VÀO MỘ MỚI HIỆN NHÃN) -->
         <button class="btn" id="btnToggleAllLabels" onclick="toggleAllLabels()"
           title="Mặc định ẩn nhãn chữ trên các ngôi mộ. Nhấp vào đây để bật/tắt toàn bộ nhãn, hoặc nhấp vào từng ngôi mộ để xem nhãn của mộ đó."
@@ -4631,7 +4657,10 @@
           title="Bảng tra cứu tọa độ định vị chi tiết 34 ngôi mộ" style="font-weight:700;">
           🎯 Tọa Độ CAD
         </button>
-        
+        <button class="btn btn-amber" onclick="openQuantitiesModal()"
+          title="Bảng thống kê khối lượng & dự toán toàn khu">
+          📊 Khối Lượng
+        </button>
 
         <!-- KIỂM TRA CAD -->
         <button class="btn" onclick="runCADRuleCheck()" title="Quét kiểm tra quy chuẩn và cảnh báo xung đột">
@@ -4670,7 +4699,10 @@
           ⚡ Khoa Học
         </button>
 
-        
+        <!-- TRUNG TÂM XUẤT HỒ SƠ & BẢN VẼ CHUYÊN NGHIỆP -->
+        <button class="btn btn-emerald" onclick="openExportHubModal()" title="Xuất PDF / Excel / Word">
+          📤 Xuất
+        </button>
 
         <div class="divider"></div>
         <button class="btn" id="btnCanvasFocus" onclick="toggleCanvasFocusMode()"
@@ -4703,7 +4735,10 @@
             style="flex:1; justify-content:center; padding:5px 4px; font-size:10.5px;" title="Lưu dự án (Ctrl+S)">
             💾 Lưu Dự Án (Ctrl+S)
           </button>
-          
+          <button class="btn btn-emerald" onclick="openExportHubModal()" style="padding:5px 7px; font-size:10.5px;"
+            title="Xuất PDF, Excel, Word">
+            📤 Xuất
+          </button>
         </div>
 
         <div class="sidebar-tabs">
@@ -5428,10 +5463,11 @@
               <line x1="490" y1="0" x2="490" y2="71" stroke="#334155" stroke-width="1.5" />
               <line x1="750" y1="24" x2="750" y2="71" stroke="#334155" stroke-width="1" />
 
-              <!-- Cột trái: Tên bản vẽ kỹ thuật cơ bản -->
+              <!-- Cột trái: Tên dự án & Thiết kế: Thìn Đỗ -->
               <text id="titleBlockProjName" x="12" y="16" fill="#f8fafc" font-size="10.5" font-weight="900"
-                letter-spacing="0.3">QUY HOẠCH LĂNG MỘ ĐÁ (7.35m × 11.00m) KIẾN TRÚC PHONG THỦY</text>
-              <text x="12" y="40" fill="#38bdf8" font-size="10" font-weight="800">BẢN VẼ KỸ THUẬT 2D CAD • THÔNG SỐ CƠ BẢN</text>
+                letter-spacing="0.3">DỰ ÁN: QUY HOẠCH LĂNG MỘ ĐÁ GIA TỘC (7.35x11m) KIẾN TRÚC PHONG THỦY</text>
+              <text x="12" y="40" fill="#38bdf8" font-size="10" font-weight="800">THIẾT KẾ: THÌN ĐỖ - ĐIỆN THOẠI:
+                0888819957</text>
               <text x="12" y="62" fill="#fbbf24" font-size="9.5" font-weight="700">ĐỊA ĐIỂM: KHUÔN VIÊN ĐÁ TỰ NHIÊN
                 NGUYÊN KHỐI • PHONG THỦY ÂM TRẠCH</text>
 
@@ -5473,7 +5509,7 @@
             <span id="hudGraveClearance" style="color:#fbbf24; font-family:'Consolas',monospace;">—</span>
           </div>
           <div style="color:#34d399; font-weight:700;">
-            CAD 1:50 • Lỗ Ban 38.8cm
+            Thìn Đỗ: 0888819957 | CAD 1:50 • Lỗ Ban 38.8cm
           </div>
         </div>
       </div>
@@ -5536,7 +5572,14 @@
             Đổi Kiểu
           </button>
 
-          
+          <button class="action-btn btn-amber" onclick="openPresetGeneratorModal()"
+            title="Mở bộ tùy chọn linh hoạt kích thước đất và kích thước mộ">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+            </svg>
+            Sinh Mẫu
+          </button>
         </div>
 
         <!-- D-PAD ĐIỀU KHIỂN DỊCH CHUYỂN TỪNG CENTIMET -->
@@ -5661,6 +5704,388 @@
         </div>
       </div>
     </div>
+    <!-- MODAL BỘ SINH MẪU ĐẤT & MỘ LINH HOẠT TỰ ĐỘNG (PRESET GENERATOR)     -->
+    <!-- =================================================================== -->
+    <div class="modal-overlay" id="modalPresetGenerator">
+      <div class="modal-box" style="max-width:620px;">
+        <div class="modal-header">
+          <div class="modal-title">⚡ BỘ TÙY BIẾN MẪU & KÍCH THƯỚC ĐẤT LINH HOẠT</div>
+          <button class="modal-close" onclick="closePresetGeneratorModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
+            Tự do thiết lập kích thước khu đất và quy cách mộ Lỗ Ban. Hệ thống tự động tính toán phân bổ hàng lối, hành
+            lang giữa và sân trước lăng chuẩn phong thủy.
+          </div>
+
+          <!-- 1. KÍCH THƯỚC ĐẤT -->
+          <div
+            style="background:var(--bg-panel-header); border:1px solid var(--border-color); border-radius:6px; padding:10px; margin-bottom:10px;">
+            <strong style="color:#38bdf8; font-size:11.5px;">1. KÍCH THƯỚC KHUÔN VIÊN ĐẤT (PHỦ BÌ)</strong>
+            <div style="display:flex; gap:10px; margin-top:6px;">
+              <div style="flex:1;">
+                <span style="font-size:10.5px; color:var(--text-muted);">Chiều Rộng (m):</span>
+                <input type="number" id="genSiteW" class="prop-input" value="7.35" step="0.05"
+                  style="width:100%; text-align:left; font-size:12px; font-weight:bold; margin-top:2px;">
+              </div>
+              <div style="flex:1;">
+                <span style="font-size:10.5px; color:var(--text-muted);">Chiều Dài (m):</span>
+                <input type="number" id="genSiteH" class="prop-input" value="11.00" step="0.1"
+                  style="width:100%; text-align:left; font-size:12px; font-weight:bold; margin-top:2px;">
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;">
+              <button class="btn btn-primary" onclick="setGenSiteSize(7.35, 11.0)"
+                style="font-size:9.5px; padding:3px 6px;">7.35m × 11m (Chuẩn Mới)</button>
+              <button class="btn" onclick="setGenSiteSize(7.0, 11.0)" style="font-size:9.5px; padding:3px 6px;">7m ×
+                11m</button>
+              <button class="btn" onclick="setGenSiteSize(7.5, 12.0)" style="font-size:9.5px; padding:3px 6px;">7.5m ×
+                12m</button>
+              <button class="btn" onclick="setGenSiteSize(6.5, 10.5)" style="font-size:9.5px; padding:3px 6px;">6.5m ×
+                10.5m</button>
+              <button class="btn" onclick="setGenSiteSize(6.0, 10.0)" style="font-size:9.5px; padding:3px 6px;">6m ×
+                10m</button>
+              <button class="btn" onclick="setGenSiteSize(5.5, 9.0)" style="font-size:9.5px; padding:3px 6px;">5.5m ×
+                9m</button>
+            </div>
+          </div>
+
+          <!-- 2. KÍCH THƯỚC MỘ ÔNG BÀ & MỘ CON -->
+          <div
+            style="background:var(--bg-panel-header); border:1px solid var(--border-color); border-radius:6px; padding:10px; margin-bottom:10px;">
+            <strong style="color:#fbbf24; font-size:11.5px;">2. QUY CÁCH KÍCH THƯỚC ĐÁ (THƯỚC LỖ BAN)</strong>
+            <div style="display:flex; gap:10px; margin-top:6px;">
+              <div style="flex:1;">
+                <span style="font-size:10.5px; color:var(--text-muted);">Mộ Ông Bà (Rộng × Dài cm):</span>
+                <div style="display:flex; gap:3px; align-items:center; margin-top:2px;">
+                  <input type="number" id="genOngW" class="prop-input" value="89" style="width:48%;">
+                  <span>×</span>
+                  <input type="number" id="genOngL" class="prop-input" value="147" style="width:48%;">
+                </div>
+              </div>
+              <div style="flex:1;">
+                <span style="font-size:10.5px; color:var(--text-muted);">Mộ Con Cháu (Rộng × Dài cm):</span>
+                <div style="display:flex; gap:3px; align-items:center; margin-top:2px;">
+                  <input type="number" id="genConW" class="prop-input" value="81" style="width:48%;">
+                  <span>×</span>
+                  <input type="number" id="genConL" class="prop-input" value="127" style="width:48%;">
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:3px; margin-top:6px;">
+              <button class="btn btn-emerald" onclick="setGenGraveSizes(89, 147, 81, 127)" style="font-size:9.5px;">Ông
+                89×147 - Con 81×127 (Chuẩn)</button>
+              <button class="btn" onclick="setGenGraveSizes(99, 147, 81, 127)" style="font-size:9.5px;">Ông 99×147 - Con
+                81×127</button>
+              <button class="btn" onclick="setGenGraveSizes(89, 147, 69, 107)" style="font-size:9.5px;">Ông 89×147 - Con
+                69×107</button>
+            </div>
+          </div>
+
+          <!-- 3. QUY HOẠCH LỐI ĐI & SÂN MINH ĐƯỜNG -->
+          <div
+            style="background:var(--bg-panel-header); border:1px solid var(--border-color); border-radius:6px; padding:10px;">
+            <strong style="color:#34d399; font-size:11.5px;">3. THIẾT LẬP HÀNH LANG & SÂN LỄ</strong>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
+              <div>
+                <span style="font-size:10.5px; color:var(--text-muted);">Lối giữa xuyên suốt (cm):</span>
+                <input type="number" id="genAisleW" class="prop-input" value="80" step="5"
+                  style="width:100%; text-align:left; margin-top:2px;">
+              </div>
+              <div>
+                <span style="font-size:10.5px; color:var(--text-muted);">Sân trước lăng (cm):</span>
+                <input type="number" id="genFrontYard" class="prop-input" value="80" step="5"
+                  style="width:100%; text-align:left; margin-top:2px;">
+              </div>
+            </div>
+            <label style="display:flex; align-items:center; gap:6px; margin-top:8px; cursor:pointer; font-size:11px;">
+              <input type="checkbox" id="genReserveBottom" checked>
+              <span>Để lại khoảng trống ~1.7m ở cuối 2 bên cuốn thư để dự phòng quy hoạch sau</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" onclick="applyGeneratedLayout()" style="padding:5px 14px; font-size:11px;">
+            🚀 TÍNH TOÁN & SINH MẶT BẰNG NGAY
+          </button>
+          <button class="btn" onclick="closePresetGeneratorModal()">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL LƯU DỰ ÁN VỚI TÊN KHÁC (SAVE AS / BACKUP HUB)                 -->
+    <!-- =================================================================== -->
+    <div class="modal-overlay" id="modalSaveAs">
+      <div class="modal-box" style="max-width:580px;">
+        <div class="modal-header">
+          <div class="modal-title">💾 LƯU TÀI LIỆU VỚI TÊN KHÁC & SAO LƯU</div>
+          <button class="modal-close" onclick="closeSaveAsModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px;">
+            Sau khi đã tùy chỉnh mặt bằng, bạn có thể lưu tài liệu với một tên khác dưới dạng file HTML độc lập (mở chạy
+            ngay mọi nơi), file JSON dữ liệu hoặc lưu vào bộ nhớ trình duyệt để mở lại bất cứ lúc nào.
+          </div>
+
+          <div
+            style="background:var(--bg-panel-header); border:1px solid var(--border-color); border-radius:6px; padding:10px; margin-bottom:12px;">
+            <label style="font-size:11px; font-weight:700; color:#38bdf8; display:block; margin-bottom:4px;">
+              TÊN TÀI LIỆU / TÊN DỰ ÁN MỚI:
+            </label>
+            <input type="text" id="saveAsProjectName" class="prop-input"
+              style="width:100%; text-align:left; font-size:12.5px; font-weight:bold; padding:6px 8px;"
+              placeholder="Ví dụ: Quy_Hoach_Lang_Mo_Gia_Toc_7x11m_v2">
+            <div style="font-size:10px; color:var(--text-muted); margin-top:4px;">
+              Gợi ý: Tên không nên chứa dấu cách hoặc ký tự đặc biệt để tiện quản lý tệp tin.
+            </div>
+          </div>
+
+          <!-- 3 TÙY CHỌN LƯU CHUYÊN NGHIỆP -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <!-- 1. LƯU FILE HTML ĐỘC LẬP -->
+            <div class="export-option-card">
+              <div class="export-option-header">
+                <span class="export-option-title">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                  1. Lưu Thành File HTML Độc Lập (.html)
+                </span>
+                <button class="btn btn-primary" onclick="executeSaveAsHTML()" style="padding:4px 10px;">
+                  Tải File HTML
+                </button>
+              </div>
+              <div style="font-size:10.5px; color:var(--text-muted);">
+                Tạo ra một bản sao trang web hoàn chỉnh đã nhúng sẵn toàn bộ kích thước, vị trí các ngôi mộ và cấu hình
+                vừa tùy chỉnh. Nhấp đúp là mở lên chạy ngay ở bất kỳ máy tính nào mà không cần cài đặt gì thêm.
+              </div>
+            </div>
+
+            <!-- 2. LƯU FILE JSON -->
+            <div class="export-option-card">
+              <div class="export-option-header">
+                <span class="export-option-title" style="color:#fbbf24;">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg>
+                  2. Lưu Thành File Dữ Liệu JSON (.json)
+                </span>
+                <button class="btn btn-amber" onclick="executeSaveAsJSON()" style="padding:4px 10px;">
+                  Tải File JSON
+                </button>
+              </div>
+              <div style="font-size:10.5px; color:var(--text-muted);">
+                Xuất tệp dữ liệu JSON chứa toàn bộ tọa độ, danh sách mộ và thông số kỹ thuật. Có thể chia sẻ hoặc dùng
+                nút "Mở JSON" để tải lại bất cứ lúc nào.
+              </div>
+            </div>
+
+            <!-- 3. LƯU BỘ NHỚ TRÌNH DUYỆT -->
+            <div class="export-option-card">
+              <div class="export-option-header">
+                <span class="export-option-title" style="color:#34d399;">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  </svg>
+                  3. Lưu Vào Bộ Nhớ Trình Duyệt (LocalStorage)
+                </span>
+                <button class="btn btn-emerald" onclick="executeSaveToLocalStorage()" style="padding:4px 10px;">
+                  Lưu Vào Máy
+                </button>
+              </div>
+              <div style="font-size:10.5px; color:var(--text-muted);">
+                Lưu bản vẽ vào bộ nhớ máy tính này để truy cập nhanh mà không cần tải tệp về.
+              </div>
+
+              <!-- DANH SÁCH BẢN LƯU NỘI BỘ -->
+              <div id="localStorageProjectsList"
+                style="margin-top:8px; border-top:1px dashed var(--border-color); padding-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" onclick="closeSaveAsModal()">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL TRUNG TÂM XUẤT HỒ SƠ & BẢN VẼ CHUYÊN NGHIỆP (PDF, EXCEL, WORD)-->
+    <!-- =================================================================== -->
+    <div class="modal-overlay" id="modalExportHub">
+      <div class="modal-box" style="max-width:680px;">
+        <div class="modal-header">
+          <div class="modal-title">📤 TRUNG TÂM XUẤT HỒ SƠ & BẢN VẼ CHUYÊN NGHIỆP</div>
+          <button class="modal-close" onclick="closeExportHubModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+            Hệ thống cung cấp trọn bộ 3 phương án xuất hồ sơ kỹ thuật (PDF, Excel, Word) với <strong>2 dạng dữ liệu đồng bộ</strong>:
+          </div>
+
+          <!-- BỘ CHỌN 2 DẠNG DỮ LIỆU XUẤT RA -->
+          <div class="scope-selector-box">
+            <div class="scope-selector-title">
+              <span>📂 CHỌN DẠNG DỮ LIỆU XUẤT RA</span>
+              <span id="scopeStatusHint" style="font-size:10px; color:#38bdf8; font-weight:700; text-transform:none;">Đang chọn: Mặt Bằng Chung Kỹ Thuật</span>
+            </div>
+            <div class="scope-selector-grid">
+              <label class="scope-card active" id="scopeCardGeneral" onclick="setExportDataScope('general')">
+                <input type="radio" name="exportDataScope" value="general" checked />
+                <div>
+                  <div class="scope-card-title">📐 1. Mặt Bằng Chung (Như cũ)</div>
+                  <div class="scope-card-desc">Bản vẽ kỹ thuật CAD tiêu chuẩn: mã mộ, kích thước đá/móng, tọa độ X-Y và thông số Lỗ Ban 38.8cm.</div>
+                </div>
+              </label>
+              <label class="scope-card" id="scopeCardFamily" onclick="setExportDataScope('family')">
+                <input type="radio" name="exportDataScope" value="family" />
+                <div>
+                  <div class="scope-card-title">👨‍👩‍👧‍👦 2. Quy Hoạch Theo Gia Đình</div>
+                  <div class="scope-card-desc">Đồng bộ bản trích xuất: tô màu &amp; ghi rõ tên gia đình (Mộ Ông Bà, GĐ Ông Thanh, GĐ Bà Liên, GĐ Ông Hiểu, GĐ Ông Đính gồm Mộ nhỏ).</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- PANEL 1: XUẤT BẢN VẼ PDF KỸ THUẬT -->
+          <div class="export-option-card">
+            <div class="export-option-header">
+              <span class="export-option-title" style="color:#38bdf8;">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                1. Xuất Bản Vẽ Kỹ Thuật PDF (Chuẩn Khung Tên CAD A4/A3)
+              </span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="exportPDFClean('full')" style="padding:4px 10px;"
+                  title="Xuất PDF bản vẽ đầy đủ gồm cả đá, móng và thông số">
+                  🖨️ PDF Đầy Đủ
+                </button>
+                <button class="btn" onclick="exportPDFClean('color_art')"
+                  style="padding:4px 10px; font-weight:bold; background:#064e3b; border:1px solid #10b981; color:#f0fdf4;"
+                  title="Xuất PDF Màu Bản Vẽ Kỹ Thuật Nghệ Thuật Hoàng Gia">
+                  🎨 PDF Màu Nghệ Thuật
+                </button>
+                <button class="btn btn-amber" onclick="exportPDFClean('foundation')"
+                  style="padding:4px 10px; font-weight:bold;" title="Xuất PDF bản vẽ mặt bằng móng thi công">
+                  🏗️ PDF Mặt Bằng Móng
+                </button>
+                <button class="btn" onclick="exportPNGImage()" style="padding:4px 8px;"
+                  title="Tải ảnh bản vẽ PNG độ nét cao (300 DPI)">
+                  🖼️ Tải PNG
+                </button>
+                <button class="btn" onclick="exportSVGVector()" style="padding:4px 8px;"
+                  title="Tải file vector SVG gốc">
+                  Tải SVG
+                </button>
+              </div>
+            </div>
+            <div class="export-desc-list">
+              <div class="export-desc-item">
+                <span class="desc-bullet">•</span>
+                <span><strong>Trang 1 (Mặt bằng CAD — Vừa khít 1 trang A4):</strong> Hiển thị rõ nét phủ bì 7.35m ×
+                  11.00m, lòng trong 6.80m, 34 ngôi mộ (móng +20cm, cặp đôi +30cm, giữa cách 16cm), sân lễ 80cm, Trục
+                  Thần Đạo và tường đá hatch 45°.</span>
+              </div>
+              <div class="export-desc-item">
+                <span class="desc-bullet">•</span>
+                <span><strong>Trang 2 (Bảng tọa độ — Trọn vẹn 1 trang A4):</strong> Bảng thống kê tọa độ X-Y, kích thước
+                  đá & móng đơn/cặp đôi 34 ngôi mộ, cự ly cách tường rào (móng 5cm) và thông số thi công: <em>Thiết kế:
+                    Thìn Đỗ (0888819957)</em>.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: XUẤT BẢNG TÍNH & DỰ TOÁN EXCEL -->
+          <div class="export-option-card">
+            <div class="export-option-header">
+              <span class="export-option-title" style="color:#10b981;">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="16" y2="17" />
+                  <line x1="10" y1="9" x2="8" y2="9" />
+                </svg>
+                2. Xuất Bảng Kê Tọa Độ & Dự Toán Excel (.csv / .xlsx)
+              </span>
+              <button class="btn btn-emerald" onclick="exportExcelReport()" style="padding:4px 10px;">
+                📊 Tải File Excel
+              </button>
+            </div>
+            <div class="export-desc-list">
+              <div class="export-desc-item">
+                <span class="desc-bullet">•</span>
+                <span><strong>Dữ liệu đầy đủ:</strong> Xuất trọn bộ bảng chỉ tiêu khoa học khu đất (lòng trong 6.80m),
+                  bảng kê chi tiết 34 ngôi mộ (tọa độ X-Y, kích thước móng, cự ly cách tường, khoảng hở hàng xóm) và dự
+                  toán chi phí.</span>
+              </div>
+              <div class="export-desc-item">
+                <span class="desc-bullet">•</span>
+                <span><strong>Định dạng chuẩn:</strong> Mã hóa UTF-8 BOM hiển thị chuẩn tiếng Việt 100% trên mọi phiên
+                  bản Excel, không bị lỗi font hay xô lệch cột.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: XUẤT THUYẾT MINH WORD NGHỊ ĐỊNH 30 -->
+          <div class="export-option-card">
+            <div class="export-option-header">
+              <span class="export-option-title" style="color:#3b82f6;">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg>
+                3. Xuất Thuyết Minh Quy Hoạch Word (.doc Chuẩn Nghị Định 30)
+              </span>
+              <button class="btn btn-primary" onclick="exportWordReport()" style="padding:4px 10px;">
+                📝 Tải File Word
+              </button>
+            </div>
+            <div class="export-desc-list">
+              <div class="export-desc-item">
+                <span class="desc-bullet">•</span>
+                <span><strong>Thể thức văn bản chuẩn:</strong> Khổ A4, font Times New Roman, căn lề 3-2-2-1.5cm, giãn
+                  dòng 1.15 lines chuẩn thể thức văn bản hành chính Việt Nam.</span>
+              </div>
+              <div class="export-desc-item">
+                <span class="desc-bullet">•</span>
+                <span><strong>Bố cục 5 chương:</strong> Căn cứ phong thủy Lỗ Ban 38.8cm, giải pháp mặt bằng tổng thể (34
+                  ngôi mộ), bảng thông số kỹ thuật chi tiết, dự toán và hướng dẫn thi công móng. Ký tên: <em>Thìn Đỗ
+                    (0888819957)</em>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" onclick="closeExportHubModal()">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL THỐNG KÊ KHỐI LƯỢNG & DỰ TOÁN QUY HOẠCH -->
+    <div class="modal-overlay" id="modalQuantities">
+      <div class="modal-box" style="max-width:700px;">
+        <div class="modal-header">
+          <div class="modal-title">📊 BẢNG TỔNG HỢP KHỐI LƯỢNG & DỰ TOÁN QUY HOẠCH</div>
+          <button class="modal-close" onclick="closeQuantitiesModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalQuantitiesBody"></div>
+        <div class="modal-footer">
+          <button class="btn btn-emerald" onclick="exportExcelReport()">Xuất Excel Dự Toán</button>
+          <button class="btn btn-primary" onclick="window.print()">In Bảng Khối Lượng</button>
+          <button class="btn" onclick="closeQuantitiesModal()">Đóng</button>
+        </div>
+      </div>
+    </div>
+
     <!-- MODAL QUÉT KIỂM TRA QUY CHUẨN CAD & PHONG THỦY -->
     <div class="modal-overlay" id="modalCadCheck">
       <div class="modal-box" style="max-width:650px;">
@@ -6019,7 +6444,7 @@
   <script>
 
     /* =====================================================================
-       BẢN VẼ KỸ THUẬT 2D CAD - QUY HOẠCH LĂNG MỘ ĐÁ (7.35m × 11.00m)
+       THIẾT KẾ QUY HOẠCH LĂNG MỘ ĐÁ GIA TỘC - THÌN ĐỖ PHÁT TRIỂN (0888819957)
        PHIÊN BẢN v3.5 PRO MASTER CAD:
        - THANH CÔNG CỤ 2 BÊN GIẢM 30% TỐI ƯU KHUÔN VIÊN ĐẤT
        - NÚT LƯU VỚI TÊN KHÁC (HTML ĐỘC LẬP / JSON / LOCALSTORAGE)
@@ -7487,25 +7912,342 @@
     }
 
     // =====================================================================
-    // CHẾ ĐỘ MẶT BẰNG CƠ BẢN (KHÔNG CHỨA DỮ LIỆU PHÂN LÔ GIA ĐÌNH)
+    // DỮ LIỆU ĐỒNG BỘ 2 DẠNG XUẤT: MẶT BẰNG CHUNG VS QUY HOẠCH THEO GIA ĐÌNH
     // =====================================================================
-    let exportDataScope = 'general';
+    let exportDataScope = 'general'; // 'general' (Mặt bằng chung như cũ) | 'family' (Quy hoạch theo gia đình)
 
-    function getGraveFamilyInfo() {
-      return null;
+    const FAMILY_META = {
+      ongba: { label: 'Mộ Ông Bà',         shortLabel: 'Mộ Ông Bà',    short1: 'Mộ',       short2: 'Ông Bà',    fill: '#fef3c7', stroke: '#b45309', text: '#78350f', badgeBg: '#fef3c7' },
+      thanh: { label: 'Gia đình Ông Thanh', shortLabel: 'GĐ Ông Thanh', short1: 'Gia đình', short2: 'Ông Thanh', fill: '#dbeafe', stroke: '#1d4ed8', text: '#1e3a8a', badgeBg: '#dbeafe' },
+      lien:  { label: 'Gia đình Bà Liên',   shortLabel: 'GĐ Bà Liên',   short1: 'Gia đình', short2: 'Bà Liên',   fill: '#f3e8ff', stroke: '#7e22ce', text: '#581c87', badgeBg: '#f3e8ff' },
+      hieu:  { label: 'Gia đình Ông Hiểu',  shortLabel: 'GĐ Ông Hiểu',  short1: 'Gia đình', short2: 'Ông Hiểu',  fill: '#d1fae5', stroke: '#047857', text: '#064e3b', badgeBg: '#d1fae5' },
+      dinh:  { label: 'Gia đình Ông Đính',  shortLabel: 'GĐ Ông Đính',  short1: 'Gia đình', short2: 'Ông Đính',  fill: '#ffe4e6', stroke: '#be123c', text: '#881337', badgeBg: '#ffe4e6' }
+    };
+
+    const FAMILY_ALLOCATION_MAP = {
+      // Dãy Bên Trái (13 mộ)
+      m1_01:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 1)' },
+      m1_02:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 1)' },
+      m2_07:     { col: 'left',   fam: 'lien',  note: 'Gia đình Bà Liên (Dãy Trái – Hàng 2)' },
+      m2_08:     { col: 'left',   fam: 'lien',  note: 'Gia đình Bà Liên (Dãy Trái – Hàng 2)' },
+      m3_13:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 3)' },
+      m3_14:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 3)' },
+      m4_19:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 4)' },
+      m4_20:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 4)' },
+      m5_25:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 5)' },
+      m5_26:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 5)' },
+      m_nho_goc: { col: 'left',   fam: 'dinh',  note: 'Mộ nhỏ của Gia đình Ông Đính (Dãy Trái – Hàng 6 góc trái)' },
+      m6_31:     { col: 'left',   fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Trái – Hàng 6 ngang Mộ nhỏ)' },
+      m6_32:     { col: 'left',   fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Trái – Hàng 6 ngang Mộ nhỏ)' },
+
+      // Dãy Giữa (10 mộ)
+      m1_03:     { col: 'middle', fam: 'ongba', note: 'Mộ Ông Bà (Dãy Giữa – Hàng 1)' },
+      m1_04:     { col: 'middle', fam: 'ongba', note: 'Mộ Ông Bà (Dãy Giữa – Hàng 1)' },
+      m2_09:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 2 dưới Ông Bà)' },
+      m2_10:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 2 dưới Ông Bà)' },
+      m3_15:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 3)' },
+      m3_16:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 3)' },
+      m4_21:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 4)' },
+      m4_22:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 4)' },
+      m5_27:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 5)' },
+      m5_28:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 5)' },
+
+      // Dãy Bên Phải (11 mộ)
+      m1_05:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 1)' },
+      m1_06:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 1)' },
+      m2_11:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 2)' },
+      m2_12:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 2)' },
+      m3_17:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 3)' },
+      m3_18:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 3)' },
+      m4_23:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 4)' },
+      m4_24:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 4)' },
+      m5_30:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 5 lẻ)' },
+      m6_34:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 6)' },
+      m6_35:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 6)' }
+    };
+
+    const FAMILY_PAIR_BANNERS = [
+      { fam: 'thanh', ids: ['m1_01', 'm1_02'], label: 'H1: GĐ ÔNG THANH' },
+      { fam: 'ongba', ids: ['m1_03', 'm1_04'], label: 'MỘ ÔNG BÀ' },
+      { fam: 'dinh',  ids: ['m1_05', 'm1_06'], label: 'H1: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'lien',  ids: ['m2_07', 'm2_08'], label: 'H2: GĐ BÀ LIÊN' },
+      { fam: 'hieu',  ids: ['m2_09', 'm2_10'], label: 'H2: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m2_11', 'm2_12'], label: 'H2: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'thanh', ids: ['m3_13', 'm3_14'], label: 'H3: GĐ ÔNG THANH' },
+      { fam: 'hieu',  ids: ['m3_15', 'm3_16'], label: 'H3: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m3_17', 'm3_18'], label: 'H3: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'thanh', ids: ['m4_19', 'm4_20'], label: 'H4: GĐ ÔNG THANH' },
+      { fam: 'hieu',  ids: ['m4_21', 'm4_22'], label: 'H4: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m4_23', 'm4_24'], label: 'H4: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'thanh', ids: ['m5_25', 'm5_26'], label: 'H5: GĐ ÔNG THANH' },
+      { fam: 'hieu',  ids: ['m5_27', 'm5_28'], label: 'H5: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m5_30'],          label: 'H5: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'hieu',  ids: ['m6_31', 'm6_32'], label: 'H6: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m6_34', 'm6_35'], label: 'H6: GĐ ÔNG ĐÍNH' }
+    ];
+
+    function getGraveFamilyInfo(g) {
+      const alloc = FAMILY_ALLOCATION_MAP[g.id];
+      if (alloc && FAMILY_META[alloc.fam]) {
+        return { ...alloc, meta: FAMILY_META[alloc.fam] };
+      }
+      const cx = g.x + g.width / 2;
+      const col = cx < 250 ? 'left' : (cx > 480 ? 'right' : 'middle');
+      const famKey = g.type === 'ongba' ? 'ongba' : (col === 'middle' ? 'hieu' : (col === 'right' ? 'dinh' : 'thanh'));
+      return { col, fam: famKey, note: `${FAMILY_META[famKey].label} (Hàng ${g.row || 1})`, meta: FAMILY_META[famKey] };
     }
 
-    function setExportDataScope() {
-      exportDataScope = 'general';
-      document.body.classList.remove('print-scope-family');
+    function setExportDataScope(scope) {
+      exportDataScope = (scope === 'family') ? 'family' : 'general';
+      const cardG = document.getElementById('scopeCardGeneral');
+      const cardF = document.getElementById('scopeCardFamily');
+      const hint = document.getElementById('scopeStatusHint');
+      if (cardG) {
+        cardG.classList.toggle('active', exportDataScope === 'general');
+        const rG = cardG.querySelector('input[type="radio"]');
+        if (rG) rG.checked = (exportDataScope === 'general');
+      }
+      if (cardF) {
+        cardF.classList.toggle('active', exportDataScope === 'family');
+        const rF = cardF.querySelector('input[type="radio"]');
+        if (rF) rF.checked = (exportDataScope === 'family');
+      }
+      if (hint) {
+        hint.textContent = exportDataScope === 'family'
+          ? 'Đang chọn: Quy Hoạch Theo Gia Đình (34 mộ)'
+          : 'Đang chọn: Mặt Bằng Chung Kỹ Thuật';
+        hint.style.color = exportDataScope === 'family' ? '#34d399' : '#38bdf8';
+      }
+      document.body.classList.toggle('print-scope-family', exportDataScope === 'family');
+      if (typeof renderAll === 'function') renderAll();
     }
 
     function renderFamilyOverlay() {
       const layer = document.getElementById('familyOverlayLayer');
       if (!layer) return;
+      if (exportDataScope !== 'family') {
+        layer.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      // 1. Thanh chú giải 5 nhóm gia đình đặt gọn ngay dưới băng tiêu đề trên (Y = -134..-112)
+      const legendItems = [
+        { fam: 'ongba', text: 'Mộ Ông Bà (2)', x: -125, w: 155 },
+        { fam: 'thanh', text: 'GĐ Ông Thanh (8: Trái H1,3,4,5)', x: 38, w: 220 },
+        { fam: 'lien',  text: 'GĐ Bà Liên (2: Trái H2)', x: 266, w: 175 },
+        { fam: 'hieu',  text: 'GĐ Ông Hiểu (10: Giữa H2–5 & Trái H6)', x: 449, w: 245 },
+        { fam: 'dinh',  text: 'GĐ Ông Đính (11 + 1 nhỏ: Phải H1–6 & Mộ nhỏ)', x: 702, w: 162 }
+      ];
+      html += `<rect x="-135" y="-135" width="1005" height="24" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9"/>`;
+      // Dùng phân bố đều 5 ô trong width 1005 (-135..870)
+      const boxes = [
+        { fam: 'ongba', text: 'Mộ Ông Bà (2)',                              x: -128, w: 118 },
+        { fam: 'thanh', text: 'GĐ Ông Thanh (8: Trái H1,3,4,5)',             x: -4,   w: 205 },
+        { fam: 'lien',  text: 'GĐ Bà Liên (2: Trái H2)',                     x: 207,  w: 155 },
+        { fam: 'hieu',  text: 'GĐ Ông Hiểu (10: Giữa H2–5, Trái H6)',        x: 368,  w: 226 },
+        { fam: 'dinh',  text: 'GĐ Ông Đính (11 + 1 nhỏ: Phải H1–6, Mộ nhỏ)', x: 600,  w: 264 }
+      ];
+      boxes.forEach(bx => {
+        const meta = FAMILY_META[bx.fam];
+        html += `
+          <rect x="${bx.x}" y="-131" width="11" height="11" rx="2" fill="${meta.fill}" stroke="${meta.stroke}" stroke-width="1.2"/>
+          <text x="${bx.x + 15}" y="-122.5" fill="#0f172a" font-size="8.2" font-weight="700">${bx.text}</text>
+        `;
+      });
+
+      // 2. Không vẽ đè banner lên khe hở kích thước (24.0cm) vì mỗi ô mộ đã ghi trực tiếp tên gia đình & tô màu phân biệt rõ nét
+      layer.innerHTML = html;
     }
 
-    // =====================================================================
+    function renderGraves() {
+      const mongG = document.getElementById('mongAmLayer');
+      const graveG = document.getElementById('gravesLayer');
+      const selG = document.getElementById('selectionLayer');
+
+      let mongHtml = '';
+      let graveHtml = '';
+      let selHtml = '';
+
+      // 1. MÓNG MỘ BÊ TÔNG ÂM (TỰ ĐỘNG GỘP MÓNG CHUNG CHO CẶP MỘ ĐÔI / NHÓM LIỀN KỀ)
+      if (showMongAm) {
+        const mongStroke = isFoundationMode ? '#f59e0b' : 'rgba(56, 189, 248, 0.55)';
+        const mongStrokeW = isFoundationMode ? 1.85 : 1.25;
+        const mongDash = isFoundationMode ? 'none' : '4 2.5';
+        const mongFill = isFoundationMode ? 'url(#cadHatchMong)' : 'none';
+        const groups = computeFoundationGroups(graves);
+
+        groups.forEach((grp, gIdx) => {
+          mongHtml += `
+            <rect id="rect_mong_grp_${gIdx}" class="mong-group-rect" x="${grp.x}" y="${grp.y}" width="${grp.width}" height="${grp.height}"
+              fill="${mongFill}" stroke="${mongStroke}" stroke-width="${mongStrokeW}" stroke-dasharray="${mongDash}" rx="2.5"/>
+          `;
+          if (grp.vault90 && grp.chambers && grp.chambers.length > 0) {
+            // Vẽ chi tiết hố sử dụng 55×87cm (tường ngoài 20cm, tường ngăn giữa 30cm)
+            grp.chambers.forEach(ch => {
+              mongHtml += `
+                <rect class="mong-pit-rect" x="${ch.x}" y="${ch.y}" width="${ch.w}" height="${ch.h}"
+                  fill="${isFoundationMode ? 'rgba(15, 23, 42, 0.45)' : 'none'}"
+                  stroke="${isFoundationMode ? '#0284c7' : 'rgba(56, 189, 248, 0.35)'}"
+                  stroke-width="${isFoundationMode ? 1.15 : 0.7}" stroke-dasharray="${isFoundationMode ? '3 2' : '2 2'}" rx="1.5"/>
+              `;
+              if (isFoundationMode) {
+                mongHtml += `
+                  <text class="mong-pit-label" x="${ch.x + ch.w / 2}" y="${ch.y + ch.h * 0.56}" fill="#38bdf8"
+                    font-size="${grp.isChat55 ? 6.6 : 7.2}" font-family="'Consolas',monospace" font-weight="700" text-anchor="middle" pointer-events="none">
+                    Hố ${ch.w}×${ch.h}
+                  </text>
+                `;
+              }
+            });
+          } else if (grp.isShared) {
+            for (let k = 0; k < grp.members.length - 1; k++) {
+              const mA = grp.members[k];
+              const mB = grp.members[k + 1];
+              const midSplitX = ((mA.x + mA.width) + mB.x) / 2;
+              mongHtml += `
+                <line class="mong-inner-split" x1="${midSplitX}" y1="${grp.y}" x2="${midSplitX}" y2="${grp.y + grp.height}"
+                  stroke="rgba(148, 163, 184, 0.25)" stroke-width="0.65" stroke-dasharray="2 2"/>
+              `;
+            }
+          }
+          if (isFoundationMode) {
+            const lblPrefix = grp.members.length === 3 ? 'MÓNG 3' : (grp.isShared ? 'MÓNG ĐÔI' : 'MÓNG');
+            let subNote = '';
+            if (grp.isChat55) subNote = ' (C.15·H.50·G.20)';
+            else if (grp.vault90) subNote = grp.isShared ? ' (T.20·H.55·G.30)' : ' (H.55·T.20)';
+            const fSz = grp.width <= 70 ? 6.2 : (grp.isChat55 ? 5.6 : (grp.vault90 ? (grp.isShared ? 6.4 : 5.4) : 8.2));
+            mongHtml += `
+              <text class="mong-group-label" x="${grp.x + grp.width / 2}" y="${grp.vault90 ? (grp.y + 12.0) : (grp.y + grp.height * 0.62)}" fill="#fbbf24"
+                font-size="${fSz}" font-family="'Consolas',monospace" font-weight="800" text-anchor="middle" pointer-events="none">
+                ${lblPrefix} ${grp.width.toFixed(0)}×${grp.height.toFixed(0)}${subNote}
+              </text>
+            `;
+          }
+        });
+      }
+
+      graves.forEach(g => {
+        const isSelected = (g.id === selectedGraveId);
+        const _md = getGraveMongDims(g);
+        const mongW = _md.w;
+        const mongH = _md.h;
+
+        // 2. KHỐI MỘ ĐÁ
+        const stoneOpacity = (!showStoneGraves || isFoundationMode) ? 0.28 : 1.0;
+        let fill = '#1e293b';
+        let stroke = '#64748b';
+        let strokeWidth = 1.5;
+
+        // Phân biệt hàng con (81×127 vàng nhạt) và hàng chắt (55×99 lam dịu)
+        const isCon81 = (g.width === 81 && g.height === 127);
+        const isChat55 = (getGraveVaultTier(g) === 'chat55');
+        const showFam = (exportDataScope === 'family');
+        const famInfo = showFam ? getGraveFamilyInfo(g) : null;
+
+        if (showFam && famInfo && !isFoundationMode) {
+          fill = famInfo.meta.fill;
+          stroke = famInfo.meta.stroke;
+          strokeWidth = 1.65;
+        } else if (g.type === 'ongba') {
+          fill = 'rgba(16, 185, 129, 0.25)';
+          stroke = '#10b981';
+          strokeWidth = 2.2;
+        } else if (isCon81) {
+          fill = 'rgba(245, 158, 11, 0.22)';
+          stroke = '#f59e0b';
+          strokeWidth = 1.8;
+        } else if (isChat55) {
+          fill = 'rgba(14, 165, 233, 0.16)';
+          stroke = '#38bdf8';
+          strokeWidth = 1.5;
+        } else if (g.type === 'cho') {
+          fill = 'rgba(168, 85, 247, 0.15)';
+          stroke = '#c084fc';
+          strokeWidth = 1.8;
+        }
+
+        if (isSelected) {
+          stroke = '#38bdf8';
+          strokeWidth = 2.5;
+        }
+
+        const nameY = showFam ? (g.width <= 55 ? (g.y + 16) : (g.y + 20)) : (g.width <= 55 ? (g.y + 20) : (g.y + 25));
+        const nameFill = showFam ? '#0f172a' : (g.type === 'ongba' ? '#34d399' : (isCon81 ? '#fef08a' : (g.type === 'cho' ? '#c084fc' : '#ffffff')));
+        const sizeY = showFam ? (g.y + g.height - (g.width <= 55 ? 10 : 12)) : (g.width <= 55 ? (g.y + 34) : (g.y + 42));
+        const sizeFill = showFam ? '#475569' : (isCon81 ? '#fde68a' : '#94a3b8');
+
+        graveHtml += `
+          <g id="elem_${g.id}" class="grave-elem" style="cursor:${g.locked ? 'not-allowed' : 'move'};" onmousedown="startDragGrave(event, '${g.id}')" ondblclick="openInlineRenameModal('${g.id}', event)" opacity="${stoneOpacity}">
+            <title>Mộ: ${g.name}${famInfo ? ` — ${famInfo.meta.label}` : ''} (${g.width}×${g.height}cm) - ${_md.noMong ? 'Không vẽ móng' : `Móng: ${mongW}×${mongH}cm`}</title>
+            <rect id="rect_${g.id}" x="${g.x}" y="${g.y}" width="${g.width}" height="${g.height}"
+              fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" rx="3"/>
+            <!-- NHÃN MỘ VÀ KÍCH THƯỚC ĐÁ MẶC ĐỊNH LUÔN HIỂN THỊ -->
+            <text id="text_name_${g.id}" x="${g.x + g.width / 2}" y="${nameY}"
+              fill="${nameFill}"
+              font-size="${g.width <= 55 ? 7.3 : (g.width < 75 ? 9.2 : 10.2)}" font-weight="800" text-anchor="middle" pointer-events="none">
+              ${g.name}
+            </text>
+            ${(showFam && famInfo) ? `
+            <text id="text_fam1_${g.id}" x="${g.x + g.width / 2}" y="${g.width <= 55 ? (g.y + 32) : (g.y + 39)}"
+              fill="${famInfo.meta.text}" font-size="${g.width <= 55 ? 6.8 : (g.width < 75 ? 8.1 : 9.0)}" font-weight="800" text-anchor="middle" pointer-events="none">
+              ${famInfo.meta.short1}
+            </text>
+            <text id="text_fam2_${g.id}" x="${g.x + g.width / 2}" y="${g.width <= 55 ? (g.y + 42) : (g.y + 52)}"
+              fill="${famInfo.meta.text}" font-size="${g.width <= 55 ? 6.8 : (g.width < 75 ? 8.1 : 9.0)}" font-weight="800" text-anchor="middle" pointer-events="none">
+              ${famInfo.meta.short2}
+            </text>` : ''}
+            ${!isFoundationMode ? `
+            <text id="text_size_${g.id}" x="${g.x + g.width / 2}" y="${sizeY}"
+              fill="${sizeFill}" font-size="${g.width <= 55 ? 6.8 : 8.2}" font-family="'Consolas', monospace" font-weight="600" text-anchor="middle" pointer-events="none">
+              Đá ${g.width}×${g.height}
+            </text>` : ''}
+            ${(!isFoundationMode && !_md.noMong && (isSelected || showMongText)) ? `
+            <text id="text_mong_${g.id}" x="${g.x + g.width / 2}" y="${showFam ? (g.y + g.height - 22) : (g.width <= 55 ? (g.y + 47) : (g.y + 58))}"
+              fill="#fbbf24" font-size="${g.width <= 55 ? 6.6 : 7.8}" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle" pointer-events="none">
+              Móng ${mongW}×${mongH}
+            </text>` : ''}
+            ${(isSelected || showGraveCoords) ? `
+            <text id="text_coord_${g.id}" x="${g.x + g.width / 2}" y="${showFam ? (g.y + g.height - 32) : (g.width <= 55 ? (g.y + 60) : (g.y + 74))}"
+              fill="#38bdf8" font-size="${g.width <= 55 ? 6.6 : 8.0}" font-family="'Consolas', monospace" font-weight="800" text-anchor="middle" pointer-events="none">
+              X:${g.x.toFixed(0)}, Y:${g.y.toFixed(0)}
+            </text>` : ''}
+          </g>
+        `;
+
+        if (isSelected) {
+          selHtml += `
+            <!-- Vòng sáng ngoài premium -->
+            <rect x="${g.x - 6}" y="${g.y - 6}" width="${g.width + 12}" height="${g.height + 12}"
+              fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="5" rx="6"/>
+            <rect id="selRect" x="${g.x - 3}" y="${g.y - 3}" width="${g.width + 6}" height="${g.height + 6}"
+              fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 3" rx="4.5"/>
+            <!-- HUY HIỆU ĐỔI TÊN NHÃN TRỰC TIẾP TRÊN MẶT BẰNG -->
+            <g class="grave-rename-badge" onclick="openInlineRenameModal('${g.id}', event)" style="cursor:pointer;" title="Nhấp vào đây hoặc nhấp đúp mộ để đổi tên nhãn trực tiếp">
+              <rect x="${g.x + g.width - 20}" y="${g.y - 12}" width="24" height="20" rx="5" fill="#0284c7" stroke="#38bdf8" stroke-width="1.6"/>
+              <text x="${g.x + g.width - 8}" y="${g.y + 2.5}" fill="#ffffff" font-size="12" text-anchor="middle" pointer-events="none">✏️</text>
+            </g>
+          `;
+        }
+      });
+
+      mongG.innerHTML = mongHtml;
+      graveG.innerHTML = graveHtml;
+      selG.innerHTML = selHtml;
+
+      renderFamilyOverlay();
+      renderActiveGuides();
+      renderAllClearances();
+      updateSidebarInspector();
+      renderGravesTable();
+      updateScientificProperties();
+    }
+
     // HÀM VẼ ĐƯỜNG KÍCH THƯỚC ĐO KHOẢNG CÁCH CHUẨN CAD ĐỒNG BỘ
     // =====================================================================
     // HÀM VẼ ĐƯỜNG KÍCH THƯỚC ĐO KHOẢNG CÁCH CHUẨN CAD KHOA HỌC & DỄ ĐỌC
@@ -9319,7 +10061,15 @@
     // =====================================================================
     // BỘ SINH MẪU ĐẤT & MỘ LINH HOẠT TỰ ĐỘNG (PRESET GENERATOR MODAL)
     // =====================================================================
-    function openPresetGeneratorModal() {} function closePresetGeneratorModal() {}
+    function openPresetGeneratorModal() {
+      document.getElementById('genSiteW').value = (siteWidth / 100).toFixed(2);
+      document.getElementById('genSiteH').value = (siteHeight / 100).toFixed(2);
+      document.getElementById('modalPresetGenerator').classList.add('show');
+    }
+
+    function closePresetGeneratorModal() {
+      document.getElementById('modalPresetGenerator').classList.remove('show');
+    }
 
     function setGenSiteSize(w, h) {
       document.getElementById('genSiteW').value = w.toFixed(2);
@@ -10348,7 +11098,7 @@
       return {
         projectName: customName || 'Quy_Hoach_Lang_Mo',
         version: 'v3.5 Pro Master CAD',
-        author: '2D CAD Master',
+        author: 'Thìn Đỗ phát triển (0888819957)',
         savedAt: new Date().toISOString(),
         siteWidth,
         siteHeight,
@@ -10539,7 +11289,13 @@
     // =====================================================================
     // TRUNG TÂM XUẤT HỒ SƠ & BẢN VẼ CHUYÊN NGHIỆP (PDF, EXCEL, WORD)
     // =====================================================================
-    function openExportHubModal() {} function closeExportHubModal() {}
+    function openExportHubModal() {
+      document.getElementById('modalExportHub').classList.add('show');
+    }
+
+    function closeExportHubModal() {
+      document.getElementById('modalExportHub').classList.remove('show');
+    }
 
     // =====================================================================
     // TRANG 2 BẢN VẼ: BẢNG TỔNG HỢP THÔNG SỐ KỸ THUẬT & TỌA ĐỘ ĐỊNH VỊ 32 ngôi mộ
@@ -10579,6 +11335,128 @@
       let graveArea = 0;
       graves.forEach(g => { graveArea += (g.width * g.height) / 10000; });
       const density = ((graveArea + 0.364 + 0.088) / siteArea) * 100;
+
+      if (isFamilyScope) {
+        const sortedAll = [...graves].sort((a, b) => (a.row !== b.row ? a.row - b.row : a.x - b.x));
+        const mongGroupsFam = computeFoundationGroups(sortedAll);
+        const grpByIdFam = {};
+        mongGroupsFam.forEach(grp => grp.members.forEach(m => { grpByIdFam[m.id] = grp; }));
+        const toBottomRightYFam = (yTop, h) => (yTop + h);
+
+        const colDefs = [
+          { key: 'left',   title: 'I. DÃY BÊN TRÁI (CÁNH TẢ — TỔNG 13 NGÔI MỘ)' },
+          { key: 'middle', title: 'II. DÃY GIỮA (TRUNG TÂM GIỮA HAI TRỤC THẦN ĐẠO — TỔNG 10 NGÔI MỘ)' },
+          { key: 'right',  title: 'III. DÃY BÊN PHẢI (CÁNH HỮU — TỔNG 11 NGÔI MỘ)' }
+        ];
+
+        let famRowsHtml = '';
+        let sttCounter = 0;
+        colDefs.forEach(colDef => {
+          const list = sortedAll.filter(g => getGraveFamilyInfo(g).col === colDef.key);
+          famRowsHtml += `<tr style="background:#fef3c7;"><td colspan="8" style="font-weight:900; color:#78350f; font-size:8.6px; text-align:left; font-family:'Times New Roman', serif;">${colDef.title}</td></tr>`;
+          list.forEach(g => {
+            sttCounter++;
+            const fi = getGraveFamilyInfo(g);
+            const grp = grpByIdFam[g.id];
+            const _mdS = getGraveMongDims(g);
+            const _isLoneV90 = (_mdS.tier === 'vault90' && (!grp || !grp.isShared));
+            const mongW = _isLoneV90 ? 95 : _mdS.w;
+            const mongH = _mdS.h;
+            const mongDisplay = _mdS.noMong ? 'Không vẽ' : ((grp && grp.isShared) ? `${mongW}×${mongH} (${grp.width.toFixed(0)})` : `${mongW}×${mongH}`);
+            let rowDesc = `H${g.row}`;
+            if (g.id === 'm_nho_goc') rowDesc = 'H6 (Góc)';
+            else if (g.row === 6) rowDesc = fi.col === 'left' ? 'H6 (Trái)' : 'H6 (Phải)';
+
+            const dW = getLoBanDetailedInfo(g.width);
+            const dH = getLoBanDetailedInfo(g.height);
+            const xVal = isFound && !_mdS.noMong ? (g.x - _mdS.offX).toFixed(1) : g.x.toFixed(1);
+            const yVal = isFound && !_mdS.noMong ? toBottomRightYFam(g.y - _mdS.offY, mongH).toFixed(1) : toBottomRightYFam(g.y, g.height).toFixed(1);
+
+            famRowsHtml += `
+              <tr>
+                <td style="text-align:center; font-weight:700;">${sttCounter}</td>
+                <td style="text-align:center; font-weight:800;">${g.name}</td>
+                <td style="text-align:center;">${rowDesc}</td>
+                <td style="text-align:center;">${g.width}×${g.height}</td>
+                <td style="text-align:center; color:#0369a1;">${mongDisplay}</td>
+                <td style="text-align:center;">${xVal} / ${yVal}</td>
+                <td style="text-align:center; font-family:'Times New Roman', serif;">
+                  <span style="display:inline-block; padding:1px 5px; border-radius:3px; background:${fi.meta.badgeBg}; border:1px solid ${fi.meta.stroke}; color:${fi.meta.text}; font-weight:800; font-size:7.6px;">${fi.meta.shortLabel}</span>
+                </td>
+                <td style="font-family:'Times New Roman', serif; font-size:8.2px;">${fi.note} • <span style="color:#b45309;">${dW.cung}×${dH.cung}</span></td>
+              </tr>
+            `;
+          });
+        });
+
+        const liveWmFam = (siteWidth / 100).toFixed(2);
+        const liveHmFam = (siteHeight / 100).toFixed(2);
+        container.innerHTML = `
+          <div class="print-sheet-inner">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:nowrap; gap:8px; border-bottom:2px solid #7f1d1d; padding-bottom:4px; margin-bottom:6px;">
+              <div style="font-size:11px; font-weight:900; text-transform:uppercase; color:#7f1d1d; white-space:nowrap;">
+                BẢNG PHÂN BỔ ${sortedAll.length} NGÔI MỘ THEO GIA ĐÌNH (${liveWmFam}M × ${liveHmFam}M)${isFound ? ' — CHẾ ĐỘ MÓNG' : ''}
+              </div>
+              <div style="text-align:right; font-size:9.8px; white-space:nowrap; flex-shrink:0; color:#334155;">
+                <strong>Ngày:</strong> ${new Date().toLocaleDateString('vi-VN')} | <strong>Thiết kế:</strong> Thìn Đỗ (0888819957)
+              </div>
+            </div>
+
+            <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:6px; table-layout:fixed;">
+              <colgroup>
+                <col style="width:4%;">
+                <col style="width:9.5%;">
+                <col style="width:8.5%;">
+                <col style="width:8%;">
+                <col style="width:11%;">
+                <col style="width:12.5%;">
+                <col style="width:14.5%;">
+                <col style="width:32%;">
+              </colgroup>
+              <thead>
+                <tr style="background:#7f1d1d; color:#ffffff;">
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">STT</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">MÃ MỘ</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">VỊ TRÍ</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">ĐÁ (cm)</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">MÓNG (cm)</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">${isFound ? 'MÓNG X/Y' : 'ĐÁ X/Y'}</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">GIA ĐÌNH</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:left;">GHI CHÚ VỊ TRÍ &amp; LỖ BAN (38.8cm)</th>
+                </tr>
+              </thead>
+              <tbody>${famRowsHtml}</tbody>
+            </table>
+
+            <div style="font-size:9.5px; font-weight:900; color:#7f1d1d; text-transform:uppercase; margin:4px 0 3px;">TỔNG HỢP SỐ LƯỢNG MỘ THEO HỘ GIA ĐÌNH</div>
+            <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:6px;">
+              <thead>
+                <tr>
+                  <th style="background:#7f1d1d; color:#fff; text-align:left; width:22%;">Hộ gia đình / Ông Bà</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center; width:14%;">Suất chính</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center; width:13%;">Suất đời 4</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center; width:14%;">Tổng số mộ</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:left;">Vị trí các hàng trên mặt bằng</th>
+                </tr>
+              </thead>
+              <tbody style="font-family:'Times New Roman', serif;">
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Mộ Ông Bà</strong></td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;"><strong>02 mộ</strong></td><td style="font-family:'Times New Roman',serif;">Dãy Giữa – Hàng 1 (MỘ BÀ &amp; MỘ ÔNG)</td></tr>
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Gia đình Ông Thanh</strong></td><td style="text-align:center;">3,0 cặp (6)</td><td style="text-align:center;">1,0 cặp (2)</td><td style="text-align:center;"><strong>08 mộ</strong></td><td style="font-family:'Times New Roman',serif;">Dãy Trái: Hàng 1, Hàng 3, Hàng 4, Hàng 5 (MỘ 01–02, 11–12, 17–18, 23–24)</td></tr>
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Gia đình Bà Liên</strong></td><td style="text-align:center;">1,0 cặp (2)</td><td style="text-align:center;">—</td><td style="text-align:center;"><strong>02 mộ</strong></td><td style="font-family:'Times New Roman',serif;">Dãy Trái – Hàng 2 (MỘ 05, MỘ 06)</td></tr>
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Gia đình Ông Hiểu</strong></td><td style="text-align:center;">4,0 cặp (8)</td><td style="text-align:center;">1,0 cặp (2)</td><td style="text-align:center;"><strong>10 mộ</strong></td><td style="font-family:'Times New Roman',serif;">Dãy Giữa: Hàng 2–5 (MỘ 07–08, 13–14, 19–20, 25–26) + Dãy Trái Hàng 6 (MỘ 28–29)</td></tr>
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Gia đình Ông Đính</strong></td><td style="text-align:center;">4,5 cặp (9)</td><td style="text-align:center;">1,0 cặp (2)</td><td style="text-align:center;"><strong>11 mộ + 01 nhỏ</strong></td><td style="font-family:'Times New Roman',serif;">Toàn bộ Dãy Phải Hàng 1–6 (MỘ 03–04, 09–10, 15–16, 21–22, 27, 30–31) + MỘ NHỎ góc trái H6</td></tr>
+                <tr style="background:#fef3c7; font-weight:800; color:#78350f;"><td style="font-family:'Times New Roman',serif;">TỔNG CỘNG TOÀN KHU</td><td style="text-align:center;">12,5 cặp (25)</td><td style="text-align:center;">3,0 cặp (6)</td><td style="text-align:center;">34 mộ</td><td style="font-family:'Times New Roman',serif;">2 Mộ Ông Bà + 25 suất chính + 6 suất đời 4 + 1 Mộ nhỏ = 34 ngôi mộ</td></tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; border-top:1px dashed #94a3b8; padding-top:4px;">
+              <div style="font-size:8.8px; color:#475569; font-family:'Times New Roman', serif;"><em>Ghi chú: Dữ liệu đồng bộ 100% giữa Bản vẽ 2D CAD, Quy ước sử dụng và Bản trích xuất quy hoạch theo hộ gia đình (${sortedAll.length} ngôi mộ).</em></div>
+              <div style="font-weight:800; font-size:11px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       let rowsHtml = '';
 
@@ -10759,7 +11637,7 @@
               ${sheetTitle}
             </div>
             <div style="text-align:right; font-size:10px; white-space:nowrap; flex-shrink:0; color:#334155;">
-              <strong>Ngày:</strong> ${new Date().toLocaleDateString('vi-VN')} 
+              <strong>Ngày:</strong> ${new Date().toLocaleDateString('vi-VN')} | <strong>Thiết kế:</strong> Thìn Đỗ (0888819957)
             </div>
           </div>
 
@@ -10813,7 +11691,7 @@
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; padding:0 2px;">
             <div style="font-size:8.4px; color:#475569;"><em>Ghi chú: Quy ước gốc tọa độ (0, 0) tại góc trên bên trái; trục X tính từ trái sang phải (0→735cm, lấy tại góc trên trái cấu kiện), trục Y tính từ trên xuống dưới (0→1100cm, lấy tại góc dưới phải cấu kiện); hồ sơ kỹ thuật chuẩn A4 gồm Trang 1 (Bản vẽ CAD 1:50) và Bảng tọa độ thông số kỹ thuật ${sorted.length} ngôi mộ.</em></div>
-            
+            <div style="font-weight:800; font-size:10.5px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
           </div>
           </div>
         </div>
@@ -11064,10 +11942,331 @@
       img.src = blobURL;
     }
 
-    function exportExcelReport() { showToast('Tính năng xuất dự toán đã được ẩn ở bản web công khai.'); }
-    function exportWordReport() { showToast('Tính năng xuất thuyết minh đã được ẩn ở bản web công khai.'); }
-    function openQuantitiesModal() { showToast('Bảng dự toán tài chính đã được ẩn ở bản web công khai.'); }
-    function closeQuantitiesModal() {}
+    // 2. XUẤT EXCEL ĐỊNH DẠNG CHUẨN (.CSV UTF-8 BOM MỞ EXCEL 100% CÓ DẤU)
+    function exportExcelReport() {
+      const siteArea = (siteWidth * siteHeight) / 10000;
+      let graveArea = 0;
+      graves.forEach(g => { graveArea += (g.width * g.height) / 10000; });
+      const langArea = (fixedElements.langTho.width * fixedElements.langTho.height) / 10000;
+      const cuonThuArea = (147 * 20) / 10000; // Đá 147x20cm (Móng 167x40cm)
+      const totalBuilt = graveArea + langArea + cuonThuArea;
+      const density = (totalBuilt / siteArea) * 100;
+
+      let csv = '\uFEFF'; // UTF-8 BOM cho Excel
+      csv += 'CÔNG TRÌNH: QUY HOẠCH KHU LĂNG MỘ ĐÁ GIA TỘC\n';
+      csv += 'THIẾT KẾ: THÌN ĐỖ - ĐIỆN THOẠI: 0888819957\n';
+      csv += `KÍCH THƯỚC KHUÔN VIÊN: ${(siteWidth / 100).toFixed(2)}m × ${(siteHeight / 100).toFixed(2)}m | TỔNG DIỆN TÍCH: ${siteArea.toFixed(2)} m2\n`;
+      csv += 'QUY CÁCH PHONG THỦY: THƯỚC LỖ BAN 38.8cm ÂM TRẠCH • ĐÁ XANH NGUYÊN KHỐI\n';
+      csv += 'NGÀY XUẤT HỒ SƠ: ' + new Date().toLocaleString('vi-VN') + '\n\n';
+
+      // BẢNG 1: CHỈ TIÊU KỸ THUẬT
+      csv += '=== BẢNG 1: TỔNG HỢP CHỈ TIÊU KỸ THUẬT & DIỆN TÍCH KHU ĐẤT ===\n';
+      csv += 'STT,Chỉ Tiêu Quy Hoạch,Giá Trị Kỹ Thuật,Đơn Vị,Đánh Giá Phong Thủy\n';
+      csv += `1,Chiều rộng phủ bì,${(siteWidth / 100).toFixed(2)},m,Đoạn tường trước và sau\n`;
+      csv += `2,Chiều dài phủ bì,${(siteHeight / 100).toFixed(2)},m,Đoạn tường tả và hữu\n`;
+      const _ibEx = getInnerBounds();
+      csv += `3,Kích thước lòng trong,${((_ibEx.rightInner - _ibEx.leftInner) / 100).toFixed(2)} × ${((_ibEx.bottomInner - _ibEx.topInner) / 100).toFixed(2)},m,Diện tích sử dụng nội bộ sau trừ rào\n`;
+      csv += `4,Độ dày tường bao,${wallThickness},cm,Tường đá kín bao bọc tàng phong\n`;
+      csv += `5,Hành lang Trục Thần Đạo,61..129,cm,Lối đi xuyên suốt tụ khí\n`;
+      csv += `6,Mật độ xây dựng,${density.toFixed(1)},%,Chuẩn phong thủy âm trạch\n`;
+      csv += `7,Tổng số ngôi mộ quy hoạch,${graves.length},Ngôi,Bố trí 6 hàng (34 ngôi - bỏ M29, M33)\n\n`;
+
+      // BẢNG 2: DANH MỤC CHI TIẾT CÁC NGÔI MỘ
+      const isFamCsv = (exportDataScope === 'family');
+      csv += '=== BẢNG 2: BẢNG KÊ CHI TIẾT THÔNG SỐ TOÀN BỘ CÁC NGÔI MỘ ===\n';
+      csv += isFamCsv
+        ? 'STT,Ký Hiệu / Mộ,Hàng,Dãy,Gia Đình Thụ Hưởng,Ghi Chú Vị Trí,Loại Mộ,Tọa Độ X (cm),Tọa Độ Y (cm),Rộng Đá (cm),Dài Đá (cm),Lỗ Ban Rộng,Lỗ Ban Dài,Rộng Móng (cm),Dài Móng (cm),Khe Trái (cm),Khe Phải (cm),Khe Trên (cm),Cách Tim Thần Đạo (cm)\n'
+        : 'STT,Ký Hiệu / Mộ,Hàng,Loại Mộ,Tọa Độ X (cm),Tọa Độ Y (cm),Rộng Đá (cm),Dài Đá (cm),Lỗ Ban Rộng,Lỗ Ban Dài,Rộng Móng (cm),Dài Móng (cm),Khe Trái (cm),Khe Phải (cm),Khe Trên (cm),Cách Tim Thần Đạo (cm)\n';
+
+      graves.forEach((g, idx) => {
+        const lbW = getLoBanCung(g.width);
+        const lbL = getLoBanCung(g.height);
+        const _mdEx = getGraveMongDims(g);
+        const mongW = _mdEx.w;
+        const mongL = _mdEx.h;
+        const cl = calculateGraveClearances(g);
+        const centerX = g.x + g.width / 2;
+        const distAxis = Math.abs(centerX - (siteWidth / 2));
+        const side = centerX < (siteWidth / 2) ? 'Tả' : 'Hữu';
+        if (isFamCsv) {
+          const fi = getGraveFamilyInfo(g);
+          const colLabel = fi.col === 'left' ? 'Dãy Trái' : (fi.col === 'middle' ? 'Dãy Giữa' : 'Dãy Phải');
+          csv += `${idx + 1},"${g.name}",H${g.row || 1},"${colLabel}","${fi.meta.label}","${fi.note}","${g.type === 'ongba' ? 'Ông Bà' : (g.type === 'cho' ? 'Mộ Chờ' : 'Mộ Con')}",${g.x},${g.y},${g.width},${g.height},"${lbW.name}","${lbL.name}",${mongW},${mongL},${cl ? (cl.leftGap !== null ? cl.leftGap.toFixed(1) : cl.distToLeftWall.toFixed(1)) : ''},${cl ? (cl.rightGap !== null ? cl.rightGap.toFixed(1) : cl.distToRightWall.toFixed(1)) : ''},${cl ? (cl.topGap !== null ? cl.topGap.toFixed(1) : '') : ''},"${side} ${distAxis.toFixed(1)}"\n`;
+        } else {
+          csv += `${idx + 1},"${g.name}",H${g.row || 1},"${g.type === 'ongba' ? 'Ông Bà' : (g.type === 'cho' ? 'Mộ Chờ' : 'Mộ Con')}",${g.x},${g.y},${g.width},${g.height},"${lbW.name}","${lbL.name}",${mongW},${mongL},${cl ? (cl.leftGap !== null ? cl.leftGap.toFixed(1) : cl.distToLeftWall.toFixed(1)) : ''},${cl ? (cl.rightGap !== null ? cl.rightGap.toFixed(1) : cl.distToRightWall.toFixed(1)) : ''},${cl ? (cl.topGap !== null ? cl.topGap.toFixed(1) : '') : ''},"${side} ${distAxis.toFixed(1)}"\n`;
+        }
+      });
+      if (isFamCsv) {
+        csv += '\n=== TỔNG HỢP PHÂN BỔ THEO HỘ GIA ĐÌNH ===\n';
+        csv += 'Hộ Gia Đình,Số Lượng Mộ,Vị Trí Các Hàng\n';
+        csv += '"Mộ Ông Bà",2,"Dãy Giữa - Hàng 1 (MỘ BÀ, MỘ ÔNG)"\n';
+        csv += '"Gia đình Ông Thanh",8,"Dãy Trái - Hàng 1, Hàng 3, Hàng 4, Hàng 5"\n';
+        csv += '"Gia đình Bà Liên",2,"Dãy Trái - Hàng 2"\n';
+        csv += '"Gia đình Ông Hiểu",10,"Dãy Giữa - Hàng 2, 3, 4, 5 & Dãy Trái - Hàng 6"\n';
+        csv += '"Gia đình Ông Đính",12 (11 mộ + 1 mộ nhỏ),"Toàn bộ Dãy Phải Hàng 1–6 & Mộ nhỏ góc trái Hàng 6"\n';
+      }
+      csv += '\n';
+
+      // BẢNG 3: DỰ TOÁN KHỐI LƯỢNG KINH PHÍ
+      const ongbaCount = graves.filter(g => g.type === 'ongba').length;
+      const conCount = graves.filter(g => g.type === 'con').length;
+      const choCount = graves.filter(g => g.type === 'cho').length;
+
+      csv += '=== BẢNG 3: DỰ TOÁN KHỐI LƯỢNG VẬT TƯ & KINH PHÍ ĐẦU TƯ ===\n';
+      csv += 'STT,Hạng Mục Công Trình,Quy Cách Kích Thước,Số Lượng,Đơn Vị,Đơn Giá Tạm Tính (VNĐ),Thành Tiền Tạm Tính (VNĐ)\n';
+      csv += `1,Lăng Thờ Đá Chính Cánh Phong,520 × 70 × 320 cm,1,Bộ,125000000,125000000\n`;
+      csv += `2,Mộ Đá Ông Bà (Đá xanh nguyên khối),89 × 147 × 107 cm,${ongbaCount},Ngôi,32000000,${ongbaCount * 32000000}\n`;
+      csv += `3,Mộ Đá Con Cháu Chuẩn Lỗ Ban,81 × 127 × 89 cm,${conCount},Ngôi,22000000,${conCount * 22000000}\n`;
+      if (choCount > 0) {
+        csv += `4,Hố Chờ Móng Âm Dự Phòng,101 × 147 cm,${choCount},Hố,4500000,${choCount * 4500000}\n`;
+      }
+      csv += `5,Cuốn Thư Đá Chắn Phong Thủy,147 × 40 × 127 cm,1,Chiếc,28000000,28000000\n`;
+      csv += `6,Hệ Trụ Cổng Đá (2 Trụ Chính 30x30 + 2 Trụ Phụ 25x25),30x30 & 25x25 cm,4,Trụ,8500000,34000000\n`;
+      csv += `7,Lan Can Đá Tự Nhiên Bao Quanh,Dày 15cm - Cao 75cm,1,Trọn Gói,78000000,78000000\n`;
+      csv += `8,Đá Tự Nhiên Lát Nền Sân Minh Đường,30 × 30 × 3 cm,45,m2,750000,33750000\n`;
+      csv += `9,Bê Tông Giằng Móng Âm M150,Đáy dày 15cm,18,m3,1650000,29700000\n`;
+
+      const totalEst = 125000000 + (ongbaCount * 32000000) + (conCount * 22000000) + (choCount * 4500000) + 28000000 + 34000000 + 78000000 + 33750000 + 29700000;
+      csv += `\n,,,TỔNG CỘNG KINH PHÍ DỰ TOÁN,,,,${totalEst.toLocaleString('vi-VN')} VNĐ\n`;
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const csvSuffix = isFamCsv ? '_TheoGiaDinh' : '';
+      triggerFileDownload(blob, `Bang_Ke_Quy_Hoach_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m${csvSuffix}.csv`);
+      showToast(isFamCsv ? '🎉 Đã xuất file Excel Theo Gia Đình thành công!' : '🎉 Đã xuất file Excel bảng tính chi tiết thành công!');
+    }
+
+    // 3. XUẤT THUYẾT MINH WORD ĐỊNH DẠNG CHUẨN NGHỊ ĐỊNH 30
+    function exportWordReport() {
+      const siteArea = (siteWidth * siteHeight) / 10000;
+      let graveArea = 0;
+      graves.forEach(g => { graveArea += (g.width * g.height) / 10000; });
+      const langArea = (fixedElements.langTho.width * fixedElements.langTho.height) / 10000;
+      const cuonThuArea = (cuonThu.width * cuonThu.height) / 10000;
+      const totalBuilt = graveArea + langArea + cuonThuArea;
+      const density = (totalBuilt / siteArea) * 100;
+      const ongbaCount = graves.filter(g => g.type === 'ongba').length;
+      const conCount = graves.filter(g => g.type === 'con').length;
+      const choCount = graves.filter(g => g.type === 'cho').length;
+      const totalEst = 125000000 + (ongbaCount * 32000000) + (conCount * 22000000) + (choCount * 4500000) + 28000000 + 34000000 + 78000000 + 33750000 + 29700000;
+
+      let wordHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset='utf-8'>
+          <title>Thuyết Minh Thiết Kế Quy Hoạch Lăng Mộ Đá Gia Tộc</title>
+          <style>
+            @page {
+              size: A4 portrait;
+              margin: 20mm 15mm 20mm 30mm;
+            }
+            body {
+              font-family: 'Times New Roman', serif;
+              font-size: 13.5pt;
+              line-height: 1.25;
+              color: #000000;
+              text-align: justify;
+            }
+            h1 {
+              font-size: 16pt;
+              text-align: center;
+              font-weight: bold;
+              text-transform: uppercase;
+              margin-top: 20px;
+              margin-bottom: 8px;
+            }
+            h2 {
+              font-size: 14pt;
+              font-weight: bold;
+              color: #0c4a6e;
+              margin-top: 14px;
+              margin-bottom: 6px;
+            }
+            h3 {
+              font-size: 13.5pt;
+              font-weight: bold;
+              font-style: italic;
+              margin-top: 10px;
+              margin-bottom: 4px;
+            }
+            p {
+              margin: 4px 0;
+              text-indent: 1.27cm;
+            }
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 10px 0;
+              font-size: 11pt;
+            }
+            th, td {
+              border: 1px solid #000000;
+              padding: 5px 6px;
+              vertical-align: middle;
+            }
+            th {
+              background-color: #f1f5f9;
+              font-weight: bold;
+              text-align: center;
+            }
+            .no-indent {
+              text-indent: 0 !important;
+            }
+            .center {
+              text-align: center;
+            }
+            .sign-box {
+              width: 100%;
+              margin-top: 25px;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="center no-indent" style="font-size:12pt; font-weight:bold;">
+            CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>
+            <span style="border-bottom:1.5px solid #000; padding-bottom:3px; display:inline-block;">Độc lập - Tự do - Hạnh phúc</span>
+          </div>
+
+          <h1>THUYẾT MINH THIẾT KẾ QUY HOẠCH<br>KHU LĂNG MỘ ĐÁ GIA TỘC</h1>
+          <div class="center no-indent" style="font-style:italic; font-size:11.5pt; margin-bottom:15px;">
+            (Khuôn viên: ${(siteWidth / 100).toFixed(2)}m × ${(siteHeight / 100).toFixed(2)}m - Quy hoạch 28 ngôi mộ phong thủy Lỗ Ban)
+          </div>
+
+          <p class="no-indent" style="font-weight:bold; margin-bottom:10px;">
+            • Thiết kế: Thìn Đỗ (Điện thoại: 0888819957)<br>
+            • Địa điểm quy hoạch: Khuôn viên đá tự nhiên nguyên khối phong thủy âm trạch<br>
+            • Quy chuẩn áp dụng: Thước Lỗ Ban 38.8cm âm phần • Tiêu chuẩn xây dựng TCVN
+          </p>
+
+          <h2>CHƯƠNG I: CĂN CỨ VÀ NGUYÊN TẮC THIẾT KẾ PHONG THỦY ÂM TRẠCH</h2>
+          <p>
+            Quy hoạch lăng mộ đá gia tộc là công trình tâm linh mang ý nghĩa phụng thờ tiên tổ, cầu phúc lộc trường tồn cho con cháu dòng họ. Toàn bộ thiết kế được xây dựng dựa trên nguyên tắc <strong>"Tụ Khí - Tàng Phong - Minh Đường Tụ Thủy"</strong> kết hợp với hệ số đo đạc chuẩn mực của <strong>Thước Lỗ Ban 38.8cm âm trạch</strong>.
+          </p>
+          <p>
+            Các cung số trên thước Lỗ Ban được tuyển chọn kỹ lưỡng: Cung ĐINH (Đăng khoa, Tiến bảo), Cung VƯỢNG (Thiên đức, Hỷ sự), Cung NGHĨA (Thêm đinh, Ích lợi), Cung QUAN (Thuận khoa, Phú quý), Cung HƯNG (Hưng vượng, Quý tử) và Cung TÀI (Nghinh phúc, Phúc lộc). Tuyệt đối loại bỏ các cung hung hiểm (Khổ, Hại, Tử, Thất).
+          </p>
+
+          <h2>CHƯƠNG II: HIỆN TRẠNG & GIẢI PHÁP TỔNG MẶT BẰNG</h2>
+          <p>
+            1. <strong>Quy mô khuôn viên đất:</strong> Chiều rộng phủ bì là ${(siteWidth / 100).toFixed(2)}m, chiều dài phủ bì là ${(siteHeight / 100).toFixed(2)}m. Tường bao đá dày ${wallThickness}cm kiên cố. Tường bao bên phải là <em>tường kín liên tục (bỏ hoàn toàn cổng phụ)</em> nhằm bảo toàn nguyên vẹn long mạch, tránh thoát khí âm trạch.
+          </p>
+          <p>
+            2. <strong>Hai Trục Thần Đạo song hành:</strong> Bố trí 2 Trục Thần Đạo song hành hai bên (Trục Tả ven Mộ 02 & Mộ Bà; Trục Hữu ven Mộ Ông & Mộ 05) với bề rộng đồng nhất đúng <strong>61.5cm xuyên suốt</strong> từ Lăng thờ chính qua 5 hàng mộ ra đến Cuốn thư đá. Đảm bảo thông khí âm dương và tạo lối đi lại rộng rãi, trang trọng, tôn kính khi gia quyến vào dâng hương.
+          </p>
+          <p>
+            3. <strong>Bố cục 5 Hàng Mộ phân cấp và Mộ Nhỏ:</strong>
+            <br>- <em>Hàng 1 (Hàng Tiên Tổ):</em> Đặt Mộ Bà (${graves.find(x => x.id === 'm1_03')?.width || 89}×${graves.find(x => x.id === 'm1_03')?.height || 147}cm) và Mộ Ông (${graves.find(x => x.id === 'm1_04')?.width || 89}×${graves.find(x => x.id === 'm1_04')?.height || 147}cm) có kích thước bề thế nhất, đầu mộ cách Lăng thờ chính đúng 80cm tạo khoảng sân tế lễ tôn nghiêm.
+            <br>- <em>Hàng 2:</em> Gồm 6 ngôi mộ, trong đó Mộ 11 và Mộ 12 cách Mộ 17 và Mộ 18 (Hàng 3) đúng 30cm đá.
+            <br>- <em>Hàng 3, 4:</em> Mỗi hàng gồm 6 ngôi mộ con cháu quy cách đồng bộ 61×107cm (Cung Quý Tử & Hoạnh Tài), các hàng cách nhau đúng 30cm theo phương dọc.
+            <br>- <em>Hàng 5:</em> Bố trí 4 ngôi mộ dạt đều sang hai bên, chừa khoảng sân minh đường trung tâm 294cm sau cuốn thư đá.
+            <br>- <em>Mộ Nhỏ góc cổng trái:</em> Kích thước 50×81cm chuẩn cung Đỏ Lỗ Ban 38.8cm (Cung Vượng & Cung Đinh), cách tường trái 10cm.
+            <br>- <em>Hệ thống móng mộ:</em> Tăng 20cm so với đá cho tất cả các ngôi mộ (vỉa móng 10cm mỗi bên).
+            <br>- <em>Mặt tiền đằng cổng:</em> Bố trí 2 cột chính (30×30cm) và 2 cột phụ (25×25cm), bỏ bớt 2 trụ cột giữa.
+          </p>
+          <p>
+            4. <strong>Khoảng trống dự phòng 1.7m:</strong> Phía cuối hai bên cuốn thư chừa lại khoảng đất trống rộng ~1.7m để dự phòng quy hoạch thêm hàng mộ cho các thế hệ tương lai.
+          </p>
+
+          <h2>CHƯƠNG III: BẢNG TỔNG HỢP DANH MỤC THÔNG SỐ ${graves.length} NGÔI MỘ${exportDataScope === 'family' ? ' (PHÂN BỔ THEO GIA ĐÌNH)' : ''}</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:25px;">STT</th>
+                <th>Ký Hiệu / Tên Mộ</th>
+                <th style="width:35px;">Hàng</th>
+                ${exportDataScope === 'family' ? '<th>Gia Đình Thụ Hưởng</th>' : ''}
+                <th>Kích Thước Đá (cm)</th>
+                <th>Cung Lỗ Ban</th>
+                <th>Kích Thước Móng (cm)</th>
+                <th>Khoảng Hở Tường / Lối</th>
+                <th>Vị Trí So Trục Thần Đạo</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      graves.forEach((g, idx) => {
+        const lbW = getLoBanCung(g.width);
+        const lbL = getLoBanCung(g.height);
+        const _mdWd = getGraveMongDims(g);
+        const mongW = _mdWd.w;
+        const mongL = _mdWd.h;
+        const cl = calculateGraveClearances(g);
+        const centerX = g.x + g.width / 2;
+        const distAxis = Math.abs(centerX - (siteWidth / 2));
+        const side = centerX < (siteWidth / 2) ? 'Bên Tả' : 'Bên Hữu';
+        const fiWd = exportDataScope === 'family' ? getGraveFamilyInfo(g) : null;
+
+        wordHtml += `
+          <tr>
+            <td class="center">${idx + 1}</td>
+            <td><strong>${g.name}</strong> (${g.type === 'ongba' ? 'Ông Bà' : (g.type === 'cho' ? 'Chờ' : 'Con')})</td>
+            <td class="center">H${g.row || 1}</td>
+            ${fiWd ? `<td><strong>${fiWd.meta.label}</strong></td>` : ''}
+            <td class="center">${g.width} × ${g.height}</td>
+            <td>${lbW.name} - ${lbL.name}</td>
+            <td class="center">${mongW} × ${mongL}</td>
+            <td class="center">${cl ? (cl.leftGap !== null ? cl.leftGap.toFixed(0) : cl.distToLeftWall.toFixed(0)) : ''} / ${cl ? (cl.rightGap !== null ? cl.rightGap.toFixed(0) : cl.distToRightWall.toFixed(0)) : ''} cm</td>
+            <td>${side} (${distAxis.toFixed(1)} cm)</td>
+          </tr>
+        `;
+      });
+
+      wordHtml += `
+            </tbody>
+          </table>
+
+          <h2>CHƯƠNG IV: BẢNG DỰ TOÁN KHỐI LƯỢNG KINH PHÍ ĐẦU TƯ</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:25px;">STT</th>
+                <th>Hạng Mục Cấu Kiện</th>
+                <th>Quy Cách / Kích Thước</th>
+                <th>Số Lượng</th>
+                <th>Đơn Vị</th>
+                <th>Thành Tiền Tạm Tính (VNĐ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td>Lăng Thờ Đá Chính Cánh Phong</td><td>520 × 70 × 320 cm</td><td class="center">1</td><td class="center">Bộ</td><td style="text-align:right;">125.000.000</td></tr>
+              <tr><td class="center">2</td><td>Mộ Đá Ông Bà Tự Nhiên Khối</td><td>89 × 147 × 107 cm</td><td class="center">${ongbaCount}</td><td class="center">Ngôi</td><td style="text-align:right;">${(ongbaCount * 32000000).toLocaleString('vi-VN')}</td></tr>
+              <tr><td class="center">3</td><td>Mộ Đá Con Cháu Chuẩn Lỗ Ban</td><td>81 × 127 × 89 cm</td><td class="center">${conCount}</td><td class="center">Ngôi</td><td style="text-align:right;">${(conCount * 22000000).toLocaleString('vi-VN')}</td></tr>
+              ${choCount > 0 ? `<tr><td class="center">4</td><td>Hố Chờ Móng Âm Dự Phòng</td><td>101 × 147 cm</td><td class="center">${choCount}</td><td class="center">Hố</td><td style="text-align:right;">${(choCount * 4500000).toLocaleString('vi-VN')}</td></tr>` : ''}
+              <tr><td class="center">5</td><td>Cuốn Thư Đá Chắn Phong Thủy</td><td>147 × 40 × 127 cm</td><td class="center">1</td><td class="center">Chiếc</td><td style="text-align:right;">28.000.000</td></tr>
+              <tr><td class="center">6</td><td>Hệ Trụ Cổng Đá (2 Trụ Chính 30×30 + 2 Trụ Phụ 25×25)</td><td>30×30 & 25×25 cm</td><td class="center">4</td><td class="center">Trụ</td><td style="text-align:right;">34.000.000</td></tr>
+              <tr><td class="center">7</td><td>Lan Can Đá Bao Quanh Khu Đất</td><td>Dày 15cm - Cao 75cm</td><td class="center">1</td><td class="center">Gói</td><td style="text-align:right;">78.000.000</td></tr>
+              <tr><td class="center">8</td><td>Đá Tự Nhiên Lát Nền Sân Minh Đường</td><td>30 × 30 × 3 cm</td><td class="center">45</td><td class="center">m2</td><td style="text-align:right;">33.750.000</td></tr>
+              <tr><td class="center">9</td><td>Bê Tông Giằng Móng Âm M150</td><td>Đáy dày 15cm liên kết</td><td class="center">18</td><td class="center">m3</td><td style="text-align:right;">29.700.000</td></tr>
+              <tr style="font-weight:bold; background-color:#f8fafc;">
+                <td colspan="5" style="text-align:right;">TỔNG KINH PHÍ DỰ TOÁN CÔNG TRÌNH:</td>
+                <td style="text-align:right; color:#b91c1c;">${totalEst.toLocaleString('vi-VN')} VNĐ</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>CHƯƠNG V: KẾT LUẬN & HƯỚNG DẪN THI CÔNG</h2>
+          <p>
+            Mặt bằng quy hoạch lăng mộ đá gia tộc đã giải quyết triệt để bài toán thông thủy, khoảng cách di chuyển thuận tiện và tính toán chuẩn mực cung tài lộc âm trạch. Đề nghị chủ đầu tư thi công hệ thống móng âm giằng liền khối trước khi lắp đặt phần đá nổi để chống lún nghiêng và bền vững thiên thu.
+          </p>
+
+          <table class="sign-box" style="border:none; width:100%;">
+            <tr style="border:none;">
+              <td style="border:none; width:55%;"></td>
+              <td style="border:none; width:45%; text-align:right; padding-right:25px;">
+                <strong style="font-size:14px; font-family:'Times New Roman', serif;">Thiết kế: Thìn Đỗ</strong>
+              </td>
+            </tr>
+          </table>
+        
+          </body>
+        </html>
+      `;
+
+      const blob = new Blob([wordHtml], { type: 'application/msword;charset=utf-8' });
+      const wdSuffix = exportDataScope === 'family' ? '_TheoGiaDinh' : '';
+      triggerFileDownload(blob, `Thuyet_Minh_Quy_Hoach_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m${wdSuffix}.doc`);
+      showToast('🎉 Đã xuất file Word Thuyết Minh Quy Hoạch chuẩn Nghị định 30!');
+    }
 
     function triggerFileDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
@@ -11080,6 +12279,59 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
       }, 300);
+    }
+
+    // =====================================================================
+    // BẢNG THỐNG KÊ KHỐI LƯỢNG & DỰ TOÁN (MODAL QUANTITIES)
+    // =====================================================================
+    function openQuantitiesModal() {
+      const body = document.getElementById('modalQuantitiesBody');
+      if (!body) return;
+
+      const ongbaCount = graves.filter(g => g.type === 'ongba').length;
+      const conCount = graves.filter(g => g.type === 'con').length;
+      const choCount = graves.filter(g => g.type === 'cho').length;
+      const totalEst = 125000000 + (ongbaCount * 32000000) + (conCount * 22000000) + (choCount * 4500000) + 28000000 + 34000000 + 78000000 + 33750000 + 29700000;
+
+      body.innerHTML = `
+        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+          Bảng dự toán chi tiết khối lượng vật tư và kinh phí xây dựng khuôn viên lăng mộ đá (${(siteWidth / 100).toFixed(2)}m × ${(siteHeight / 100).toFixed(2)}m).
+        </div>
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th style="width:25px;">STT</th>
+              <th>Hạng Mục Cấu Kiện</th>
+              <th>Kích Thước</th>
+              <th style="width:40px;">SL</th>
+              <th style="width:40px;">ĐVT</th>
+              <th style="text-align:right;">Đơn Giá (VNĐ)</th>
+              <th style="text-align:right;">Thành Tiền (VNĐ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Lăng Thờ Đá Chính Cánh Phong</td><td>520 × 70 × 320 cm</td><td>1</td><td>Bộ</td><td style="text-align:right;">125.000.000</td><td style="text-align:right; font-weight:bold;">125.000.000</td></tr>
+            <tr><td>2</td><td>Mộ Đá Ông Bà (Đá xanh nguyên khối)</td><td>89 × 147 × 107 cm</td><td>${ongbaCount}</td><td>Ngôi</td><td style="text-align:right;">32.000.000</td><td style="text-align:right; font-weight:bold;">${(ongbaCount * 32000000).toLocaleString('vi-VN')}</td></tr>
+            <tr><td>3</td><td>Mộ Đá Con Cháu Lỗ Ban Cát</td><td>81 × 127 × 89 cm</td><td>${conCount}</td><td>Ngôi</td><td style="text-align:right;">22.000.000</td><td style="text-align:right; font-weight:bold;">${(conCount * 22000000).toLocaleString('vi-VN')}</td></tr>
+            ${choCount > 0 ? `<tr><td>4</td><td>Hố Chờ Móng Âm Dự Phòng</td><td>101 × 147 cm</td><td>${choCount}</td><td>Hố</td><td style="text-align:right;">4.500.000</td><td style="text-align:right; font-weight:bold;">${(choCount * 4500000).toLocaleString('vi-VN')}</td></tr>` : ''}
+            <tr><td>5</td><td>Cuốn Thư Đá Chắn Phong Thủy</td><td>147 × 40 × 127 cm</td><td>1</td><td>Chiếc</td><td style="text-align:right;">28.000.000</td><td style="text-align:right; font-weight:bold;">28.000.000</td></tr>
+            <tr><td>6</td><td>Hệ Trụ Cổng Đá (2 Trụ Chính 30×30 + 2 Trụ Phụ 25×25)</td><td>30×30 & 25×25 cm</td><td>4</td><td>Trụ</td><td style="text-align:right;">8.500.000</td><td style="text-align:right; font-weight:bold;">34.000.000</td></tr>
+            <tr><td>7</td><td>Lan Can Đá Tự Nhiên Bao Quanh</td><td>Dày 15cm - Cao 75cm</td><td>1</td><td>Gói</td><td style="text-align:right;">78.000.000</td><td style="text-align:right; font-weight:bold;">78.000.000</td></tr>
+            <tr><td>8</td><td>Đá Tự Nhiên Lát Nền Sân</td><td>30 × 30 × 3 cm</td><td>45</td><td>m2</td><td style="text-align:right;">750.000</td><td style="text-align:right; font-weight:bold;">33.750.000</td></tr>
+            <tr><td>9</td><td>Bê Tông Giằng Móng Âm M150</td><td>Đáy dày 15cm</td><td>18</td><td>m3</td><td style="text-align:right;">1.650.000</td><td style="text-align:right; font-weight:bold;">29.700.000</td></tr>
+            <tr style="background:rgba(14, 165, 233, 0.15); font-weight:bold;">
+              <td colspan="6" style="text-align:right; color:#38bdf8;">TỔNG KINH PHÍ DỰ TOÁN TOÀN KHU:</td>
+              <td style="text-align:right; color:#fbbf24; font-size:12.5px;">${totalEst.toLocaleString('vi-VN')} VNĐ</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById('modalQuantities').classList.add('show');
+    }
+
+    function closeQuantitiesModal() {
+      document.getElementById('modalQuantities').classList.remove('show');
     }
 
     // =====================================================================
@@ -12210,8 +13462,8 @@
         id: 'thiet_ke_thin_do',
         cat: 'bachoc',
         catLabel: '🎓 Bác Học Tri Thức',
-        title: 'Xuất Bản Vẽ Kỹ Thuật CAD',
-        desc: 'Khung tên kỹ thuật hiển thị kích thước khuôn viên, tỉ lệ bản vẽ 1:50 và quy chuẩn Thước Lỗ Ban 38.8cm.',
+        title: 'Chữ Ký Bản Vẽ: Thiết kế: Thìn Đỗ',
+        desc: 'Tại khung tên kỹ thuật và phần cuối thuyết minh khi xuất PDF, chữ ký chủ trì được tinh giản trang trọng: <b>Thiết kế: Thìn Đỗ</b>, bảo chứng chất lượng công trình.',
         btnText: '🖨️ Mở Hộp Thoại In PDF',
         action: 'openExportModal()'
       },
