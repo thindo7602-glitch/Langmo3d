@@ -319,6 +319,10 @@
       .hud-note { display: none; }
     }
     @media (max-width: 980px) {
+      .hud-brand-pill, .hud-bottom-dock, .hud-solar-bar {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
       .hud-brand-pill { flex-wrap: wrap; }
       .hud-bottom-dock { flex-wrap: wrap; bottom: 8px; max-width: calc(100vw - 20px); }
       .hud-solar-bar { bottom: 96px; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 5px 8px; }
@@ -464,11 +468,13 @@
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.12, 420);
     camera.position.set(5.8, 4.3, 9.4);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: 'high-performance', preserveDrawingBuffer: false });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2.0));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.02;
     renderer.outputEncoding = THREE.sRGBEncoding;
@@ -489,13 +495,17 @@
     let baseTargetY = 0.95;
 
     let dirtyFrames = 10;
+    let lastActiveTimeMs = performance.now();
     function markDirty(frames = 8) {
       if (frames > dirtyFrames) dirtyFrames = frames;
+      lastActiveTimeMs = performance.now();
     }
     controls.addEventListener('change', () => markDirty(4));
     renderer.domElement.addEventListener('pointerdown', () => markDirty(12), { passive: true });
+    renderer.domElement.addEventListener('pointermove', () => { lastActiveTimeMs = performance.now(); }, { passive: true });
     renderer.domElement.addEventListener('wheel', () => markDirty(14), { passive: true });
     renderer.domElement.addEventListener('touchstart', () => markDirty(14), { passive: true });
+    window.addEventListener('keydown', () => { lastActiveTimeMs = performance.now(); }, { passive: true });
 
     function createPhotorealisticSkyTex(mode = 'day') {
       const c = document.createElement('canvas');
@@ -654,8 +664,8 @@
     const sunLight = new THREE.DirectionalLight(0xfff7e8, 1.88);
     sunLight.position.set(8.2, 15.0, 9.5);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = IS_MOBILE ? 2048 : 4096;
-    sunLight.shadow.mapSize.height = IS_MOBILE ? 2048 : 4096;
+    sunLight.shadow.mapSize.width = IS_MOBILE ? 1024 : 2048;
+    sunLight.shadow.mapSize.height = IS_MOBILE ? 1024 : 2048;
     sunLight.shadow.camera.near = 2;
     sunLight.shadow.camera.far = 68;
     sunLight.shadow.camera.left = -10.8;
@@ -4002,8 +4012,8 @@
         }
         const pineFrontMat = sign < 0 ? REL.pineDeer : REL.pineDeerRight;
         const pineBackMat  = sign < 0 ? REL.pineDeerRight : REL.pineDeer;
-        addMesh(grp, buildWingFaceGeo(false), pineFrontMat, innerX, 0.15, wingZ + 0.098);
-        addMesh(grp, buildWingFaceGeo(true),  pineBackMat,  innerX, 0.15, wingZ - 0.098, 0, Math.PI, 0);
+        addMesh(grp, buildWingFaceGeo(false), pineFrontMat, innerX, 0.15, wingZ + 0.101);
+        addMesh(grp, buildWingFaceGeo(true),  pineBackMat,  innerX, 0.15, wingZ - 0.101, 0, Math.PI, 0);
 
         // Viền mây cuộn nổi chạy dọc đỉnh cong S từ trụ trong sang Bánh Xe Pháp Luân (#24095, #25935)
         for (let sc = 0; sc < 5; sc++) {
@@ -4152,9 +4162,9 @@
       addMesh(grp, sbFrontGeo, REL.hauBanhFront, p.x, sbY, rearZ - 0.045);
 
       // Mặt sau Hậu Bành: 2 trụ đứng đen 2 bên + Chữ Thọ Triện vuông lớn (#43, #44)
-      addMesh(grp, new THREE.PlaneGeometry(sw * 0.66, sh * 0.68), REL.chuThoSquare, p.x, sbY + sh * 0.38, rearZ - 0.175, 0, Math.PI, 0);
+      addMesh(grp, new THREE.PlaneGeometry(sw * 0.66, sh * 0.68), REL.chuThoSquare, p.x, sbY + sh * 0.38, rearZ - 0.179, 0, Math.PI, 0);
       [-sw * 0.38, sw * 0.38].forEach(ox => {
-        addMesh(grp, new THREE.BoxGeometry(0.075, sh * 0.62, 0.03), MAT.blackGranite, p.x + ox, sbY + sh * 0.31, rearZ - 0.165);
+        addMesh(grp, new THREE.BoxGeometry(0.075, sh * 0.62, 0.03), MAT.blackGranite, p.x + ox, sbY + sh * 0.31, rearZ - 0.173);
       });
 
       // Bia đá đen chữ vàng trước Hậu Bành
@@ -4303,8 +4313,8 @@
         addMesh(grp, new THREE.CylinderGeometry(0.034, 0.034, 0.16, 10), MAT.stoneRail, ctPos.x + sign * 0.62, 0.985, ctPos.z, 0, 0, Math.PI / 2 - sign * 0.10);
       });
       // Mặt trước (+Z) Chữ Phúc (#14, #93), Mặt sau (-Z) Long Vân cuộn (#46)
-      addMesh(grp, ctFaceGeo, REL.cuonThuFront, ctPos.x, 0.24, ctPos.z + 0.107);
-      addMesh(grp, ctFaceGeo, REL.cuonThuBack, ctPos.x, 0.24, ctPos.z - 0.107, 0, Math.PI, 0);
+      addMesh(grp, ctFaceGeo, REL.cuonThuFront, ctPos.x, 0.24, ctPos.z + 0.109);
+      addMesh(grp, ctFaceGeo, REL.cuonThuBack, ctPos.x, 0.24, ctPos.z - 0.109, 0, Math.PI, 0);
       // Chuôi kiếm bên trái (-X) + Đầu bút sen bên phải (+X) nghiêng theo ống cuốn (#14)
       addMesh(grp, new THREE.CylinderGeometry(0.018, 0.018, 0.22, 10), MAT.stoneRail, ctPos.x - 0.77, 1.03, ctPos.z, 0, 0, 0.22);
       addMesh(grp, new THREE.BoxGeometry(0.11, 0.025, 0.04), MAT.stoneRail, ctPos.x - 0.75, 0.96, ctPos.z, 0, 0, 0.22);
@@ -4659,14 +4669,14 @@
         if (total > 1.2) {
           const repX = Math.max(2, Math.round(total / 0.85));
           vanMat = REL.vanLong.clone();
-          [vanMat.map, vanMat.bumpMap, vanMat.roughnessMap].forEach((tx, idx) => {
+          [vanMat.map, vanMat.normalMap, vanMat.roughnessMap].forEach((tx, idx) => {
             if (!tx) return;
             const c = tx.clone();
             c.wrapS = c.wrapT = THREE.RepeatWrapping;
             c.repeat.set(repX, 1);
             c.needsUpdate = true;
             if (idx === 0) vanMat.map = c;
-            else if (idx === 1) vanMat.bumpMap = c;
+            else if (idx === 1) vanMat.normalMap = c;
             else vanMat.roughnessMap = c;
           });
         }
@@ -5595,7 +5605,9 @@
         prevTgtPos.copy(controls.target);
         if (dirtyFrames < 3) dirtyFrames = 3;
       }
-      const smokeFrameDue = smokeEnabled && (time - lastIdleRenderMs >= 33);
+      const smokeIntervalMs = IS_MOBILE ? 45 : 33;
+      const smokeActiveWindow = (performance.now() - lastActiveTimeMs) < 20000;
+      const smokeFrameDue = smokeEnabled && smokeActiveWindow && (time - lastIdleRenderMs >= smokeIntervalMs);
       if (isTour || solarPlaying24h || hasTween || dirtyFrames > 0 || !firstFrameDone || smokeFrameDue) {
         updateSacredSmoke(time * 0.001);
         renderer.render(scene, camera);
