@@ -547,22 +547,23 @@
     const hemiLight = new THREE.HemisphereLight(0xf1f7fb, 0x62685b, 0.90);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff9ef, 1.38);
+    const sunLight = new THREE.DirectionalLight(0xfff9ef, 1.72);
     sunLight.position.set(8.2, 15.0, 9.5);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = IS_MOBILE ? 1024 : 1536;
     sunLight.shadow.mapSize.height = IS_MOBILE ? 1024 : 1536;
-    sunLight.shadow.camera.near = 4;
-    sunLight.shadow.camera.far = 48;
-    sunLight.shadow.camera.left = -8.6;
-    sunLight.shadow.camera.right = 8.6;
-    sunLight.shadow.camera.top = 9.0;
-    sunLight.shadow.camera.bottom = -9.0;
-    sunLight.shadow.bias = -0.0004;
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 65;
+    sunLight.shadow.camera.left = -13.5;
+    sunLight.shadow.camera.right = 13.5;
+    sunLight.shadow.camera.top = 13.5;
+    sunLight.shadow.camera.bottom = -13.5;
+    sunLight.shadow.bias = -0.00012;
+    sunLight.shadow.normalBias = 0.018;
     scene.add(sunLight);
     scene.add(sunLight.target);
 
-    const fillLight = new THREE.DirectionalLight(0xd7e3ee, 0.36);
+    const fillLight = new THREE.DirectionalLight(0xd7e3ee, 0.24);
     fillLight.position.set(-8.5, 7.5, -4.5);
     scene.add(fillLight);
 
@@ -654,7 +655,7 @@
 
     function applySolarAtDate(date) {
       const solar = calculateRealSolarPosition(date);
-      const r = 26;
+      const r = 32;
       const hh = String(date.getHours()).padStart(2, '0');
       const mm = String(date.getMinutes()).padStart(2, '0');
       let azDeg = solar.azimuthModel;
@@ -684,27 +685,27 @@
         sunOrbMat.color.setHex(0xfef08a);
         sunHaloMat.color.setHex(0xf59e0b);
         sunHaloMat.opacity = 0.50;
-        fillLight.intensity = 0.28;
-        scene.fog.density = 0.0068;
+        fillLight.intensity = 0.22;
+        scene.fog.density = 0.0056;
 
         if (solar.elevation < 18) {
-          sunLight.color.setHex(0xf9a464);
-          sunLight.intensity = 1.24;
-          hemiLight.intensity = 0.68;
+          sunLight.color.setHex(0xf69b58);
+          sunLight.intensity = 1.52;
+          hemiLight.intensity = 0.50;
           scene.fog.color.setHex(0xc4a48f);
           scene.background = sunsetSkyTex;
           scene.environment = sunsetEnvTex;
         } else if (solar.elevation < 48) {
-          sunLight.color.setHex(0xfff7e4);
-          sunLight.intensity = 1.38;
-          hemiLight.intensity = 0.88;
+          sunLight.color.setHex(0xfff7e2);
+          sunLight.intensity = 1.76;
+          hemiLight.intensity = 0.58;
           scene.fog.color.setHex(0xc7d5df);
           scene.background = daySkyTex;
           scene.environment = dayEnvTex;
         } else {
           sunLight.color.setHex(0xfffbeb);
-          sunLight.intensity = 1.48;
-          hemiLight.intensity = 0.92;
+          sunLight.intensity = 1.86;
+          hemiLight.intensity = 0.62;
           scene.fog.color.setHex(0xcbe0ee);
           scene.background = daySkyTex;
           scene.environment = dayEnvTex;
@@ -716,11 +717,11 @@
         sunHaloMat.color.setHex(0x93c5fd);
         sunHaloMat.opacity = 0.28;
         sunLight.color.setHex(0xcbe0f8);
-        sunLight.intensity = 0.72;
-        hemiLight.intensity = 0.56;
-        fillLight.intensity = 0.42;
+        sunLight.intensity = 0.78;
+        hemiLight.intensity = 0.58;
+        fillLight.intensity = 0.40;
         scene.fog.color.setHex(0x1f2d42);
-        scene.fog.density = 0.0042;
+        scene.fog.density = 0.0040;
         scene.background = nightSkyTex;
         scene.environment = nightEnvTex;
       }
@@ -1269,19 +1270,72 @@
         tCtx.restore();
       }
 
-      // Vẽ lên đồng thời Color, Bump và Roughness (phần chạm khắc bóng mượt, nền băm mờ sần)
+      // Nét chữ Phúc thư pháp Khải thư mài đá nổi dùng chung cho Mặt Tiền Mộ 2 Cụ & Cuốn Thư (#14, #27, #93)
+      function drawCarvedPhucGlyph(tCtx, cx, cy, fs, fg, hi, darkLine) {
+        tCtx.save();
+        tCtx.translate(cx, cy);
+        const renderStrokePass = (strokeCol, lw, fillOverlay) => {
+          tCtx.strokeStyle = strokeCol;
+          tCtx.lineCap = 'round';
+          tCtx.lineJoin = 'round';
+          tCtx.lineWidth = lw;
+          tCtx.beginPath();
+          tCtx.moveTo(-fs * 0.68, -fs * 0.78);
+          tCtx.bezierCurveTo(-fs * 0.58, -fs * 0.72, -fs * 0.50, -fs * 0.62, -fs * 0.44, -fs * 0.54);
+          tCtx.moveTo(-fs * 0.84, -fs * 0.34);
+          tCtx.quadraticCurveTo(-fs * 0.54, -fs * 0.42, -fs * 0.30, -fs * 0.44);
+          tCtx.bezierCurveTo(-fs * 0.42, -fs * 0.16, -fs * 0.64, fs * 0.08, -fs * 0.86, fs * 0.25);
+          tCtx.moveTo(-fs * 0.53, -fs * 0.06);
+          tCtx.quadraticCurveTo(-fs * 0.54, fs * 0.36, -fs * 0.55, fs * 0.78);
+          tCtx.moveTo(-fs * 0.51, fs * 0.06);
+          tCtx.quadraticCurveTo(-fs * 0.38, fs * 0.14, -fs * 0.27, fs * 0.24);
+          tCtx.moveTo(-fs * 0.14, -fs * 0.65);
+          tCtx.quadraticCurveTo(fs * 0.30, -fs * 0.72, fs * 0.74, -fs * 0.74);
+          tCtx.moveTo(-fs * 0.04, -fs * 0.44);
+          tCtx.quadraticCurveTo(fs * 0.28, -fs * 0.49, fs * 0.60, -fs * 0.48);
+          tCtx.quadraticCurveTo(fs * 0.57, -fs * 0.30, fs * 0.53, -fs * 0.15);
+          tCtx.quadraticCurveTo(fs * 0.28, -fs * 0.13, fs * 0.02, -fs * 0.13);
+          tCtx.quadraticCurveTo(-fs * 0.02, -fs * 0.28, -fs * 0.04, -fs * 0.44);
+          tCtx.stroke();
+          tCtx.beginPath();
+          tCtx.moveTo(-fs * 0.13, fs * 0.13);
+          tCtx.quadraticCurveTo(fs * 0.30, fs * 0.09, fs * 0.72, fs * 0.07);
+          tCtx.quadraticCurveTo(fs * 0.69, fs * 0.42, fs * 0.65, fs * 0.76);
+          tCtx.quadraticCurveTo(fs * 0.28, fs * 0.74, -fs * 0.06, fs * 0.77);
+          tCtx.quadraticCurveTo(-fs * 0.10, fs * 0.44, -fs * 0.13, fs * 0.13);
+          tCtx.moveTo(fs * 0.29, fs * 0.10);
+          tCtx.lineTo(fs * 0.29, fs * 0.75);
+          tCtx.moveTo(-fs * 0.08, fs * 0.43);
+          tCtx.quadraticCurveTo(fs * 0.30, fs * 0.41, fs * 0.67, fs * 0.39);
+          tCtx.stroke();
+          if (fillOverlay) {
+            tCtx.fillStyle = strokeCol;
+            [[-0.58, -0.68, 0.58], [-0.30, -0.44, 0.52], [0.74, -0.74, 0.55], [0.60, -0.48, 0.52], [0.72, 0.07, 0.55]].forEach(([bx, by, br]) => {
+              tCtx.beginPath();
+              tCtx.arc(fs * bx, fs * by, lw * br, 0, Math.PI * 2);
+              tCtx.fill();
+            });
+          }
+        };
+        renderStrokePass(darkLine, fs * 0.22, true);
+        renderStrokePass(fg, fs * 0.17, true);
+        renderStrokePass(hi, fs * 0.046, false);
+        tCtx.restore();
+      }
+
+      // Vẽ lên đồng thời Color, Bump và Roughness (màu đá xanh Ninh Bình tự nhiên mượt mà)
       function paintCarvedShapes(drawFn) {
         fillBushBackground(ctx, 'color');
         ctx.save();
-        ctx.shadowColor = 'rgba(10, 14, 18, 0.92)';
-        ctx.shadowBlur = 7;
-        ctx.shadowOffsetX = 2.5;
-        ctx.shadowOffsetY = 3.5;
-        drawFn(ctx, '#38404a', '#96a2ae', '#282f37', '#1a2026', false);
+        ctx.shadowColor = 'rgba(18, 23, 28, 0.72)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetX = 2;
+        ctx.shadowOffsetY = 2.5;
+        drawFn(ctx, '#47515b', '#98a3ad', '#333b43', '#232930', false);
         ctx.restore();
 
         ctx.save();
-        drawFn(ctx, '#414a55', '#a6b2be', '#282f37', '#1a2026', false);
+        drawFn(ctx, '#515b65', '#a6b0b9', '#333b43', '#232930', false);
         ctx.restore();
 
         // Vân đá vôi trắng mảnh tự nhiên chạy xuyên qua khối đá chạm
@@ -1294,23 +1348,23 @@
             vy += (rnd() - 0.4) * 32;
             ctx.lineTo(vx, vy);
           }
-          ctx.strokeStyle = 'rgba(225, 232, 238, 0.22)';
-          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = 'rgba(225, 232, 238, 0.18)';
+          ctx.lineWidth = 1.0;
           ctx.stroke();
         }
 
         fillBushBackground(btx, 'bump');
         btx.save();
-        btx.shadowColor = '#141414';
-        btx.shadowBlur = 5;
-        btx.shadowOffsetX = 2;
-        btx.shadowOffsetY = 2;
-        drawFn(btx, '#dcdcdc', '#f8f8f8', '#c6c6c6', '#949494', true);
+        btx.shadowColor = '#181818';
+        btx.shadowBlur = 4;
+        btx.shadowOffsetX = 1.8;
+        btx.shadowOffsetY = 1.8;
+        drawFn(btx, '#dcdcdc', '#f5f5f5', '#c8c8c8', '#969696', true);
         btx.restore();
 
         fillBushBackground(rtx, 'rough');
         rtx.save();
-        drawFn(rtx, '#565656', '#464646', '#4c4c4c', '#b8b8b8', true);
+        drawFn(rtx, '#5c5c5c', '#4c4c4c', '#525252', '#b8b8b8', true);
         rtx.restore();
       }
 
@@ -1318,7 +1372,7 @@
         const pad = u * 0.06;
 
         if (kind === 'chu_phuc') {
-          // Mặt tiền thân mộ 2 cụ (520×380 khớp 1:1 mặt 0.52×0.38m) -> Vòng tròn chuẩn 100%!
+          // Mặt tiền thân mộ 2 cụ (520×380 khớp 1:1 mặt 0.52×0.38m) -> Vòng tròn chuẩn 100% + chữ Phúc Khải thư
           drawPanelBorder(tCtx, pad, frameCol, hi);
           const cx = w / 2, cy = h / 2, rad = u * 0.34;
           drawCornerScrolls(tCtx, cx, cy, w * 0.25, h * 0.23, fg, hi);
@@ -1329,18 +1383,11 @@
           tCtx.stroke();
           tCtx.beginPath();
           tCtx.arc(cx, cy, rad * 0.88, 0, Math.PI * 2);
-          tCtx.lineWidth = 3.5;
+          tCtx.lineWidth = 3.2;
           tCtx.strokeStyle = hi;
           tCtx.stroke();
 
-          tCtx.fillStyle = fg;
-          tCtx.font = `italic 900 ${Math.round(rad * 1.24)}px "Times New Roman", "PMingLiU", serif`;
-          tCtx.textAlign = 'center';
-          tCtx.textBaseline = 'middle';
-          tCtx.fillText('福', cx, cy + 5);
-          tCtx.lineWidth = 2.6;
-          tCtx.strokeStyle = hi;
-          tCtx.strokeText('福', cx, cy + 5);
+          drawCarvedPhucGlyph(tCtx, cx, cy + 2, rad * 0.62, fg, hi, darkLine);
 
         } else if (kind === 'pillar_scroll') {
           // Trụ đứng chạm hoa lá lật dọc 2 bên mặt tiền/hông mộ (#28, #33)
@@ -2030,58 +2077,7 @@
             tCtx.lineWidth = 3.5; tCtx.strokeStyle = hi; tCtx.stroke();
 
             // Chữ 福 thư pháp Khải thư nét mập chân bút mềm mại chuẩn ảnh #14, #93
-            tCtx.save();
-            tCtx.translate(w * 0.50, h * 0.485);
-            const fs = h * 0.132;
-            const drawPhucGlyph = (strokeCol, lw, fillOverlay) => {
-              tCtx.strokeStyle = strokeCol;
-              tCtx.lineCap = 'round';
-              tCtx.lineJoin = 'round';
-              tCtx.lineWidth = lw;
-              tCtx.beginPath();
-              // Bộ Thị (礻): chấm giọt nước trên -> ngang vươn hất xuống -> sổ đứng -> chấm nhỏ
-              tCtx.moveTo(-fs * 0.68, -fs * 0.78);
-              tCtx.bezierCurveTo(-fs * 0.58, -fs * 0.72, -fs * 0.50, -fs * 0.62, -fs * 0.44, -fs * 0.54);
-              tCtx.moveTo(-fs * 0.84, -fs * 0.34);
-              tCtx.quadraticCurveTo(-fs * 0.54, -fs * 0.42, -fs * 0.30, -fs * 0.44);
-              tCtx.bezierCurveTo(-fs * 0.42, -fs * 0.16, -fs * 0.64, fs * 0.08, -fs * 0.86, fs * 0.25);
-              tCtx.moveTo(-fs * 0.53, -fs * 0.06);
-              tCtx.quadraticCurveTo(-fs * 0.54, fs * 0.36, -fs * 0.55, fs * 0.78);
-              tCtx.moveTo(-fs * 0.51, fs * 0.06);
-              tCtx.quadraticCurveTo(-fs * 0.38, fs * 0.14, -fs * 0.27, fs * 0.24);
-              // Bên phải (畐): nét ngang trên -> 口 bầu Khải thư -> 田 vững chãi
-              tCtx.moveTo(-fs * 0.14, -fs * 0.65);
-              tCtx.quadraticCurveTo(fs * 0.30, -fs * 0.72, fs * 0.74, -fs * 0.74);
-              tCtx.moveTo(-fs * 0.04, -fs * 0.44);
-              tCtx.quadraticCurveTo(fs * 0.28, -fs * 0.49, fs * 0.60, -fs * 0.48);
-              tCtx.quadraticCurveTo(fs * 0.57, -fs * 0.30, fs * 0.53, -fs * 0.15);
-              tCtx.quadraticCurveTo(fs * 0.28, -fs * 0.13, fs * 0.02, -fs * 0.13);
-              tCtx.quadraticCurveTo(-fs * 0.02, -fs * 0.28, -fs * 0.04, -fs * 0.44);
-              tCtx.stroke();
-              tCtx.beginPath();
-              tCtx.moveTo(-fs * 0.13, fs * 0.13);
-              tCtx.quadraticCurveTo(fs * 0.30, fs * 0.09, fs * 0.72, fs * 0.07);
-              tCtx.quadraticCurveTo(fs * 0.69, fs * 0.42, fs * 0.65, fs * 0.76);
-              tCtx.quadraticCurveTo(fs * 0.28, fs * 0.74, -fs * 0.06, fs * 0.77);
-              tCtx.quadraticCurveTo(-fs * 0.10, fs * 0.44, -fs * 0.13, fs * 0.13);
-              tCtx.moveTo(fs * 0.29, fs * 0.10);
-              tCtx.lineTo(fs * 0.29, fs * 0.75);
-              tCtx.moveTo(-fs * 0.08, fs * 0.43);
-              tCtx.quadraticCurveTo(fs * 0.30, fs * 0.41, fs * 0.67, fs * 0.39);
-              tCtx.stroke();
-              if (fillOverlay) {
-                tCtx.fillStyle = strokeCol;
-                [[-0.58, -0.68, 0.58], [-0.30, -0.44, 0.52], [0.74, -0.74, 0.55], [0.60, -0.48, 0.52], [0.72, 0.07, 0.55]].forEach(([bx, by, br]) => {
-                  tCtx.beginPath();
-                  tCtx.arc(fs * bx, fs * by, lw * br, 0, Math.PI * 2);
-                  tCtx.fill();
-                });
-              }
-            };
-            drawPhucGlyph(darkLine, fs * 0.23, true);
-            drawPhucGlyph(fg, fs * 0.175, true);
-            drawPhucGlyph(hi, fs * 0.048, false);
-            tCtx.restore();
+            drawCarvedPhucGlyph(tCtx, w * 0.50, h * 0.485, h * 0.132, fg, hi, darkLine);
           } else {
             // MẶT SAU QUAY VÀO SÂN (#46): Long Vân Cuốn Thủy (Rồng lớn uốn S dày nổi vảy lưng + vây mây lửa + Hạt Minh Châu + lá lật kín nền)
             drawCornerScrolls(tCtx, w * 0.50, h * 0.49, h * 0.21, h * 0.17, fg, hi);
@@ -2507,12 +2503,25 @@
         btx.fillRect(x, y, 2, 2);
       }
 
-      ctx.strokeStyle = '#323942';
-      ctx.lineWidth = 14;
-      ctx.strokeRect(7, 7, w - 14, h - 14);
-      ctx.strokeStyle = '#707a84';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(18, 18, w - 36, h - 36);
+      ctx.strokeStyle = '#3c454f';
+      ctx.lineWidth = 12;
+      ctx.strokeRect(6, 6, w - 12, h - 12);
+      ctx.strokeStyle = '#8b959f';
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(16, 16, w - 32, h - 32);
+
+      // Góc triện chữ Công 3 bậc trên & dưới câu đối chuẩn ảnh #07
+      [[18, 18, 1, 1], [w - 18, 18, -1, 1], [18, h - 18, 1, -1], [w - 18, h - 18, -1, -1]].forEach(([kx, ky, sx, sy]) => {
+        ctx.strokeStyle = '#4e5862';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(kx, ky + sy * 28);
+        ctx.lineTo(kx + sx * 12, ky + sy * 28);
+        ctx.lineTo(kx + sx * 12, ky + sy * 16);
+        ctx.lineTo(kx + sx * 24, ky + sy * 16);
+        ctx.lineTo(kx + sx * 24, ky);
+        ctx.stroke();
+      });
 
       const padY = 82;
       const step = (h - padY * 2) / words.length;
@@ -2523,15 +2532,15 @@
           const cy = padY + step * (i + 0.5);
           tCtx.font = `900 ${fontSize}px "Arial Narrow", "Segoe UI", sans-serif`;
           if (!isB) {
-            tCtx.shadowColor = 'rgba(15,18,22,0.88)';
-            tCtx.shadowBlur = 5;
-            tCtx.shadowOffsetX = 3;
-            tCtx.shadowOffsetY = 3;
-            tCtx.fillStyle = '#434d58';
+            tCtx.shadowColor = 'rgba(20,25,30,0.75)';
+            tCtx.shadowBlur = 4;
+            tCtx.shadowOffsetX = 2.5;
+            tCtx.shadowOffsetY = 2.5;
+            tCtx.fillStyle = '#4c5661';
             tCtx.fillText(word, w / 2, cy, w - 34);
             tCtx.shadowColor = 'transparent';
             tCtx.lineWidth = 1.6;
-            tCtx.strokeStyle = '#7e8994';
+            tCtx.strokeStyle = '#8d98a3';
             tCtx.strokeText(word, w / 2, cy, w - 34);
           } else {
             tCtx.fillStyle = '#e5e5e5';
@@ -2556,20 +2565,29 @@
       ctx.clearRect(0, 0, s, s);
 
       if (kind === 'thuja') {
-        for (let i = 0; i < 950; i++) {
-          const t = rnd();
-          const ang = (rnd() - 0.5) * 1.55 - Math.PI / 2;
-          const dist = 16 + t * 230;
-          const x = s / 2 + Math.cos(ang) * dist * 0.85;
-          const y = s * 0.94 + Math.sin(ang) * dist;
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(ang + Math.PI / 2 + (rnd() - 0.5) * 0.55);
-          ctx.fillStyle = rnd() > 0.45 ? '#265319' : (rnd() > 0.3 ? '#386f23' : '#1a3b10');
-          ctx.beginPath();
-          ctx.ellipse(0, 0, 5.0, 18 + rnd() * 10, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        // Nhánh lá Trắc Bách Diệp xòe quạt dựng tự nhiên như ảnh #36, #37
+        for (let b = 0; b < 22; b++) {
+          const bAng = (b / 21 - 0.5) * 1.45 - Math.PI / 2;
+          const bLen = 175 + rnd() * 72;
+          const bx1 = s / 2 + Math.cos(bAng) * 26;
+          const by1 = s * 0.96 + Math.sin(bAng) * 26;
+          const bx2 = s / 2 + Math.cos(bAng) * bLen;
+          const by2 = s * 0.96 + Math.sin(bAng) * bLen;
+          ctx.strokeStyle = '#2d4a1b';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(bx1, by1); ctx.lineTo(bx2, by2); ctx.stroke();
+          for (let sub = 0; sub < 26; sub++) {
+            const ft = 0.14 + (sub / 26) * 0.84;
+            const fx = bx1 + (bx2 - bx1) * ft;
+            const fy = by1 + (by2 - by1) * ft;
+            const side = sub % 2 === 0 ? 1 : -1;
+            const sAng = bAng + side * (0.42 + rnd() * 0.25);
+            const fl = (1 - ft * 0.42) * (24 + rnd() * 16);
+            ctx.fillStyle = rnd() > 0.55 ? '#3a7520' : (rnd() > 0.30 ? '#4d8d2b' : '#234c13');
+            ctx.beginPath();
+            ctx.ellipse(fx + Math.cos(sAng) * fl * 0.5, fy + Math.sin(sAng) * fl * 0.5, 4.2, fl * 0.58, sAng + Math.PI / 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       } else if (kind === 'bamboo') {
         for (let i = 0; i < 250; i++) {
@@ -2697,11 +2715,11 @@
       return tex;
     }
 
-    // Vật liệu PBR đá Ninh Bình (sẫm ~6% thực tế) & gốm sứ
-    const darkStoneT = makeRealBluestoneTex([57, 65, 73], { veins: 12, seed: 12 });
-    const railStoneT = makeRealBluestoneTex([86, 96, 105], { veins: 15, seed: 34 });
-    const bushStoneT = makeRealBluestoneTex([137, 145, 154], { bush: true, seed: 56 });
-    const roofStoneT = makeRealBluestoneTex([70, 78, 86], { veins: 9, rx: 2, ry: 2, seed: 78 });
+    // Vật liệu PBR đá xanh Ninh Bình tự nhiên (tương phản dịu mượt giữa đá băm mờ & đá mài bóng)
+    const darkStoneT = makeRealBluestoneTex([62, 70, 78], { veins: 12, seed: 12 });
+    const railStoneT = makeRealBluestoneTex([92, 101, 110], { veins: 15, seed: 34 });
+    const bushStoneT = makeRealBluestoneTex([134, 142, 150], { bush: true, seed: 56 });
+    const roofStoneT = makeRealBluestoneTex([76, 84, 92], { veins: 10, rx: 2, ry: 2, seed: 78 });
     const paverT = makeRealCourtyardPaversTex();
     const brickT = makeBrickPlanterTex();
     const groundNaturalTex = makeNaturalGroundTex();
@@ -2711,28 +2729,28 @@
 
     const MAT = {
       stoneDark: new THREE.MeshStandardMaterial({
-        map: darkStoneT.map, bumpMap: darkStoneT.bumpMap, bumpScale: 0.012,
-        roughnessMap: darkStoneT.roughnessMap, roughness: 0.50, metalness: 0.07
+        map: darkStoneT.map, bumpMap: darkStoneT.bumpMap, bumpScale: 0.011,
+        roughnessMap: darkStoneT.roughnessMap, roughness: 0.52, metalness: 0.05, envMapIntensity: 0.72
       }),
       stoneRail: new THREE.MeshStandardMaterial({
         map: railStoneT.map, bumpMap: railStoneT.bumpMap, bumpScale: 0.010,
-        roughnessMap: railStoneT.roughnessMap, roughness: 0.44, metalness: 0.08
+        roughnessMap: railStoneT.roughnessMap, roughness: 0.46, metalness: 0.06, envMapIntensity: 0.78
       }),
       stoneBush: new THREE.MeshStandardMaterial({
-        map: bushStoneT.map, bumpMap: bushStoneT.bumpMap, bumpScale: 0.024,
-        roughnessMap: bushStoneT.roughnessMap, roughness: 0.88, metalness: 0.03
+        map: bushStoneT.map, bumpMap: bushStoneT.bumpMap, bumpScale: 0.022,
+        roughnessMap: bushStoneT.roughnessMap, roughness: 0.90, metalness: 0.02, envMapIntensity: 0.55
       }),
       stoneRoof: new THREE.MeshStandardMaterial({
         map: roofStoneT.map, bumpMap: roofStoneT.bumpMap, bumpScale: 0.014,
-        roughnessMap: roofStoneT.roughnessMap, roughness: 0.48, metalness: 0.08
+        roughnessMap: roofStoneT.roughnessMap, roughness: 0.50, metalness: 0.06, envMapIntensity: 0.76
       }),
       tombTop: new THREE.MeshStandardMaterial({
-        map: tombTopDeckT.map, bumpMap: tombTopDeckT.bumpMap, bumpScale: 0.024,
-        roughnessMap: tombTopDeckT.roughnessMap, roughness: 0.90, metalness: 0.05
+        map: tombTopDeckT.map, bumpMap: tombTopDeckT.bumpMap, bumpScale: 0.022,
+        roughnessMap: tombTopDeckT.roughnessMap, roughness: 0.88, metalness: 0.04, envMapIntensity: 0.65
       }),
       courtyard: new THREE.MeshStandardMaterial({
-        map: paverT.map, bumpMap: paverT.bump, bumpScale: 0.018,
-        roughness: 0.78, metalness: 0.04
+        map: paverT.map, bumpMap: paverT.bump, bumpScale: 0.016,
+        roughness: 0.82, metalness: 0.03, envMapIntensity: 0.55
       }),
       plannedBorder: new THREE.MeshStandardMaterial({ color: 0xb5bbc2, roughness: 0.68, metalness: 0.04 }),
       plannedInlay: new THREE.MeshStandardMaterial({
@@ -2762,8 +2780,8 @@
     function reliefMat(kind, w, h) {
       const r = makePhotorealRelief(kind, w, h);
       return new THREE.MeshStandardMaterial({
-        map: r.map, bumpMap: r.bumpMap, bumpScale: 0.036,
-        roughnessMap: r.roughnessMap, roughness: 0.92, metalness: 0.05
+        map: r.map, bumpMap: r.bumpMap, bumpScale: 0.032,
+        roughnessMap: r.roughnessMap, roughness: 0.90, metalness: 0.04, envMapIntensity: 0.62
       });
     }
 
@@ -3062,21 +3080,22 @@
     // =========================================================================
     // 5. MÁI NGÓI ỐNG ĐAO CONG THẬT (TỐI ƯU LƯỚI NHẸ + DÙNG CHUNG GEOMETRY)
     // =========================================================================
-    const ROOF_CAP_OUTER_GEO = new THREE.CylinderGeometry(0.025, 0.025, 0.022, 10);
-    const ROOF_CAP_INNER_GEO = new THREE.CylinderGeometry(0.013, 0.013, 0.025, 8);
+    const ROOF_CAP_OUTER_GEO = new THREE.CylinderGeometry(0.026, 0.026, 0.022, 12);
+    const ROOF_CAP_INNER_GEO = new THREE.CylinderGeometry(0.013, 0.013, 0.025, 10);
+    const ROOF_CAP_RIM_GEO = new THREE.TorusGeometry(0.021, 0.004, 6, 12);
 
     function createAuthenticTileRoof(w, d, h, yBase, zCenter, crestStyle = 'bar') {
       const grp = new THREE.Group();
       const hw = w / 2, hd = d / 2;
-      const segX = 24, segZ = 10;
+      const segX = 28, segZ = 10;
       const tileWaves = Math.max(8, Math.round(w / 0.11));
       const thickness = 0.052;
 
       function roofSurfY(nx, nz) {
         const slope = 1 - Math.pow(Math.max(Math.abs(nx) * 0.86, Math.abs(nz)), 1.36);
-        const cornerFlare = Math.pow(Math.abs(nx) * Math.abs(nz), 2.05) * (h * 0.64);
+        const cornerFlare = Math.pow(Math.abs(nx) * Math.abs(nz), 2.0) * (h * 0.70);
         const waveMask = Math.max(0, 1 - Math.pow(Math.abs(nx) / 0.92, 6));
-        const tileRib = Math.max(0, Math.cos(nx * Math.PI * tileWaves)) * 0.018 * waveMask * (Math.abs(nz) > 0.10 ? 1 : 0.35);
+        const tileRib = Math.cos(nx * Math.PI * tileWaves) * 0.014 * waveMask * (Math.abs(nz) > 0.10 ? 1 : 0.35);
         return yBase + Math.max(0, slope) * h + cornerFlare + tileRib;
       }
 
@@ -3128,7 +3147,7 @@
       mesh.castShadow = true; mesh.receiveShadow = true;
       grp.add(mesh);
 
-      // Hàng đầu ống ngói tròn đồng tâm dày đều suốt riềm mái trước (#27, #73)
+      // Hàng đầu ống ngói tròn đồng tâm chạm 2 vòng gờ nổi dày đều suốt riềm mái trước (#27, #67, #73)
       for (let k = -Math.floor(tileWaves / 2) + 1; k <= Math.floor(tileWaves / 2) - 1; k += 1) {
         const nx = k / tileWaves;
         if (Math.abs(nx) > 0.86) continue;
@@ -3138,8 +3157,11 @@
         capO.position.set(tx, yEdgeF, zCenter + hd * 0.99);
         capO.rotation.x = Math.PI / 2;
         grp.add(capO);
+        const capRim = new THREE.Mesh(ROOF_CAP_RIM_GEO, MAT.stoneBush);
+        capRim.position.set(tx, yEdgeF, zCenter + hd * 1.003);
+        grp.add(capRim);
         const capI = new THREE.Mesh(ROOF_CAP_INNER_GEO, MAT.stoneDark);
-        capI.position.set(tx, yEdgeF, zCenter + hd * 0.993);
+        capI.position.set(tx, yEdgeF, zCenter + hd * 0.994);
         capI.rotation.x = Math.PI / 2;
         grp.add(capI);
       }
@@ -4113,32 +4135,55 @@
       const bambooLeafMat = new THREE.MeshStandardMaterial({ map: bambooTex, alphaTest: 0.38, side: THREE.DoubleSide, roughness: 0.86 });
       const mangoLeafMat = new THREE.MeshStandardMaterial({ map: mangoTex, alphaTest: 0.38, side: THREE.DoubleSide, roughness: 0.88 });
 
-      // 1. 2 Bồn gạch đỏ xây chữ L 3 hàng gạch + Cây Tùng Tháp lá kim tơi xốp (#37, #68) - shared geometry & nhẹ bóng
+      // 1. 2 Bồn gạch đỏ xây chữ L 3 hàng gạch + Cây Trắc Bách Diệp xòe tán dựng xốp tự nhiên (#36, #37, #68)
       const unitPlane = new THREE.PlaneGeometry(1, 1);
-      const thujaBoxGeo = new THREE.BoxGeometry(0.56, 0.23, 0.56);
-      const thujaSoilGeo = new THREE.BoxGeometry(0.46, 0.04, 0.46);
-      const thujaTrunkGeo = new THREE.CylinderGeometry(0.016, 0.028, 1.15, 6);
-      const thujaCoreGeo = new THREE.ConeGeometry(0.07, 0.98, 6);
-      const thujaCoreMat = new THREE.MeshStandardMaterial({ color: 0x1a3812, roughness: 0.95 });
+      const thujaBoxGeo = new THREE.BoxGeometry(0.62, 0.21, 0.62);
+      const thujaSoilGeo = new THREE.BoxGeometry(0.52, 0.04, 0.52);
+      const thujaTrunkGeo = new THREE.CylinderGeometry(0.014, 0.026, 1.05, 6);
+      const thujaVolumeGeo = new THREE.IcosahedronGeometry(1, 1);
+      const thujaCoreMat = new THREE.MeshStandardMaterial({ color: 0x244e16, roughness: 0.92 });
+      const thujaBrightMat = new THREE.MeshStandardMaterial({ color: 0x356b20, roughness: 0.90 });
 
-      [[-3.12, -5.02], [3.12, -5.02]].forEach(([px, pz]) => {
-        addMesh(env, thujaBoxGeo, MAT.brick, px, 0.115, pz);
-        addMesh(env, thujaSoilGeo, MAT.soil, px, 0.22, pz);
-        addMesh(env, thujaTrunkGeo, MAT.bark, px, 0.78, pz);
-        addMesh(env, thujaCoreGeo, thujaCoreMat, px, 0.78, pz);
+      [[-3.08, -4.98], [3.08, -4.98]].forEach(([px, pz]) => {
+        addMesh(env, thujaBoxGeo, MAT.brick, px, 0.105, pz);
+        addMesh(env, thujaSoilGeo, MAT.soil, px, 0.20, pz);
+        addMesh(env, thujaTrunkGeo, MAT.bark, px, 0.72, pz);
 
-        for (let t = 0; t < 14; t++) {
-          const hNorm = t / 13;
-          const y = 0.36 + hNorm * 1.06;
-          const sz = (1 - hNorm * 0.62) * 0.72;
+        // Khối tán nón mềm nhiều múi bên trong bắt đầu sát mặt đất chậu gạch (#36, #37)
+        [
+          [0, 0.44, 0.22, 0.30],
+          [0, 0.68, 0.19, 0.28],
+          [0, 0.92, 0.14, 0.25],
+          [0, 1.14, 0.09, 0.20]
+        ].forEach(([ox, oy, rx, ry], li) => {
+          const vol = addMesh(env, thujaVolumeGeo, li % 2 ? thujaBrightMat : thujaCoreMat, px + ox, oy, pz);
+          vol.scale.set(rx, ry, rx);
+          vol.rotation.y = li * 0.9;
+        });
+
+        // Các quạt lá Trắc Bách Diệp dựng đứng xòe hướng lên từ gốc đến ngọn (#36, #37)
+        for (let t = 0; t < 11; t++) {
+          const hNorm = t / 10;
+          const y = 0.34 + hNorm * 0.96;
+          const sz = (1 - hNorm * 0.64) * 0.62;
+          const radial = (1 - hNorm * 0.72) * 0.12;
           for (let sub = 0; sub < 3; sub++) {
+            const ang = t * 1.15 + (sub * Math.PI * 2) / 3;
             const p1 = new THREE.Mesh(unitPlane, thujaMat);
-            p1.scale.set(sz, sz * 1.12, 1);
-            p1.position.set(px + (sub - 1) * 0.02, y, pz);
-            p1.rotation.set((hNorm - 0.5) * 0.22, t * 0.85 + sub * (Math.PI / 3), 0);
+            p1.scale.set(sz * 0.92, sz * 1.18, 1);
+            p1.position.set(px + Math.cos(ang) * radial, y, pz + Math.sin(ang) * radial);
+            p1.rotation.set(0.24 - hNorm * 0.14, ang, 0);
             env.add(p1);
           }
         }
+      });
+
+      // 2 Bụi cây cảnh tròn nhỏ trên triền ta-luy sau 2 cánh lăng (#35, #36)
+      [[-4.35, -6.18], [4.35, -6.18]].forEach(([sx, sz], si) => {
+        const stem = addMesh(env, new THREE.CylinderGeometry(0.015, 0.025, 0.48, 5), MAT.bark, sx, 0.42, sz);
+        stem.rotation.z = si === 0 ? 0.08 : -0.08;
+        const crown = addMesh(env, thujaVolumeGeo, thujaBrightMat, sx, 0.78, sz);
+        crown.scale.set(0.32, 0.26, 0.30);
       });
 
       // 2. Bãi cỏ xanh tự nhiên mượt mà bao quanh (bỏ hoàn toàn các ngọn cỏ tam giác trắng)

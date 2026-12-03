@@ -2307,6 +2307,7 @@
       }
 
       /* ẨN TOÀN BỘ GIAO DIỆN PHẦN MỀM KHI IN ẤN VÀ XUẤT PDF */
+      .exit-2d-float-btn,
       header,
       #masterTopBar,
       .sidebar-left,
@@ -4454,6 +4455,42 @@
         line-height: 1.22 !important;
       }
     }
+
+    /* NÚT THOÁT BẢN VẼ 2D QUAY VỀ 3D LUÔN HIỂN THỊ DỄ BẤM (PC & MOBILE) */
+    .exit-2d-float-btn {
+      position: fixed;
+      top: 52px;
+      right: 12px;
+      z-index: 10050;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.92), rgba(185, 28, 28, 0.96));
+      border: 1.5px solid rgba(254, 202, 202, 0.72);
+      color: #ffffff;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(185, 28, 28, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .exit-2d-float-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(220, 38, 38, 0.62);
+    }
+
+    @media (max-width: 768px) {
+      .exit-2d-float-btn {
+        top: 52px;
+        right: 8px;
+        padding: 6px 11px;
+        font-size: 11px;
+      }
+    }
   </style>
 </head>
 
@@ -4710,8 +4747,19 @@
           style="font-weight:800; border-color:rgba(168,85,247,0.55); color:#e9d5ff; background:linear-gradient(135deg,rgba(88,28,135,0.45),rgba(30,27,75,0.8)); box-shadow:0 0 12px rgba(168,85,247,0.35);">
           ⛶ Full Bản Vẽ
         </button>
+        <button type="button" class="btn" id="btnHeaderExit2D" onclick="exit2DTo3D()"
+          title="Đóng bản 2D và quay về mô hình 3D"
+          style="font-weight:800; background:linear-gradient(135deg,#dc2626,#b91c1c); border:1px solid #fca5a5; color:#fff; padding:4px 10px;">
+          ✕ Thoát về 3D
+        </button>
       </div>
     </header>
+
+    <!-- Nút thoát nhanh cố định góc phải trên để luôn đóng bản 2D quay về 3D dễ dàng -->
+    <button type="button" class="exit-2d-float-btn" id="btnFloatExit2D" onclick="exit2DTo3D()"
+      title="Thoát bản 2D quay về 3D">
+      <span>✕</span><span>Thoát về 3D</span>
+    </button>
 
     <!-- Nút thoát chế độ Full bản vẽ -->
     <button type="button" class="focus-exit-btn" id="btnExitFocusMode" onclick="toggleCanvasFocusMode()"
@@ -14555,6 +14603,15 @@
         window.addEventListener('touchmove', touchMove, { passive: false });
         window.addEventListener('touchend', touchEnd);
       }, { passive: true });
+    }
+
+    function exit2DTo3D() {
+      const ref = (document.referrer || '').toLowerCase();
+      if (ref.includes('3d-thuc-te.html')) {
+        window.location.href = './3d-thuc-te.html';
+      } else {
+        window.location.href = './index.html';
+      }
     }
 
   </script>
