@@ -3146,34 +3146,33 @@
       const ctx = c.getContext('2d');
       const btx = b.getContext('2d');
       const rnd = seededNoise(404);
-      // Thảm đất đồi & cỏ tự nhiên vùng núi Hòa Bình (trầm ấm, loang hữu cơ, không sọc đều)
-      ctx.fillStyle = '#3d4c2c';
+      // Thảm cỏ xanh tự nhiên đồng nhất mịn mượt (không loang vệt đất nâu hay vạch sáng)
+      ctx.fillStyle = '#3f5d2b';
       ctx.fillRect(0, 0, s, s);
-      btx.fillStyle = '#787878';
+      btx.fillStyle = '#808080';
       btx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 140; i++) {
-        const x = rnd() * s, y = rnd() * s, rad = 18 + rnd() * 72;
+      for (let i = 0; i < 60; i++) {
+        const x = rnd() * s, y = rnd() * s, rad = 24 + rnd() * 54;
         const rg = ctx.createRadialGradient(x, y, 2, x, y, rad);
-        const pick = rnd();
-        rg.addColorStop(0, pick > 0.62 ? 'rgba(66,86,44,0.36)' : (pick > 0.30 ? 'rgba(42,56,29,0.40)' : 'rgba(94,82,56,0.32)'));
+        rg.addColorStop(0, rnd() > 0.5 ? 'rgba(72,102,48,0.14)' : 'rgba(54,82,36,0.14)');
         rg.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rg;
         ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
       }
-      for (let i = 0; i < 8500; i++) {
+      for (let i = 0; i < 11000; i++) {
         const gx = rnd() * s, gy = rnd() * s;
         const pick = rnd();
-        ctx.fillStyle = pick > 0.55 ? 'rgba(46,66,30,0.42)' : (pick > 0.20 ? 'rgba(84,104,56,0.30)' : 'rgba(104,88,62,0.28)');
-        ctx.fillRect(gx, gy, 1.8, 2.4);
-        const bv = 104 + Math.round(rnd() * 48);
+        ctx.fillStyle = pick > 0.5 ? 'rgba(52,80,35,0.28)' : 'rgba(78,110,52,0.26)';
+        ctx.fillRect(gx, gy, 1.6, 2.2);
+        const bv = 116 + Math.round(rnd() * 24);
         btx.fillStyle = `rgb(${bv},${bv},${bv})`;
-        btx.fillRect(gx, gy, 2, 2);
+        btx.fillRect(gx, gy, 1.8, 1.8);
       }
-      const normalMap = buildNormalAndCavityFromBump(c, b, 1.4, 0.08, true);
+      const normalMap = buildNormalAndCavityFromBump(c, b, 0.55, 0.03, true);
       const tex = new THREE.CanvasTexture(c);
       [tex, normalMap].forEach(t => {
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
-        t.repeat.set(26, 26);
+        t.repeat.set(48, 48);
         t.anisotropy = MAX_ANISO;
       });
       tex.encoding = THREE.sRGBEncoding;
@@ -3486,14 +3485,11 @@
     function buildCourtyardAndPlannedInlays() {
       const grp = new THREE.Group();
 
-      const mainSlab = addMesh(grp, new THREE.BoxGeometry(7.35, 0.16, 11.00), MAT.courtyard, 0, -0.08, 0);
+      // Nền sân đá đúng khuôn viên 7.35m × 11.00m (thành móng đá xanh sẫm ăn thẳng xuống thảm cỏ, không tràn viền trắng ra cỏ)
+      const mainSlab = addMesh(grp, new THREE.BoxGeometry(7.35, 0.18, 11.00), [
+        MAT.stoneDark, MAT.stoneDark, MAT.courtyard, MAT.stoneDark, MAT.stoneDark, MAT.stoneDark
+      ], 0, -0.09, 0);
       mainSlab.castShadow = false;
-
-      const apron = addMesh(grp, new THREE.BoxGeometry(7.84, 0.12, 11.50), MAT.stoneBush, 0, -0.11, 0);
-      apron.castShadow = false;
-
-      // Thềm lối vào trước cổng
-      addMesh(grp, new THREE.BoxGeometry(2.10, 0.08, 0.65), MAT.courtyard, 0, -0.06, 5.82);
 
       const byRow = {};
       GRAVES_DATA.forEach(g => {
@@ -4856,11 +4852,11 @@
       if (thujaInst.instanceColor) thujaInst.instanceColor.needsUpdate = true;
       env.add(thujaInst);
 
-      // 2. NỀN ĐỒI CỎ TỰ NHIÊN BAO QUANH + LỐI ĐẤT SỎI DẪN VÀO CỔNG TỨ TRỤ
+      // 2. THẢM CỎ XANH TỰ NHIÊN ĐỒNG NHẤT LIỀN MẠCH TRƯỚC LĂNG, 2 BÊN VÀ SAU LĂNG
       const ground = new THREE.Mesh(
         new THREE.PlaneGeometry(250, 250),
         new THREE.MeshStandardMaterial({
-          map: groundNaturalT.map, normalMap: groundNaturalT.normalMap, normalScale: new THREE.Vector2(0.85, 0.85),
+          map: groundNaturalT.map, normalMap: groundNaturalT.normalMap, normalScale: new THREE.Vector2(0.45, 0.45),
           roughness: 0.96, metalness: 0.0
         })
       );
@@ -4869,52 +4865,7 @@
       ground.receiveShadow = true;
       env.add(ground);
 
-      // Lối đất sỏi tự nhiên dẫn vào Cổng Tứ Trụ (+Z = 5.9 .. 15.5m)
-      const entryPath = new THREE.Mesh(
-        new THREE.PlaneGeometry(3.4, 10.2, 8, 12),
-        new THREE.MeshStandardMaterial({
-          map: realSoilTex, color: 0xa89b87, roughness: 0.96, metalness: 0.0,
-          transparent: true, opacity: 0.86
-        })
-      );
-      entryPath.rotation.x = -Math.PI / 2;
-      entryPath.position.set(0, -0.163, 10.6);
-      entryPath.receiveShadow = true;
-      env.add(entryPath);
-
-      // Viền rêu đất chuyển tiếp mềm quanh chân thềm sân
-      const rimMat = new THREE.MeshBasicMaterial({ color: 0x202b17, transparent: true, opacity: 0.30, depthWrite: false });
-      const groundRim = new THREE.Mesh(new THREE.RingGeometry(4.6, 5.35, 4), rimMat);
-      groundRim.rotation.set(-Math.PI / 2, 0, Math.PI / 4);
-      groundRim.scale.set(1.22, 1.78, 1);
-      groundRim.position.set(0, -0.166, 0);
-      env.add(groundRim);
-
-      // Dải đất thoải sau lăng (rộng ~4.0m từ Z = -5.65m đến Z = -9.65m) giúp nhìn thông thoáng từ sau lăng
-      const rearApronGeo = new THREE.PlaneGeometry(92, 4.4, 24, 6);
-      const raPos = rearApronGeo.attributes.position;
-      const raCol = [];
-      for (let i = 0; i < raPos.count; i++) {
-        const vx = raPos.getX(i);
-        const vz = raPos.getY(i);
-        const tBack = (vz + 2.2) / 4.4;
-        const h = -0.165 + tBack * 0.16 + Math.sin(vx * 0.25) * 0.03 * tBack;
-        raPos.setZ(i, h);
-        const gMix = Math.min(1, Math.max(0, (tBack - 0.12) / 0.88));
-        raCol.push(0.50 * (1 - gMix) + 0.34 * gMix, 0.37 * (1 - gMix) + 0.32 * gMix, 0.24 * (1 - gMix) + 0.20 * gMix);
-      }
-      rearApronGeo.setAttribute('color', new THREE.Float32BufferAttribute(raCol, 3));
-      rearApronGeo.computeVertexNormals();
-      const rearTerrace = new THREE.Mesh(rearApronGeo, new THREE.MeshStandardMaterial({
-        vertexColors: true, map: groundNaturalT.map, normalMap: groundNaturalT.normalMap, normalScale: new THREE.Vector2(0.8, 0.8),
-        roughness: 0.96, metalness: 0.0
-      }));
-      rearTerrace.rotation.x = -Math.PI / 2;
-      rearTerrace.position.set(0, 0, -7.65);
-      rearTerrace.receiveShadow = true;
-      env.add(rearTerrace);
-
-      // 3. KHỐI NÚI TỌA SƠN 3D ĐẤT ĐỒI ĐỎ NÂU CHUYỂN RỪNG XANH HÒA BÌNH (Z <= -9.65m)
+      // 3. KHỐI NÚI TỌA SƠN 3D RỪNG XANH HÒA BÌNH NỐI LIỀN MẠCH TỪ THẢM CỎ (Z <= -9.65m)
       const mtStartZ = -9.65;
       const mtW = 114, mtD = 54, segX = 72, segZ = 36;
       const mtPos = [], mtCol = [], mtUv = [], mtIdx = [];
@@ -4924,8 +4875,8 @@
         const ridge2 = Math.sin(z * 0.15 + x * 0.08) * 1.5;
         const centerRise = Math.exp(-Math.pow((x + 4) / 26, 2)) * 6.8 * Math.min(1, tz * 2.1);
         const sideShoulder = Math.exp(-Math.pow((x - 20) / 15, 2)) * 3.5 * Math.min(1, tz * 1.8);
-        const bankCut = tz < 0.07 ? tz * 9.5 : 0.665;
-        return -0.02 + bankCut + baseSlope + (ridge1 + ridge2) * Math.min(1, tz * 3.0) + centerRise + sideShoulder;
+        const bankCut = tz < 0.08 ? tz * 10.2 : 0.816;
+        return -0.17 + bankCut + baseSlope + (ridge1 + ridge2) * Math.min(1, tz * 3.0) + centerRise + sideShoulder;
       }
 
       for (let iz = 0; iz <= segZ; iz++) {
@@ -4936,16 +4887,14 @@
           const x = (tx - 0.5) * mtW;
           const y = mtElevation(x, z, tz);
           mtPos.push(x, y, z);
-          mtUv.push(tx * 14, tz * 14);
+          mtUv.push(tx * 22, tz * 22);
 
-          let r = 0.52, g = 0.35, b = 0.21;
-          if (tz > 0.055) {
-            const vegMix = Math.min(1, (tz - 0.055) / 0.11);
-            const shade = 0.76 + 0.26 * Math.sin(x * 0.38 + z * 0.29) * Math.cos(x * 0.17 - z * 0.25);
-            r = (0.52 * (1 - vegMix) + 0.17 * vegMix) * shade;
-            g = (0.35 * (1 - vegMix) + 0.31 * vegMix) * shade;
-            b = (0.21 * (1 - vegMix) + 0.12 * vegMix) * shade;
-          }
+          // Chân núi (tz = 0) tiệp 100% màu thảm cỏ (1,1,1), lên sườn đồi chuyển êm sang rừng xanh thẫm
+          const slopeMix = Math.min(1, tz / 0.14);
+          const shade = 0.88 + 0.12 * Math.sin(x * 0.32 + z * 0.25) * Math.cos(x * 0.15 - z * 0.22);
+          const r = 1.0 * (1 - slopeMix) + (0.50 * shade) * slopeMix;
+          const g = 1.0 * (1 - slopeMix) + (0.64 * shade) * slopeMix;
+          const b = 1.0 * (1 - slopeMix) + (0.46 * shade) * slopeMix;
           mtCol.push(r, g, b);
         }
       }
