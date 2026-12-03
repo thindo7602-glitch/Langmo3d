@@ -452,26 +452,27 @@
     // 2. RENDERER, SCENE, ÁNH SÁNG TỰ NHIÊN YÊN THỦY (TỐI ƯU LAPTOP & MOBILE)
     // =========================================================================
     const IS_MOBILE = window.innerWidth <= 900 || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const REL_TEX_SCALE = IS_MOBILE ? 0.56 : 0.72;
+    const REL_TEX_SCALE = IS_MOBILE ? 0.65 : 1.0;
 
     const container = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xc7d5df, 0.0042);
+    scene.fog = new THREE.FogExp2(0xc7d5df, 0.0038);
 
-    const camera = new THREE.PerspectiveCamera(47, window.innerWidth / window.innerHeight, 0.12, 420);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.12, 420);
     camera.position.set(5.8, 4.3, 9.4);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.2 : 1.6));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2.0));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.94;
+    renderer.toneMappingExposure = 1.02;
     renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.physicallyCorrectLights = false;
     container.appendChild(renderer.domElement);
 
-    const MAX_ANISO = Math.min(IS_MOBILE ? 2 : 4, renderer.capabilities.getMaxAnisotropy() || 1);
+    const MAX_ANISO = Math.min(IS_MOBILE ? 4 : 8, renderer.capabilities.getMaxAnisotropy() || 1);
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -615,13 +616,17 @@
             col = mix(col, cloudCol, cloudMask * 0.36);
           }
 
-          // Sao đêm lấp lánh nhẹ khi Mặt Trời lặn
+          // Sao đêm nhỏ tròn sắc nét khi Mặt Trời lặn
           if (uNightFactor > 0.05 && dir.y > 0.04) {
-            vec2 starCell = floor(dir.xz / (dir.y + 0.35) * 140.0);
+            vec2 starUv = dir.xz / (dir.y + 0.38) * 230.0;
+            vec2 starCell = floor(starUv);
+            vec2 starF = fract(starUv) - 0.5;
             float starRnd = hash21(starCell);
-            if (starRnd > 0.992) {
-              float sBright = (starRnd - 0.992) / 0.008;
-              col += vec3(0.85, 0.92, 1.0) * sBright * uNightFactor * smoothstep(0.04, 0.25, dir.y) * 0.85;
+            if (starRnd > 0.990) {
+              float dStar = length(starF);
+              float pin = smoothstep(0.24, 0.03, dStar);
+              float sBright = (starRnd - 0.990) / 0.010;
+              col += vec3(0.88, 0.94, 1.0) * pin * sBright * uNightFactor * smoothstep(0.04, 0.25, dir.y) * 0.95;
             }
           }
 
@@ -636,28 +641,38 @@
     const skyDomeMesh = new THREE.Mesh(new THREE.SphereGeometry(210, 36, 24), skyDomeMat);
     scene.add(skyDomeMesh);
 
-    const hemiLight = new THREE.HemisphereLight(0xeef6fc, 0x62685b, 0.72);
+    const hemiLight = new THREE.HemisphereLight(0xeef6fc, 0x5c5b4f, 0.68);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff9ef, 1.72);
+    const sunLight = new THREE.DirectionalLight(0xfff7e8, 1.88);
     sunLight.position.set(8.2, 15.0, 9.5);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = IS_MOBILE ? 1024 : 2048;
-    sunLight.shadow.mapSize.height = IS_MOBILE ? 1024 : 2048;
+    sunLight.shadow.mapSize.width = IS_MOBILE ? 2048 : 4096;
+    sunLight.shadow.mapSize.height = IS_MOBILE ? 2048 : 4096;
     sunLight.shadow.camera.near = 2;
-    sunLight.shadow.camera.far = 75;
-    sunLight.shadow.camera.left = -14.5;
-    sunLight.shadow.camera.right = 14.5;
-    sunLight.shadow.camera.top = 14.5;
-    sunLight.shadow.camera.bottom = -14.5;
-    sunLight.shadow.bias = -0.00012;
-    sunLight.shadow.normalBias = 0.018;
+    sunLight.shadow.camera.far = 68;
+    sunLight.shadow.camera.left = -10.8;
+    sunLight.shadow.camera.right = 10.8;
+    sunLight.shadow.camera.top = 11.2;
+    sunLight.shadow.camera.bottom = -11.2;
+    sunLight.shadow.bias = -0.00018;
+    sunLight.shadow.normalBias = 0.015;
     scene.add(sunLight);
     scene.add(sunLight.target);
 
-    const fillLight = new THREE.DirectionalLight(0xd7e3ee, 0.24);
-    fillLight.position.set(-8.5, 7.5, -4.5);
+    // Ánh sáng bù mát dịu từ bầu trời đối diện & viền sáng nghệ thuật tôn khối đá xanh
+    const fillLight = new THREE.DirectionalLight(0xc9ddef, 0.34);
+    fillLight.position.set(-9.5, 8.2, -5.5);
     scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffe7c2, 0.28);
+    rimLight.position.set(6.5, 5.5, -10.5);
+    scene.add(rimLight);
+
+    // Ánh nến/hương ấm cúng trong Khám Đại Lăng Thờ (rõ dần vào hoàng hôn & ban đêm)
+    const altarWarmLight = new THREE.PointLight(0xffb357, 0.12, 3.6, 1.7);
+    altarWarmLight.position.set(0, 1.25, -4.85);
+    scene.add(altarWarmLight);
 
     // ĐÈN LỒNG GÓC ĐÁ SÁNG ẤM KHI HOÀNG HÔN & BAN ĐÊM
     const lanternGlowMats = [];
@@ -917,25 +932,25 @@
         sunHaloMat.color.setHex(0x93c5fd);
         sunHaloMat.opacity = 0.42;
         sunHalo.scale.setScalar(22);
-        sunLight.color.setHex(0xcbe0f8);
-        sunLight.intensity = 0.72;
-        hemiLight.color.setHex(0x6b8cb8);
-        hemiLight.groundColor.setHex(0x2b333d);
-        hemiLight.intensity = 0.52;
-        fillLight.intensity = 0.38;
-        skyUniforms.uZenithColor.value.setHex(0x071022);
-        skyUniforms.uHorizonColor.value.setHex(0x1b2c47);
+        sunLight.color.setHex(0x9ec0eb);
+        sunLight.intensity = 0.42;
+        hemiLight.color.setHex(0x3a5680);
+        hemiLight.groundColor.setHex(0x161d24);
+        hemiLight.intensity = 0.30;
+        fillLight.intensity = 0.20;
+        skyUniforms.uZenithColor.value.setHex(0x060d1c);
+        skyUniforms.uHorizonColor.value.setHex(0x142238);
         skyUniforms.uSunGlowColor.value.setHex(0x93c5fd);
-        scene.fog.color.setHex(0x172336);
-        scene.fog.density = 0.0035;
+        scene.fog.color.setHex(0x121d2d);
+        scene.fog.density = 0.0038;
         scene.environment = nightEnvTex;
-        renderer.toneMappingExposure = 0.98;
+        renderer.toneMappingExposure = 0.85;
         lanternGlow = 1.0;
       }
 
       skyUniforms.uNightFactor.value = nightFactor;
-      lanternGlowMats.forEach(m => { m.emissiveIntensity = lanternGlow * 2.2; m.opacity = lanternGlow > 0.05 ? 0.85 : 0.0; });
-      lanternNightLights.forEach(l => { l.intensity = lanternGlow * 0.65; });
+      lanternGlowMats.forEach(m => { m.emissiveIntensity = lanternGlow * 2.6; m.opacity = lanternGlow > 0.05 ? 0.90 : 0.0; });
+      lanternNightLights.forEach(l => { l.intensity = lanternGlow * 1.45; });
 
       const badgeEl = document.getElementById('solarTimeBadge');
       const sliderEl = document.getElementById('solarSlider');
@@ -952,7 +967,7 @@
     }
 
     // =========================================================================
-    // 3. BỘ TẠO TEXTURE ĐÁ XANH NINH BÌNH & PHÙ ĐIÊU TỶ LỆ 1:1 KHÔNG MÉO
+    // 3. BỘ TẠO TEXTURE ĐÁ XANH NINH BÌNH + SOBEL NORMAL MAP & CAVITY AO 3D
     // =========================================================================
     function seededNoise(seed) {
       let s = Math.abs(Math.floor(seed)) % 2147483647;
@@ -961,6 +976,76 @@
         s = (s * 16807) % 2147483647;
         return (s - 1) / 2147483646;
       };
+    }
+
+    // Chuyển bản đồ độ cao (Bump Canvas) sang Tangent-Space Normal Map RGB chuẩn PBR
+    // + tăng tương phản khe chạm (Cavity AO) giúp phù điêu đá nổi khối thật dưới ánh nắng
+    function buildNormalAndCavityFromBump(colorCanvas, bumpCanvas, strength = 2.6, cavityAmt = 0.24, repeatWrap = false) {
+      const w = bumpCanvas.width, h = bumpCanvas.height;
+      const bCtx = bumpCanvas.getContext('2d');
+      const bData = bCtx.getImageData(0, 0, w, h).data;
+      const nCanvas = document.createElement('canvas');
+      nCanvas.width = w; nCanvas.height = h;
+      const nCtx = nCanvas.getContext('2d');
+      const nImg = nCtx.createImageData(w, h);
+      const nData = nImg.data;
+
+      let cCtx = null, cImg = null, cData = null;
+      if (colorCanvas && cavityAmt > 0) {
+        cCtx = colorCanvas.getContext('2d');
+        cImg = cCtx.getImageData(0, 0, w, h);
+        cData = cImg.data;
+      }
+
+      const sample = (x, y) => {
+        if (repeatWrap) {
+          x = (x + w) % w;
+          y = (y + h) % h;
+        } else {
+          x = x < 0 ? 0 : (x >= w ? w - 1 : x);
+          y = y < 0 ? 0 : (y >= h ? h - 1 : y);
+        }
+        return bData[(y * w + x) * 4] / 255.0;
+      };
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const tl = sample(x - 1, y - 1), t = sample(x, y - 1), tr = sample(x + 1, y - 1);
+          const l  = sample(x - 1, y),     c = sample(x, y),     r  = sample(x + 1, y);
+          const bl = sample(x - 1, y + 1), b = sample(x, y + 1), br = sample(x + 1, y + 1);
+
+          const dx = (tr + 2 * r + br) - (tl + 2 * l + bl);
+          const dy = (bl + 2 * b + br) - (tl + 2 * t + tr);
+          let nx = -dx * strength;
+          let ny = dy * strength;
+          let nz = 1.0;
+          const invLen = 1.0 / Math.sqrt(nx * nx + ny * ny + nz * nz);
+          nx *= invLen; ny *= invLen; nz *= invLen;
+
+          const idx = (y * w + x) * 4;
+          nData[idx]     = Math.round((nx * 0.5 + 0.5) * 255);
+          nData[idx + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+          nData[idx + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+          nData[idx + 3] = 255;
+
+          if (cData) {
+            const avgNb = (tl + t + tr + l + r + bl + b + br) * 0.125;
+            const lap = c - avgNb;
+            const edgeSlope = Math.min(1.0, Math.hypot(dx, dy) * 1.4);
+            const aoFactor = 1.0 + lap * cavityAmt * 2.15 - edgeSlope * cavityAmt * 0.28;
+            cData[idx]     = Math.max(0, Math.min(255, Math.round(cData[idx] * aoFactor)));
+            cData[idx + 1] = Math.max(0, Math.min(255, Math.round(cData[idx + 1] * aoFactor)));
+            cData[idx + 2] = Math.max(0, Math.min(255, Math.round(cData[idx + 2] * aoFactor)));
+          }
+        }
+      }
+
+      nCtx.putImageData(nImg, 0, 0);
+      if (cCtx && cImg) cCtx.putImageData(cImg, 0, 0);
+      const normalMap = new THREE.CanvasTexture(nCanvas);
+      normalMap.anisotropy = MAX_ANISO;
+      if (repeatWrap) normalMap.wrapS = normalMap.wrapT = THREE.RepeatWrapping;
+      return normalMap;
     }
 
     function makeRealBluestoneTex(baseRGB, opts = {}) {
@@ -1028,17 +1113,18 @@
         }
       }
 
+      const normalMap = buildNormalAndCavityFromBump(c, b, bush ? 2.8 : 1.4, bush ? 0.16 : 0.08, true);
       const map = new THREE.CanvasTexture(c);
       const bumpMap = new THREE.CanvasTexture(b);
       const roughnessMap = new THREE.CanvasTexture(r);
       const rx = opts.rx || 1, ry = opts.ry || 1;
-      [map, bumpMap, roughnessMap].forEach(t => {
+      [map, bumpMap, normalMap, roughnessMap].forEach(t => {
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
         t.repeat.set(rx, ry);
         t.anisotropy = MAX_ANISO;
       });
       map.encoding = THREE.sRGBEncoding;
-      return { map, bumpMap, roughnessMap };
+      return { map, bumpMap, normalMap, roughnessMap };
     }
 
     function makeRealCourtyardPaversTex() {
@@ -1051,9 +1137,10 @@
       const btx = b.getContext('2d');
       const rnd = seededNoise(999);
 
-      ctx.fillStyle = '#535a62';
+      // Mạch vữa xám đá xanh Thanh Hóa tự nhiên
+      ctx.fillStyle = '#5a636c';
       ctx.fillRect(0, 0, size, size);
-      btx.fillStyle = '#383838';
+      btx.fillStyle = '#2e2e2e';
       btx.fillRect(0, 0, size, size);
 
       const cols = 4, rows = 4;
@@ -1062,47 +1149,62 @@
         for (let cx = 0; cx < cols; cx++) {
           const x = cx * tw + gap / 2, y = ry * th + gap / 2;
           const w = tw - gap, h = th - gap;
-          const tone = Math.round((rnd() - 0.5) * 18);
-          const warm = Math.round((rnd() - 0.4) * 7);
-          const br = 141 + tone + warm, bg = 144 + tone + Math.round(warm * 0.6), bb = 147 + tone;
+          const tone = Math.round((rnd() - 0.5) * 16);
+          const warm = Math.round((rnd() - 0.45) * 5);
+          // Đá xanh sáng mài mờ tự nhiên (hòa sắc hài hòa với lăng thờ đá xanh Ninh Bình)
+          const br = 148 + tone + warm, bg = 154 + tone + Math.round(warm * 0.5), bb = 160 + tone;
           ctx.fillStyle = `rgb(${br},${bg},${bb})`;
           ctx.fillRect(x, y, w, h);
-          btx.fillStyle = '#c4c4c4';
+          btx.fillStyle = '#c8c8c8';
           btx.fillRect(x, y, w, h);
 
-          for (let k = 0; k < 5; k++) {
-            const mx = x + rnd() * w, my = y + rnd() * h, mr = 25 + rnd() * 55;
+          for (let k = 0; k < 6; k++) {
+            const mx = x + rnd() * w, my = y + rnd() * h, mr = 24 + rnd() * 58;
             const rg = ctx.createRadialGradient(mx, my, 2, mx, my, mr);
-            rg.addColorStop(0, rnd() > 0.5 ? 'rgba(208,215,220,0.12)' : 'rgba(72,76,80,0.10)');
+            rg.addColorStop(0, rnd() > 0.5 ? 'rgba(214,222,230,0.13)' : 'rgba(64,72,80,0.11)');
             rg.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = rg;
             ctx.fillRect(x, y, w, h);
           }
 
-          for (let n = 0; n < 700; n++) {
+          for (let n = 0; n < 850; n++) {
             const px = x + rnd() * w, py = y + rnd() * h;
-            const d = Math.round((rnd() - 0.5) * 26);
+            const d = Math.round((rnd() - 0.5) * 24);
             ctx.fillStyle = `rgb(${br + d},${bg + d},${bb + d})`;
-            ctx.fillRect(px, py, 1.8, 1.8);
-            const bv = 192 + d;
+            ctx.fillRect(px, py, 1.7, 1.7);
+            const bv = 196 + d;
             btx.fillStyle = `rgb(${bv},${bv},${bv})`;
-            btx.fillRect(px, py, 1.8, 1.8);
+            btx.fillRect(px, py, 1.7, 1.7);
           }
-          ctx.strokeStyle = 'rgba(220,226,232,0.22)';
-          ctx.lineWidth = 1.6;
+          if (rnd() > 0.45) {
+            ctx.beginPath();
+            let vx = x + rnd() * w * 0.4, vy = y + rnd() * h;
+            ctx.moveTo(vx, vy);
+            for (let s = 0; s < 5; s++) {
+              vx += 24 + rnd() * 28;
+              vy += (rnd() - 0.5) * 24;
+              ctx.lineTo(Math.min(x + w - 2, vx), Math.max(y + 2, Math.min(y + h - 2, vy)));
+            }
+            ctx.strokeStyle = 'rgba(225,232,238,0.22)';
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+          ctx.strokeStyle = 'rgba(232,238,244,0.26)';
+          ctx.lineWidth = 1.4;
           ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
         }
       }
 
+      const normalMap = buildNormalAndCavityFromBump(c, b, 2.2, 0.14, true);
       const map = new THREE.CanvasTexture(c);
       const bump = new THREE.CanvasTexture(b);
-      [map, bump].forEach(t => {
+      [map, bump, normalMap].forEach(t => {
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
         t.repeat.set(3.2, 5.2);
         t.anisotropy = MAX_ANISO;
       });
       map.encoding = THREE.sRGBEncoding;
-      return { map, bump };
+      return { map, bump, normalMap };
     }
 
     function makeBrickPlanterTex() {
@@ -2550,14 +2652,16 @@
         }
       });
 
+      const normalMap = buildNormalAndCavityFromBump(c, b, 3.1, 0.28, false);
       const map = new THREE.CanvasTexture(c);
       const bumpMap = new THREE.CanvasTexture(b);
       const roughnessMap = new THREE.CanvasTexture(r);
       map.encoding = THREE.sRGBEncoding;
       map.anisotropy = MAX_ANISO;
       bumpMap.anisotropy = MAX_ANISO;
+      normalMap.anisotropy = MAX_ANISO;
       roughnessMap.anisotropy = MAX_ANISO;
-      return { map, bumpMap, roughnessMap };
+      return { map, bumpMap, normalMap, roughnessMap };
     }
 
     // Mặt nắp mộ 2 cụ chạm 8 cánh sen kép + 4 cụm hoa lá tây góc quanh lỗ thông thiên (#28, #33)
@@ -2644,14 +2748,16 @@
         });
       });
 
+      const normalMap = buildNormalAndCavityFromBump(c, b, 3.0, 0.26, false);
       const map = new THREE.CanvasTexture(c);
       const bumpMap = new THREE.CanvasTexture(b);
       const roughnessMap = new THREE.CanvasTexture(r);
       map.encoding = THREE.sRGBEncoding;
       map.anisotropy = MAX_ANISO;
       bumpMap.anisotropy = MAX_ANISO;
+      normalMap.anisotropy = MAX_ANISO;
       roughnessMap.anisotropy = MAX_ANISO;
-      return { map, bumpMap, roughnessMap };
+      return { map, bumpMap, normalMap, roughnessMap };
     }
 
     // Lư hương đá đen chạm rồng trắng bạc (#28, #50, #74)
@@ -2805,37 +2911,88 @@
         ctx.stroke();
       });
 
-      const padY = 82;
+      const padY = 64;
       const step = (h - padY * 2) / words.length;
       [ctx, btx].forEach((tCtx, isB) => {
         tCtx.textAlign = 'center';
         tCtx.textBaseline = 'middle';
         words.forEach((word, i) => {
           const cy = padY + step * (i + 0.5);
-          tCtx.font = `900 ${fontSize}px "Arial Narrow", "Segoe UI", sans-serif`;
+          tCtx.font = `900 ${Math.round(fontSize * 1.18)}px "Arial Narrow", "Segoe UI", sans-serif`;
           if (!isB) {
-            tCtx.shadowColor = 'rgba(20,25,30,0.75)';
+            tCtx.shadowColor = 'rgba(12,16,22,0.85)';
             tCtx.shadowBlur = 4;
-            tCtx.shadowOffsetX = 2.5;
-            tCtx.shadowOffsetY = 2.5;
-            tCtx.fillStyle = '#4c5661';
-            tCtx.fillText(word, w / 2, cy, w - 34);
+            tCtx.shadowOffsetX = 3;
+            tCtx.shadowOffsetY = 3;
+            tCtx.fillStyle = '#2a323b';
+            tCtx.fillText(word, w / 2, cy, w - 26);
             tCtx.shadowColor = 'transparent';
-            tCtx.lineWidth = 1.6;
-            tCtx.strokeStyle = '#8d98a3';
-            tCtx.strokeText(word, w / 2, cy, w - 34);
+            tCtx.lineWidth = 1.8;
+            tCtx.strokeStyle = '#9aa6b2';
+            tCtx.strokeText(word, w / 2, cy, w - 26);
           } else {
-            tCtx.fillStyle = '#e5e5e5';
-            tCtx.fillText(word, w / 2, cy, w - 34);
+            tCtx.fillStyle = '#f2f2f2';
+            tCtx.fillText(word, w / 2, cy, w - 26);
           }
         });
       });
 
+      const normalMap = buildNormalAndCavityFromBump(c, b, 3.2, 0.25, false);
       const map = new THREE.CanvasTexture(c);
       const bumpMap = new THREE.CanvasTexture(b);
       map.encoding = THREE.sRGBEncoding;
       map.anisotropy = MAX_ANISO;
-      return { map, bumpMap };
+      normalMap.anisotropy = MAX_ANISO;
+      return { map, bumpMap, normalMap };
+    }
+
+    // Biển khắc năm "2026" đá xanh chạm nổi đúng ảnh thực tế tầng cổ lầu 2 (#1796215755946)
+    function makeStoneYearReliefTexture(yearText = '2026') {
+      const w = 360, h = 220;
+      const c = document.createElement('canvas');
+      const b = document.createElement('canvas');
+      c.width = b.width = w; c.height = b.height = h;
+      const ctx = c.getContext('2d');
+      const btx = b.getContext('2d');
+      const patC = ctx.createPattern(BUSH_NOISE_TILES.color, 'repeat');
+      const patB = btx.createPattern(BUSH_NOISE_TILES.bump, 'repeat');
+      ctx.fillStyle = patC || '#8e98a2';
+      ctx.fillRect(0, 0, w, h);
+      btx.fillStyle = patB || '#4a4a4a';
+      btx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = '#333c46'; ctx.lineWidth = 18; ctx.strokeRect(9, 9, w - 18, h - 18);
+      ctx.strokeStyle = '#b4bec8'; ctx.lineWidth = 4;  ctx.strokeRect(22, 22, w - 44, h - 44);
+      btx.strokeStyle = '#d4d4d4'; btx.lineWidth = 18; btx.strokeRect(9, 9, w - 18, h - 18);
+      btx.strokeStyle = '#f2f2f2'; btx.lineWidth = 4;  btx.strokeRect(22, 22, w - 44, h - 44);
+
+      [ctx, btx].forEach((tCtx, isB) => {
+        tCtx.textAlign = 'center';
+        tCtx.textBaseline = 'middle';
+        tCtx.font = '900 112px "Georgia", "Times New Roman", serif';
+        if (!isB) {
+          tCtx.shadowColor = 'rgba(15,20,26,0.72)';
+          tCtx.shadowBlur = 5;
+          tCtx.shadowOffsetX = 3;
+          tCtx.shadowOffsetY = 3;
+          tCtx.fillStyle = '#3d4752';
+          tCtx.fillText(yearText, w / 2, h / 2 + 4, w - 62);
+          tCtx.shadowColor = 'transparent';
+          tCtx.strokeStyle = '#c8d2dc';
+          tCtx.lineWidth = 2.6;
+          tCtx.strokeText(yearText, w / 2, h / 2 + 4, w - 62);
+        } else {
+          tCtx.fillStyle = '#f0f0f0';
+          tCtx.fillText(yearText, w / 2, h / 2 + 4, w - 62);
+        }
+      });
+
+      const normalMap = buildNormalAndCavityFromBump(c, b, 3.0, 0.24, false);
+      const map = new THREE.CanvasTexture(c);
+      map.encoding = THREE.sRGBEncoding;
+      map.anisotropy = MAX_ANISO;
+      normalMap.anisotropy = MAX_ANISO;
+      return { map, normalMap };
     }
 
     function makeFoliageSprigTexture(kind) {
@@ -2960,36 +3117,44 @@
     function makeNaturalGroundTex() {
       const s = 512;
       const c = document.createElement('canvas');
-      c.width = c.height = s;
+      const b = document.createElement('canvas');
+      c.width = b.width = s;
+      c.height = b.height = s;
       const ctx = c.getContext('2d');
+      const btx = b.getContext('2d');
       const rnd = seededNoise(404);
-      // Thảm cỏ vườn đồi Hòa Bình dày mịn tự nhiên, rêu xanh xen cỏ non trầm dịu mắt
-      ctx.fillStyle = '#3f572b';
+      // Thảm đất đồi & cỏ tự nhiên vùng núi Hòa Bình (trầm ấm, loang hữu cơ, không sọc đều)
+      ctx.fillStyle = '#3d4c2c';
       ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 95; i++) {
-        const x = rnd() * s, y = rnd() * s, rad = 18 + rnd() * 68;
+      btx.fillStyle = '#787878';
+      btx.fillRect(0, 0, s, s);
+      for (let i = 0; i < 140; i++) {
+        const x = rnd() * s, y = rnd() * s, rad = 18 + rnd() * 72;
         const rg = ctx.createRadialGradient(x, y, 2, x, y, rad);
         const pick = rnd();
-        rg.addColorStop(0, pick > 0.55 ? 'rgba(79,112,48,0.42)' : (pick > 0.22 ? 'rgba(48,68,31,0.42)' : 'rgba(94,110,56,0.28)'));
+        rg.addColorStop(0, pick > 0.62 ? 'rgba(66,86,44,0.36)' : (pick > 0.30 ? 'rgba(42,56,29,0.40)' : 'rgba(94,82,56,0.32)'));
         rg.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rg;
         ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
       }
-      ctx.lineWidth = 1.1;
-      for (let i = 0; i < 6500; i++) {
+      for (let i = 0; i < 8500; i++) {
         const gx = rnd() * s, gy = rnd() * s;
-        ctx.strokeStyle = rnd() > 0.48 ? 'rgba(54,82,30,0.42)' : 'rgba(108,136,68,0.34)';
-        ctx.beginPath();
-        ctx.moveTo(gx, gy);
-        ctx.lineTo(gx + (rnd() - 0.5) * 3.2, gy - 2.5 - rnd() * 3.5);
-        ctx.stroke();
+        const pick = rnd();
+        ctx.fillStyle = pick > 0.55 ? 'rgba(46,66,30,0.42)' : (pick > 0.20 ? 'rgba(84,104,56,0.30)' : 'rgba(104,88,62,0.28)');
+        ctx.fillRect(gx, gy, 1.8, 2.4);
+        const bv = 104 + Math.round(rnd() * 48);
+        btx.fillStyle = `rgb(${bv},${bv},${bv})`;
+        btx.fillRect(gx, gy, 2, 2);
       }
+      const normalMap = buildNormalAndCavityFromBump(c, b, 1.4, 0.08, true);
       const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(32, 32);
+      [tex, normalMap].forEach(t => {
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(26, 26);
+        t.anisotropy = MAX_ANISO;
+      });
       tex.encoding = THREE.sRGBEncoding;
-      tex.anisotropy = MAX_ANISO;
-      return tex;
+      return { map: tex, normalMap };
     }
 
     // Texture đá vôi phong hóa bám rêu tự nhiên vùng núi Hòa Bình
@@ -3037,11 +3202,20 @@
       c.width = c.height = s;
       const ctx = c.getContext('2d');
       const rnd = seededNoise(77);
-      ctx.fillStyle = '#7c6244';
+      // Đất cát khô nâu xám tự nhiên trong lỗ thông thiên (#29315)
+      ctx.fillStyle = '#746c60';
       ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 5000; i++) {
-        const d = Math.round((rnd() - 0.5) * 48);
-        ctx.fillStyle = `rgb(${124 + d},${98 + d},${68 + d})`;
+      for (let m = 0; m < 24; m++) {
+        const mx = rnd() * s, my = rnd() * s, rad = 16 + rnd() * 36;
+        const rg = ctx.createRadialGradient(mx, my, 2, mx, my, rad);
+        rg.addColorStop(0, rnd() > 0.5 ? 'rgba(148,138,122,0.32)' : 'rgba(64,58,50,0.34)');
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(mx - rad, my - rad, rad * 2, rad * 2);
+      }
+      for (let i = 0; i < 5500; i++) {
+        const d = Math.round((rnd() - 0.5) * 44);
+        ctx.fillStyle = `rgb(${116 + d},${108 + d},${96 + d})`;
         ctx.fillRect(rnd() * s, rnd() * s, 2, 2);
       }
       const tex = new THREE.CanvasTexture(c);
@@ -3050,73 +3224,77 @@
       return tex;
     }
 
-    // Vật liệu PBR đá xanh Ninh Bình tự nhiên (tương phản dịu mượt giữa đá băm mờ & đá mài bóng)
-    const darkStoneT = makeRealBluestoneTex([62, 70, 78], { veins: 12, seed: 12 });
-    const railStoneT = makeRealBluestoneTex([92, 101, 110], { veins: 15, seed: 34 });
-    const bushStoneT = makeRealBluestoneTex([134, 142, 150], { bush: true, seed: 56 });
-    const roofStoneT = makeRealBluestoneTex([76, 84, 92], { veins: 10, rx: 2, ry: 2, seed: 78 });
+    // Vật liệu PBR đá xanh Ninh Bình chuẩn nghệ thuật (Sobel Normal Map + phản chiếu cạnh mài bóng thực tế)
+    const darkStoneT = makeRealBluestoneTex([52, 60, 68], { veins: 14, seed: 12 });
+    const railStoneT = makeRealBluestoneTex([88, 98, 108], { veins: 16, seed: 34 });
+    const bushStoneT = makeRealBluestoneTex([136, 144, 152], { bush: true, seed: 56 });
+    const roofStoneT = makeRealBluestoneTex([72, 81, 90], { veins: 12, rx: 2, ry: 2, seed: 78 });
     const paverT = makeRealCourtyardPaversTex();
     const brickT = makeBrickPlanterTex();
-    const groundNaturalTex = makeNaturalGroundTex();
+    const groundNaturalT = makeNaturalGroundTex();
     const realSoilTex = makeRealSoilTex();
     const tombTopDeckT = makeTombTopDeckTex();
     const limestoneRockT = makeLimestoneRockTex();
 
     const MAT = {
       stoneDark: new THREE.MeshStandardMaterial({
-        map: darkStoneT.map, bumpMap: darkStoneT.bumpMap, bumpScale: 0.011,
-        roughnessMap: darkStoneT.roughnessMap, roughness: 0.52, metalness: 0.05, envMapIntensity: 0.72
+        map: darkStoneT.map, normalMap: darkStoneT.normalMap, normalScale: new THREE.Vector2(0.85, 0.85),
+        roughnessMap: darkStoneT.roughnessMap, roughness: 0.44, metalness: 0.07, envMapIntensity: 0.92
       }),
       stoneRail: new THREE.MeshStandardMaterial({
-        map: railStoneT.map, bumpMap: railStoneT.bumpMap, bumpScale: 0.010,
-        roughnessMap: railStoneT.roughnessMap, roughness: 0.46, metalness: 0.06, envMapIntensity: 0.78
+        map: railStoneT.map, normalMap: railStoneT.normalMap, normalScale: new THREE.Vector2(0.75, 0.75),
+        roughnessMap: railStoneT.roughnessMap, roughness: 0.38, metalness: 0.08, envMapIntensity: 0.98
       }),
       stoneBush: new THREE.MeshStandardMaterial({
-        map: bushStoneT.map, bumpMap: bushStoneT.bumpMap, bumpScale: 0.022,
-        roughnessMap: bushStoneT.roughnessMap, roughness: 0.90, metalness: 0.02, envMapIntensity: 0.55
+        map: bushStoneT.map, normalMap: bushStoneT.normalMap, normalScale: new THREE.Vector2(1.25, 1.25),
+        roughnessMap: bushStoneT.roughnessMap, roughness: 0.92, metalness: 0.02, envMapIntensity: 0.56
       }),
       stoneRoof: new THREE.MeshStandardMaterial({
-        map: roofStoneT.map, bumpMap: roofStoneT.bumpMap, bumpScale: 0.014,
-        roughnessMap: roofStoneT.roughnessMap, roughness: 0.50, metalness: 0.06, envMapIntensity: 0.76
+        map: roofStoneT.map, normalMap: roofStoneT.normalMap, normalScale: new THREE.Vector2(0.95, 0.95),
+        roughnessMap: roofStoneT.roughnessMap, roughness: 0.44, metalness: 0.07, envMapIntensity: 0.90
       }),
       tombTop: new THREE.MeshStandardMaterial({
-        map: tombTopDeckT.map, bumpMap: tombTopDeckT.bumpMap, bumpScale: 0.022,
-        roughnessMap: tombTopDeckT.roughnessMap, roughness: 0.88, metalness: 0.04, envMapIntensity: 0.65
+        map: tombTopDeckT.map, normalMap: tombTopDeckT.normalMap, normalScale: new THREE.Vector2(1.55, 1.55),
+        roughnessMap: tombTopDeckT.roughnessMap, roughness: 0.86, metalness: 0.05, envMapIntensity: 0.72
       }),
       courtyard: new THREE.MeshStandardMaterial({
-        map: paverT.map, bumpMap: paverT.bump, bumpScale: 0.016,
-        roughness: 0.82, metalness: 0.03, envMapIntensity: 0.55
+        map: paverT.map, normalMap: paverT.normalMap, normalScale: new THREE.Vector2(0.95, 0.95),
+        roughness: 0.76, metalness: 0.04, envMapIntensity: 0.68
       }),
-      plannedBorder: new THREE.MeshStandardMaterial({ color: 0xb5bbc2, roughness: 0.68, metalness: 0.04 }),
+      plannedBorder: new THREE.MeshStandardMaterial({
+        map: railStoneT.map, color: 0xc8d0d8, normalMap: railStoneT.normalMap, normalScale: new THREE.Vector2(0.5, 0.5),
+        roughness: 0.58, metalness: 0.05, envMapIntensity: 0.78
+      }),
       plannedInlay: new THREE.MeshStandardMaterial({
-        map: darkStoneT.map, color: 0x444e58, bumpMap: darkStoneT.bumpMap, bumpScale: 0.008,
-        roughness: 0.62, metalness: 0.05
+        map: bushStoneT.map, color: 0x6f7b87, normalMap: bushStoneT.normalMap, normalScale: new THREE.Vector2(0.85, 0.85),
+        roughness: 0.74, metalness: 0.04, envMapIntensity: 0.65
       }),
-      plannedOuterLine: new THREE.MeshStandardMaterial({ color: 0x59626b, roughness: 0.74, metalness: 0.04 }),
-      blackGranite: new THREE.MeshStandardMaterial({ color: 0x161a1e, roughness: 0.22, metalness: 0.16 }),
-      incensePot: new THREE.MeshStandardMaterial({ map: makeCarvedIncensePotTex(), roughness: 0.36, metalness: 0.12 }),
-      porcelain: new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.22, metalness: 0.06 }),
-      porcelainBlueRim: new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.28 }),
-      brick: new THREE.MeshStandardMaterial({ map: brickT.map, bumpMap: brickT.bump, bumpScale: 0.02, roughness: 0.90 }),
-      soil: new THREE.MeshStandardMaterial({ map: realSoilTex, roughness: 0.97 }),
-      flowerYellow: new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.55 }),
-      flowerPink: new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.58 }),
-      flowerLeaf: new THREE.MeshStandardMaterial({ color: 0x366524, roughness: 0.78 }),
+      plannedOuterLine: new THREE.MeshStandardMaterial({ color: 0x7b8590, roughness: 0.70, metalness: 0.04 }),
+      blackGranite: new THREE.MeshStandardMaterial({ color: 0x15191e, roughness: 0.18, metalness: 0.18, envMapIntensity: 1.15 }),
+      incensePot: new THREE.MeshStandardMaterial({ map: makeCarvedIncensePotTex(), roughness: 0.34, metalness: 0.12 }),
+      porcelain: new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.20, metalness: 0.06 }),
+      porcelainBlueRim: new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.26 }),
+      brick: new THREE.MeshStandardMaterial({ map: brickT.map, bumpMap: brickT.bump, bumpScale: 0.022, roughness: 0.90 }),
+      soil: new THREE.MeshStandardMaterial({ map: realSoilTex, roughness: 0.96 }),
+      flowerYellow: new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.48 }),
+      flowerGoldCenter: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.55 }),
+      flowerPink: new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.54 }),
+      flowerLeaf: new THREE.MeshStandardMaterial({ color: 0x2c5720, roughness: 0.74 }),
       incenseRed: new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.68 }),
       incenseCoil: new THREE.MeshStandardMaterial({ color: 0xd6c79c, roughness: 0.85 }),
-      goldFoil: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.34, metalness: 0.55 }),
-      bark: new THREE.MeshStandardMaterial({ color: 0x443323, roughness: 0.94 }),
+      goldFoil: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.32, metalness: 0.58 }),
+      bark: new THREE.MeshStandardMaterial({ color: 0x3b2c1e, roughness: 0.95, metalness: 0.0 }),
       mountainRock: new THREE.MeshStandardMaterial({
-        map: limestoneRockT.map, bumpMap: limestoneRockT.bump, bumpScale: 0.032,
-        roughness: 0.93, metalness: 0.02
+        map: limestoneRockT.map, bumpMap: limestoneRockT.bump, bumpScale: 0.036,
+        roughness: 0.94, metalness: 0.02
       })
     };
 
     function reliefMat(kind, w, h) {
       const r = makePhotorealRelief(kind, w, h);
       return new THREE.MeshStandardMaterial({
-        map: r.map, bumpMap: r.bumpMap, bumpScale: 0.032,
-        roughnessMap: r.roughnessMap, roughness: 0.90, metalness: 0.04, envMapIntensity: 0.62
+        map: r.map, normalMap: r.normalMap, normalScale: new THREE.Vector2(1.48, 1.48),
+        roughnessMap: r.roughnessMap, roughness: 0.84, metalness: 0.05, envMapIntensity: 0.78
       });
     }
 
@@ -3128,6 +3306,14 @@
         m.map.repeat.set(-1, 1);
         m.map.offset.set(1, 0);
         m.map.needsUpdate = true;
+      }
+      if (srcMat.normalMap) {
+        m.normalMap = srcMat.normalMap.clone();
+        m.normalMap.wrapS = THREE.RepeatWrapping;
+        m.normalMap.repeat.set(-1, 1);
+        m.normalMap.offset.set(1, 0);
+        m.normalMap.needsUpdate = true;
+        if (srcMat.normalScale) m.normalScale = new THREE.Vector2(-srcMat.normalScale.x, srcMat.normalScale.y);
       }
       if (srcMat.bumpMap) {
         m.bumpMap = srcMat.bumpMap.clone();
@@ -3367,34 +3553,55 @@
       scene.add(grp);
     }
 
-    const FLOWER_STEM_GEO = new THREE.CylinderGeometry(0.0045, 0.0065, 1, 5);
-    const FLOWER_LEAF_GEO = new THREE.BoxGeometry(0.032, 0.004, 0.014);
-    const FLOWER_HEAD_GEO = new THREE.DodecahedronGeometry(0.026, 0);
-    const FLOWER_CORE_GEO = new THREE.SphereGeometry(0.015, 6, 5);
+    const FLOWER_STEM_GEO = new THREE.CylinderGeometry(0.004, 0.006, 1, 6);
+    const FLOWER_LEAF_GEO = new THREE.BoxGeometry(0.036, 0.004, 0.016);
+    const FLOWER_PETAL_GEO = new THREE.BoxGeometry(0.009, 0.004, 0.028);
+    const FLOWER_CORE_GEO = new THREE.SphereGeometry(0.014, 8, 6);
 
-    function addChrysanthemumCluster(parent, cx, baseY, cz, stemH, spread = 0.036) {
-      const stem = new THREE.Mesh(FLOWER_STEM_GEO, MAT.flowerLeaf);
-      stem.position.set(cx, baseY + stemH / 2, cz);
-      stem.scale.set(1, stemH, 1);
-      stem.rotation.set(0.04, 0, -0.03);
-      parent.add(stem);
-      for (let l = 0; l < 4; l++) {
-        const ang = (l / 4) * Math.PI * 2;
-        const leaf = new THREE.Mesh(FLOWER_LEAF_GEO, MAT.flowerLeaf);
-        leaf.position.set(cx + Math.cos(ang) * 0.018, baseY + stemH * (0.28 + l * 0.12), cz + Math.sin(ang) * 0.018);
-        leaf.rotation.set(0.2, ang, 0.35);
-        parent.add(leaf);
-      }
-      [[0, stemH, 0], [spread, stemH - 0.03, spread * 0.5], [-spread, stemH - 0.02, -spread * 0.4]].forEach(([ox, oy, oz], bi) => {
-        const hx = cx + ox, hy = baseY + oy, hz = cz + oz;
-        const head = new THREE.Mesh(FLOWER_HEAD_GEO, MAT.flowerYellow);
-        head.position.set(hx, hy, hz);
-        head.scale.set(1.15, 0.68, 1.15);
-        head.rotation.y = bi * 0.8;
-        parent.add(head);
-        const core = new THREE.Mesh(FLOWER_CORE_GEO, MAT.flowerYellow);
-        core.position.set(hx, hy + 0.012, hz);
-        parent.add(core);
+    function addChrysanthemumCluster(parent, cx, baseY, cz, stemH, spread = 0.038) {
+      // Cành hoa cúc vàng tươi 3 bông đa tầng cánh tự nhiên (đúng ảnh #29315 & #44886)
+      const blossoms = [
+        [0, stemH, 0, 1.08],
+        [spread, stemH - 0.032, spread * 0.45, 0.90],
+        [-spread * 0.92, stemH - 0.022, -spread * 0.38, 0.95]
+      ];
+      blossoms.forEach(([ox, oy, oz, sc], bi) => {
+        const stem = new THREE.Mesh(FLOWER_STEM_GEO, MAT.flowerLeaf);
+        stem.position.set(cx + ox * 0.5, baseY + oy / 2, cz + oz * 0.5);
+        stem.scale.set(1, oy, 1);
+        stem.rotation.set(oz * 2.2, 0, -ox * 2.2);
+        parent.add(stem);
+
+        for (let l = 0; l < 3; l++) {
+          const ang = bi * 2.1 + (l / 3) * Math.PI * 2;
+          const leaf = new THREE.Mesh(FLOWER_LEAF_GEO, MAT.flowerLeaf);
+          const t = 0.28 + l * 0.20;
+          leaf.position.set(cx + ox * t + Math.cos(ang) * 0.020, baseY + oy * t, cz + oz * t + Math.sin(ang) * 0.020);
+          leaf.rotation.set(0.28, ang, 0.36);
+          parent.add(leaf);
+        }
+
+        const bloom = new THREE.Group();
+        bloom.position.set(cx + ox, baseY + oy, cz + oz);
+        bloom.scale.setScalar(sc);
+        const core = new THREE.Mesh(FLOWER_CORE_GEO, MAT.flowerGoldCenter);
+        core.scale.set(1.0, 0.65, 1.0);
+        bloom.add(core);
+        // 2 vòng cánh cúc rực rỡ xòe tự nhiên
+        for (let ring = 0; ring < 2; ring++) {
+          const cnt = ring === 0 ? 10 : 7;
+          const rOff = ring === 0 ? 0.018 : 0.011;
+          const yOff = ring === 0 ? -0.002 : 0.007;
+          const tilt = ring === 0 ? 0.25 : 0.58;
+          for (let p = 0; p < cnt; p++) {
+            const a = (p / cnt) * Math.PI * 2 + ring * 0.32 + bi;
+            const pet = new THREE.Mesh(FLOWER_PETAL_GEO, MAT.flowerYellow);
+            pet.position.set(Math.sin(a) * rOff, yOff, Math.cos(a) * rOff);
+            pet.rotation.set(-tilt, a, 0);
+            bloom.add(pet);
+          }
+        }
+        parent.add(bloom);
       });
     }
 
@@ -3482,23 +3689,30 @@
       mesh.castShadow = true; mesh.receiveShadow = true;
       grp.add(mesh);
 
-      // Hàng đầu ống ngói tròn đồng tâm chạm 2 vòng gờ nổi dày đều suốt riềm mái trước (#27, #67, #73)
+      // Hàng đầu ống ngói tròn đồng tâm chạm âm khít riềm mái trước & sau (chuẩn ảnh cận cảnh #1796182658476)
+      const capStep = 2.0 / tileWaves;
       for (let k = -Math.floor(tileWaves / 2) + 1; k <= Math.floor(tileWaves / 2) - 1; k += 1) {
-        const nx = k / tileWaves;
+        const nx = k * capStep;
         if (Math.abs(nx) > 0.86) continue;
         const tx = nx * hw;
-        const yEdgeF = roofSurfY(nx, 0.98) - 0.014;
-        const capO = new THREE.Mesh(ROOF_CAP_OUTER_GEO, MAT.stoneRail);
-        capO.position.set(tx, yEdgeF, zCenter + hd * 0.99);
-        capO.rotation.x = Math.PI / 2;
-        grp.add(capO);
-        const capRim = new THREE.Mesh(ROOF_CAP_RIM_GEO, MAT.stoneBush);
-        capRim.position.set(tx, yEdgeF, zCenter + hd * 1.003);
-        grp.add(capRim);
-        const capI = new THREE.Mesh(ROOF_CAP_INNER_GEO, MAT.stoneDark);
-        capI.position.set(tx, yEdgeF, zCenter + hd * 0.994);
-        capI.rotation.x = Math.PI / 2;
-        grp.add(capI);
+        [1, -1].forEach(zSide => {
+          const yEdge = roofSurfY(nx, zSide * 0.96) - thickness * 0.46;
+          const zEdge = zCenter + zSide * (hd * 0.985);
+          const capO = new THREE.Mesh(ROOF_CAP_OUTER_GEO, MAT.stoneRail);
+          capO.position.set(tx, yEdge, zEdge);
+          capO.rotation.x = Math.PI / 2;
+          capO.scale.set(0.92, 0.72, 0.92);
+          grp.add(capO);
+          const capRim = new THREE.Mesh(ROOF_CAP_RIM_GEO, MAT.stoneDark);
+          capRim.position.set(tx, yEdge, zEdge + zSide * 0.008);
+          capRim.scale.setScalar(0.88);
+          grp.add(capRim);
+          const capI = new THREE.Mesh(ROOF_CAP_INNER_GEO, MAT.stoneRail);
+          capI.position.set(tx, yEdge, zEdge + zSide * 0.004);
+          capI.rotation.x = Math.PI / 2;
+          capI.scale.set(0.75, 0.72, 0.75);
+          grp.add(capI);
+        });
       }
 
       // Diềm cổ đỡ dưới mái
@@ -3663,11 +3877,11 @@
         addMesh(grp, new THREE.BoxGeometry(0.24, 0.12, 0.24), MAT.stoneRail, px, 0.85, cz + 0.38);
         addMesh(grp, new THREE.BoxGeometry(0.18, 0.94, 0.18), MAT.stoneDark, px, 1.38, cz + 0.38);
         const cTex = idx === 0 ? leftC : rightC;
-        addMesh(grp, new THREE.PlaneGeometry(0.15, 0.88), new THREE.MeshStandardMaterial({ map: cTex.map, bumpMap: cTex.bumpMap, bumpScale: 0.022, roughness: 0.62 }), px, 1.38, cz + 0.472);
+        addMesh(grp, new THREE.PlaneGeometry(0.15, 0.88), new THREE.MeshStandardMaterial({ map: cTex.map, normalMap: cTex.normalMap, normalScale: new THREE.Vector2(1.4, 1.4), roughness: 0.54, metalness: 0.05 }), px, 1.38, cz + 0.472);
         addMesh(grp, new THREE.BoxGeometry(0.23, 0.10, 0.23), MAT.stoneRail, px, 1.88, cz + 0.38);
       });
 
-      // 4. 3 Tầng mái ngói ống đao cong + Hoa Sen 4 mặt + Biển 2026 trước sau + Đỉnh Trán Mây Sen
+      // 4. 3 Tầng mái ngói ống đao cong + Hoa Sen 4 mặt + Biển đá chạm nổi 2026 trước sau (#1796215755946) + Đỉnh Trán Mây Sen
       grp.add(createAuthenticTileRoof(1.88, 1.38, 0.32, 1.92, cz, 'bar'));
       addMesh(grp, new THREE.BoxGeometry(1.18, 0.25, 0.90), MAT.stoneDark, 0, 2.32, cz);
       addMesh(grp, new THREE.PlaneGeometry(0.76, 0.21), REL.lotusBack, 0, 2.32, cz + 0.452);
@@ -3678,15 +3892,16 @@
 
       grp.add(createAuthenticTileRoof(1.52, 1.14, 0.28, 2.43, cz, 'bar'));
       addMesh(grp, new THREE.BoxGeometry(0.90, 0.24, 0.68), MAT.stoneDark, 0, 2.79, cz);
-      const tex2026 = makeGoldPlaqueTexture([{ t: '2026', s: 120, w: 900, y: 128, c: '#dce2e8' }], { w: 320, h: 256, border: true, pad: 14, borderW: 5 });
-      addMesh(grp, new THREE.PlaneGeometry(0.44, 0.19), new THREE.MeshStandardMaterial({ map: tex2026, roughness: 0.48 }), 0, 2.79, cz + 0.342);
-      addMesh(grp, new THREE.PlaneGeometry(0.44, 0.19), new THREE.MeshStandardMaterial({ map: tex2026, roughness: 0.48 }), 0, 2.79, cz - 0.342, 0, Math.PI, 0);
+      const tex2026 = makeStoneYearReliefTexture('2026');
+      const mat2026 = new THREE.MeshStandardMaterial({ map: tex2026.map, normalMap: tex2026.normalMap, normalScale: new THREE.Vector2(1.35, 1.35), roughness: 0.64, metalness: 0.05 });
+      addMesh(grp, new THREE.PlaneGeometry(0.46, 0.20), mat2026, 0, 2.79, cz + 0.342);
+      addMesh(grp, new THREE.PlaneGeometry(0.46, 0.20), mat2026, 0, 2.79, cz - 0.342, 0, Math.PI, 0);
       [-0.452, 0.452].forEach(sx => {
         addMesh(grp, new THREE.PlaneGeometry(0.48, 0.19), REL.lotusBack, sx, 2.79, cz, 0, sx < 0 ? -Math.PI / 2 : Math.PI / 2, 0);
       });
       grp.add(createAuthenticTileRoof(1.20, 0.92, 0.26, 2.89, cz, 'scroll'));
 
-      // 5. CÁNH PHONG 2 BÊN (5.20m) — CẤP 1 HẠC RÙA (SAU CHỮ THỌ VUÔNG) + CẤP 2 TÙNG HƯƠU + BÁNH XE PHÁP LUÂN
+      // 5. CÁNH PHONG 2 BÊN (5.20m) — CẤP 1 HẠC RÙA + CẤP 2 CONG S CHẠM TÙNG HƯƠU TRỌN KHUNG 2 MẶT + MÂY CUỘN + BÁNH XE PHÁP LUÂN
       [-1, 1].forEach(sign => {
         const wingZ = -5.32;
         const x1 = sign * 1.19;
@@ -3694,14 +3909,13 @@
         addMesh(grp, new THREE.BoxGeometry(0.92, 0.20, 0.24), REL.cloudBase, x1, 0.22, wingZ);
         addMesh(grp, new THREE.BoxGeometry(0.90, 1.34, 0.20), MAT.stoneDark, x1, 0.99, wingZ);
         addMesh(grp, new THREE.PlaneGeometry(0.78, 1.20), sign < 0 ? REL.craneTurtle : REL.craneTurtleRight, x1, 0.99, wingZ + 0.102);
-        // Mặt sau Cánh Cấp 1 chạm Chữ Thọ Triện vuông lớn (#72)
         addMesh(grp, new THREE.PlaneGeometry(0.76, 1.04), REL.chuThoSquare, x1, 0.99, wingZ - 0.102, 0, Math.PI, 0);
 
         const wRoof1 = createAuthenticTileRoof(1.06, 0.44, 0.20, 1.66, wingZ, 'phoenix');
         wRoof1.position.x = x1;
         grp.add(wRoof1);
 
-        // Trụ phân cánh giữa cấp 1 & cấp 2: khung mây trên/dưới + bông sen tròn ở giữa (#42)
+        // Trụ phân cánh giữa cấp 1 & cấp 2: khung mây trên/dưới + bông sen tròn ở giữa (#24095, #25935)
         const sepX = sign * 1.72;
         addMesh(grp, new THREE.BoxGeometry(0.24, 1.78, 0.26), MAT.stoneDark, sepX, 0.89, wingZ);
         addMesh(grp, new THREE.BoxGeometry(0.28, 0.10, 0.30), MAT.stoneRail, sepX, 1.82, wingZ);
@@ -3712,37 +3926,89 @@
         addMesh(grp, new THREE.CylinderGeometry(0.102, 0.102, 0.046, 20), REL.lotusSingle, sepX, 0.98, wingZ + 0.136, Math.PI / 2, 0, 0);
         addMesh(grp, new THREE.CylinderGeometry(0.102, 0.102, 0.046, 20), REL.lotusSingle, sepX, 0.98, wingZ - 0.136, -Math.PI / 2, 0, 0);
 
-        // Cấp 2 lượn cong S chạm Tùng - Hạc - Hươu (#69)
+        // Cấp 2 lượn cong S chuẩn ảnh #24095 & #25935 (dựng trực tiếp theo hướng thuận cả 2 bên, KHÔNG scale âm!)
+        const wSpan = 0.84;
+        const innerX = sign * 1.82;
+        const outerX = sign * (1.82 + wSpan);
+        const curveYAt = (t) => {
+          // Đường cong võng chữ S đi từ cao sát trụ trong (y=1.22) võng xuống gần trụ ngoài (y=0.72) rồi hơi vểnh lên (y=0.78)
+          const u = 1 - t;
+          return u * u * u * 1.24 + 3 * u * u * t * 1.18 + 3 * u * t * t * 0.62 + t * t * t * 0.78;
+        };
+
         const wShape = new THREE.Shape();
-        wShape.moveTo(0, 0);
-        wShape.lineTo(0.84, 0);
-        wShape.lineTo(0.84, 0.80);
-        wShape.bezierCurveTo(0.56, 0.82, 0.32, 1.38, 0, 1.50);
-        wShape.closePath();
-        const wGeo = new THREE.ExtrudeGeometry(wShape, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015 });
-        if (sign < 0) wGeo.scale(-1, 1, 1);
+        if (sign > 0) {
+          wShape.moveTo(0, 0);
+          wShape.lineTo(wSpan, 0);
+          wShape.lineTo(wSpan, 0.78);
+          wShape.bezierCurveTo(wSpan * 0.66, 0.62, wSpan * 0.34, 1.18, 0, 1.24);
+          wShape.closePath();
+        } else {
+          wShape.moveTo(-wSpan, 0);
+          wShape.lineTo(0, 0);
+          wShape.lineTo(0, 1.24);
+          wShape.bezierCurveTo(-wSpan * 0.34, 1.18, -wSpan * 0.66, 0.62, -wSpan, 0.78);
+          wShape.closePath();
+        }
+        const wGeo = new THREE.ExtrudeGeometry(wShape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.015 });
         const w2Mesh = new THREE.Mesh(wGeo, MAT.stoneDark);
-        w2Mesh.position.set(sign * 1.82, 0.16, wingZ - 0.09);
+        w2Mesh.position.set(innerX, 0.15, wingZ - 0.08);
         w2Mesh.castShadow = true; w2Mesh.receiveShadow = true;
         grp.add(w2Mesh);
 
-        addMesh(grp, new THREE.BoxGeometry(0.88, 0.14, 0.26), REL.vanShort, sign * 2.24, 0.07, wingZ);
-        addMesh(grp, new THREE.PlaneGeometry(0.76, 0.84), sign < 0 ? REL.pineDeer : REL.pineDeerRight, sign * 2.22, 0.65, wingZ + 0.106);
+        // Mặt phù điêu Tùng Hạc Hươu cắt ôm trọn theo đúng đường cong S cả MẶT TRƯỚC (+Z) và MẶT SAU (-Z)!
+        const inset = 0.048;
+        const wFaceShape = new THREE.Shape();
+        if (sign > 0) {
+          wFaceShape.moveTo(inset, inset);
+          wFaceShape.lineTo(wSpan - inset, inset);
+          wFaceShape.lineTo(wSpan - inset, 0.72);
+          wFaceShape.bezierCurveTo(wSpan * 0.65, 0.56, wSpan * 0.35, 1.10, inset, 1.17);
+          wFaceShape.closePath();
+        } else {
+          wFaceShape.moveTo(-wSpan + inset, inset);
+          wFaceShape.lineTo(-inset, inset);
+          wFaceShape.lineTo(-inset, 1.17);
+          wFaceShape.bezierCurveTo(-wSpan * 0.35, 1.10, -wSpan * 0.65, 0.56, -wSpan + inset, 0.72);
+          wFaceShape.closePath();
+        }
+        const wFaceGeo = new THREE.ShapeGeometry(wFaceShape, 24);
+        const wUv = wFaceGeo.attributes.uv, wPos = wFaceGeo.attributes.position;
+        for (let i = 0; i < wPos.count; i++) {
+          const lx = wPos.getX(i), ly = wPos.getY(i);
+          const uCoord = sign > 0 ? (lx - inset) / (wSpan - inset * 2) : (lx + wSpan - inset) / (wSpan - inset * 2);
+          wUv.setXY(i, Math.max(0.01, Math.min(0.99, uCoord)), Math.max(0.01, Math.min(0.99, (ly - inset) / 1.13)));
+        }
+        wUv.needsUpdate = true;
+        const pineMat = sign < 0 ? REL.pineDeer : REL.pineDeerRight;
+        addMesh(grp, wFaceGeo, pineMat, innerX, 0.15, wingZ + 0.098);
+        addMesh(grp, wFaceGeo, pineMat, innerX, 0.15, wingZ - 0.098, 0, Math.PI, 0);
 
-        // Trụ ngoài cùng cánh lăng (giáp tường hậu)
+        // Viền mây cuộn nổi chạy dọc đỉnh cong S từ trụ trong sang Bánh Xe Pháp Luân (#24095, #25935)
+        for (let sc = 0; sc < 5; sc++) {
+          const t = 0.16 + sc * 0.115;
+          const cxCloud = innerX + sign * (t * wSpan);
+          const cyCloud = 0.15 + curveYAt(t) + 0.055;
+          const rad = 0.068 - Math.abs(sc - 2) * 0.008;
+          addMesh(grp, new THREE.TorusGeometry(rad * 0.72, 0.024, 8, 16, Math.PI * 1.45), MAT.stoneRail, cxCloud, cyCloud, wingZ, 0, 0, sign > 0 ? -0.55 : 1.05);
+        }
+
+        // Chân chữ Vạn dưới Cấp 2 & Trụ ngoài cùng giáp tường hậu
+        addMesh(grp, new THREE.BoxGeometry(0.88, 0.14, 0.26), REL.vanShort, sign * 2.24, 0.07, wingZ);
         addMesh(grp, new THREE.BoxGeometry(0.20, 0.98, 0.22), MAT.stoneDark, sign * 2.72, 0.49, wingZ);
         addMesh(grp, createBeveledFrustum(0.24, 0.24, 0.15, 0.15, 0.09, MAT.stoneRail).geometry, MAT.stoneRail, sign * 2.72, 0.98, wingZ);
 
-        // Bánh Xe Pháp Luân 8 nan + 8 búp vát đầu tròn gắn sát đỉnh cong Cánh Cấp 2 (#27, #42, #69)
-        const wx = sign * 2.28, wy = 1.24;
-        addMesh(grp, new THREE.TorusGeometry(0.16, 0.028, 12, 24), MAT.stoneRail, wx, wy, wingZ);
-        addMesh(grp, new THREE.TorusGeometry(0.055, 0.016, 8, 18), MAT.stoneBush, wx, wy, wingZ);
-        addMesh(grp, new THREE.CylinderGeometry(0.038, 0.038, 0.042, 12), MAT.stoneRail, wx, wy, wingZ, Math.PI / 2, 0, 0);
+        // Bánh Xe Pháp Luân 8 nan + 8 búp sen đỉnh gắn nổi đúng trên hõm yên ngựa Cánh Cấp 2 (#24095, #25935)
+        const wx = sign * 2.38, wy = 1.07;
+        addMesh(grp, new THREE.TorusGeometry(0.165, 0.028, 12, 24), MAT.stoneRail, wx, wy, wingZ);
+        addMesh(grp, new THREE.TorusGeometry(0.128, 0.010, 8, 24), MAT.stoneBush, wx, wy, wingZ);
+        addMesh(grp, new THREE.TorusGeometry(0.052, 0.015, 8, 18), MAT.stoneBush, wx, wy, wingZ);
+        addMesh(grp, new THREE.CylinderGeometry(0.036, 0.036, 0.044, 12), MAT.stoneRail, wx, wy, wingZ, Math.PI / 2, 0, 0);
         for (let sp = 0; sp < 8; sp++) {
           const ang = (sp / 8) * Math.PI * 2;
           addMesh(grp, new THREE.CylinderGeometry(0.011, 0.011, 0.30, 6), MAT.stoneBush, wx, wy, wingZ, 0, 0, ang);
-          addMesh(grp, new THREE.CylinderGeometry(0.016, 0.024, 0.036, 8), MAT.stoneRail, wx + Math.cos(ang) * 0.190, wy + Math.sin(ang) * 0.190, wingZ, 0, 0, ang - Math.PI / 2);
-          addMesh(grp, new THREE.SphereGeometry(0.017, 8, 6), MAT.stoneRail, wx + Math.cos(ang) * 0.210, wy + Math.sin(ang) * 0.210, wingZ);
+          addMesh(grp, new THREE.CylinderGeometry(0.016, 0.025, 0.038, 8), MAT.stoneRail, wx + Math.cos(ang) * 0.194, wy + Math.sin(ang) * 0.194, wingZ, 0, 0, ang - Math.PI / 2);
+          addMesh(grp, new THREE.SphereGeometry(0.018, 8, 6), MAT.stoneRail, wx + Math.cos(ang) * 0.214, wy + Math.sin(ang) * 0.214, wingZ);
         }
       });
 
@@ -4178,7 +4444,7 @@
         addMesh(grp, new THREE.BoxGeometry(0.30, 1.44, 0.30), MAT.stoneDark, mx, 0.96, frontZ);
 
         const cTex = idx === 0 ? leftC : rightC;
-        const cMat = new THREE.MeshStandardMaterial({ map: cTex.map, bumpMap: cTex.bumpMap, bumpScale: 0.024, roughness: 0.62 });
+        const cMat = new THREE.MeshStandardMaterial({ map: cTex.map, normalMap: cTex.normalMap, normalScale: new THREE.Vector2(1.45, 1.45), roughness: 0.54, metalness: 0.05 });
         addMesh(grp, new THREE.PlaneGeometry(0.24, 1.32), cMat, mx, 0.96, frontZ + 0.152);
         // Mặt lối đi & Mặt sau hướng vào sân đều chạm 5 Đồng Tiền Cổ (#13, #15, #46, #79)
         addMesh(grp, new THREE.PlaneGeometry(0.22, 1.24), REL.coins, mx - sign * 0.152, 0.96, frontZ, 0, sign > 0 ? -Math.PI / 2 : Math.PI / 2, 0);
@@ -4497,8 +4763,8 @@
 
       // 1. 2 BỒN GẠCH ĐỎ XÂY RỖNG LÒNG + CÂY TRẮC BÁCH DIỆP DÀY MỊN CHUẨN ẢNH #21, #36, #37, #68
       const unitPlane = new THREE.PlaneGeometry(1, 1);
-      const thujaCoreGeo = new THREE.ConeGeometry(0.155, 1.08, 10);
-      const thujaCoreMat = new THREE.MeshStandardMaterial({ color: 0x1b3c12, roughness: 0.94 });
+      const thujaCoreGeo = new THREE.ConeGeometry(0.105, 0.98, 12);
+      const thujaCoreMat = new THREE.MeshStandardMaterial({ color: 0x1a3811, roughness: 0.95 });
       const thujaStemGeo = new THREE.CylinderGeometry(0.008, 0.018, 0.85, 6);
       const thujaSprigCards = [];
       const thujaGreens = [0x2c5c1a, 0x3b7722, 0x4b8e2b, 0x5da434, 0x244d15];
@@ -4516,34 +4782,34 @@
         addMesh(env, thujaStemGeo, MAT.bark, px, 0.56, pz);
         for (let st = 0; st < 4; st++) {
           const sa = (st / 4) * Math.PI * 2 + 0.4;
-          const br = addMesh(env, thujaStemGeo, MAT.bark, px + Math.cos(sa) * 0.055, 0.50, pz + Math.sin(sa) * 0.055, Math.sin(sa) * 0.18, 0, -Math.cos(sa) * 0.18);
-          br.scale.set(0.55, 0.65, 0.55);
+          const br = addMesh(env, thujaStemGeo, MAT.bark, px + Math.cos(sa) * 0.045, 0.48, pz + Math.sin(sa) * 0.045, Math.sin(sa) * 0.16, 0, -Math.cos(sa) * 0.16);
+          br.scale.set(0.55, 0.62, 0.55);
         }
 
-        // Lõi tối ẩn sâu bên trong giúp tán cây đặc xốp tự nhiên khi nhìn gần
-        const core = addMesh(env, thujaCoreGeo, thujaCoreMat, px, 0.72, pz);
-        core.castShadow = true;
+        // Lõi tối mảnh ẩn sâu bên trong giúp tán cây đặc xốp tự nhiên khi nhìn gần
+        const core = addMesh(env, thujaCoreGeo, thujaCoreMat, px, 0.68, pz);
+        core.castShadow = false;
 
-        // 68 Quạt lá Trắc Bách Diệp dựng đứng xòe đều từ gốc (0.22m) đến ngọn thanh mảnh (1.64m)
-        for (let t = 0; t < 17; t++) {
-          const hNorm = t / 16;
-          const y = 0.28 + hNorm * 1.16;
-          const taper = Math.pow(1 - hNorm * 0.80, 0.92);
-          const sz = (0.34 + 0.28 * taper) * (0.90 + rnd() * 0.22);
-          const radial = (1 - hNorm * 0.85) * 0.135;
-          const nSub = hNorm > 0.82 ? 2 : 4;
+        // 80 Quạt lá Trắc Bách Diệp dựng xòe từ sát đất (0.20m) đến đỉnh ngọn thanh mảnh (1.65m)
+        for (let t = 0; t < 18; t++) {
+          const hNorm = t / 17;
+          const y = 0.24 + hNorm * 1.24;
+          const taper = Math.pow(1 - hNorm * 0.84, 0.88);
+          const sz = (0.38 + 0.26 * taper) * (0.92 + rnd() * 0.20);
+          const radial = (1 - hNorm * 0.88) * 0.138;
+          const nSub = hNorm < 0.22 ? 5 : (hNorm > 0.82 ? 2 : 4);
           for (let sub = 0; sub < nSub; sub++) {
-            const ang = t * 1.48 + (sub * Math.PI * 2) / nSub + (rnd() - 0.5) * 0.25;
+            const ang = t * 1.48 + (sub * Math.PI * 2) / nSub + (rnd() - 0.5) * 0.24;
             thujaSprigCards.push({
               x: px + Math.cos(ang) * radial,
               y,
               z: pz + Math.sin(ang) * radial,
-              rx: (0.22 - hNorm * 0.14) + (rnd() - 0.5) * 0.12,
-              ry: ang + (rnd() - 0.5) * 0.3,
-              rz: (rnd() - 0.5) * 0.18,
-              w: sz * 0.92,
-              h: sz * 1.24,
-              col: hNorm > 0.65 ? thujaGreens[3] : thujaGreens[(t + sub) % thujaGreens.length]
+              rx: (0.26 - hNorm * 0.18) + (rnd() - 0.5) * 0.10,
+              ry: ang + (rnd() - 0.5) * 0.28,
+              rz: (rnd() - 0.5) * 0.16,
+              w: sz * 0.95,
+              h: sz * 1.25,
+              col: hNorm > 0.68 ? thujaGreens[3] : thujaGreens[(t + sub) % thujaGreens.length]
             });
           }
         }
@@ -4566,7 +4832,10 @@
       // 2. BÃI CỎ XANH TỰ NHIÊN BAO QUANH (NỀN ĐẤT THOẢI TỪ MÉP SAU LĂNG RA CHÂN NÚI ~4M)
       const ground = new THREE.Mesh(
         new THREE.PlaneGeometry(240, 240),
-        new THREE.MeshStandardMaterial({ map: groundNaturalTex, roughness: 0.96, metalness: 0.0 })
+        new THREE.MeshStandardMaterial({
+          map: groundNaturalT.map, normalMap: groundNaturalT.normalMap, normalScale: new THREE.Vector2(0.85, 0.85),
+          roughness: 0.96, metalness: 0.0
+        })
       );
       ground.position.set(0, -0.17, 0);
       ground.rotation.x = -Math.PI / 2;
@@ -4597,7 +4866,8 @@
       rearApronGeo.setAttribute('color', new THREE.Float32BufferAttribute(raCol, 3));
       rearApronGeo.computeVertexNormals();
       const rearTerrace = new THREE.Mesh(rearApronGeo, new THREE.MeshStandardMaterial({
-        vertexColors: true, map: groundNaturalTex, roughness: 0.96, metalness: 0.0
+        vertexColors: true, map: groundNaturalT.map, normalMap: groundNaturalT.normalMap, normalScale: new THREE.Vector2(0.85, 0.85),
+        roughness: 0.96, metalness: 0.0
       }));
       rearTerrace.rotation.x = -Math.PI / 2;
       rearTerrace.position.set(0, 0, -7.65);
@@ -4652,17 +4922,18 @@
       mtGeo.setIndex(mtIdx);
       mtGeo.computeVertexNormals();
       const mtMesh = new THREE.Mesh(mtGeo, new THREE.MeshStandardMaterial({
-        vertexColors: true, map: groundNaturalTex, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide
+        vertexColors: true, map: groundNaturalT.map, normalMap: groundNaturalT.normalMap, normalScale: new THREE.Vector2(0.85, 0.85),
+        roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide
       }));
       mtMesh.receiveShadow = true;
       env.add(mtMesh);
 
       function makeOrganicSphereGeo(detail, seedOff, amp) {
-        const g = new THREE.IcosahedronGeometry(1, detail);
+        const g = new THREE.SphereGeometry(1, 16, 12);
         const pos = g.attributes.position;
         for (let i = 0; i < pos.count; i++) {
           const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
-          const n = 1 + amp * Math.sin(vx * 3.1 + seedOff) * Math.cos(vz * 2.9 - vy * 2.4) + (amp * 0.55) * Math.cos(vy * 4.2 + seedOff * 1.7);
+          const n = 1 + amp * Math.sin(vx * 3.1 + seedOff) * Math.cos(vz * 2.9 - vy * 2.4) + (amp * 0.45) * Math.cos(vy * 4.2 + seedOff * 1.7);
           pos.setXYZ(i, vx * n, vy * n, vz * n);
         }
         g.computeVertexNormals();
@@ -4742,71 +5013,77 @@
         env.add(rInst);
       });
 
-      // Thảm rừng cây sườn núi sau khoảng lùi 4m (Z <= -12.5m)
-      const forestGreens = [0x1c3a14, 0x24481a, 0x2d5620, 0x366325, 0x224118];
-      const forestMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92 });
-      const forestCount = 110;
+      // Thảm rừng cây sườn núi sẫm màu giàu chi tiết sau khoảng lùi 4m (Z <= -12.5m)
+      const forestGreens = [0x395c2b, 0x456b34, 0x2f5023, 0x4f783b, 0x29461e];
+      const forestMat = new THREE.MeshStandardMaterial({
+        map: groundNaturalT.map, normalMap: groundNaturalT.normalMap, normalScale: new THREE.Vector2(0.7, 0.7),
+        color: 0xffffff, roughness: 0.95
+      });
+      const forestCount = 120;
       const forestInst = new THREE.InstancedMesh(canopyGeo, forestMat, forestCount);
       forestInst.castShadow = !IS_MOBILE;
       forestInst.receiveShadow = true;
       for (let f = 0; f < forestCount; f++) {
         const fx = -34 + rnd() * 68;
-        const tz = 0.065 + rnd() * 0.64;
+        const tz = 0.16 + rnd() * 0.62;
         const fz = mtStartZ - tz * mtD;
         const fy = mtElevation(fx, fz, tz);
-        const rad = 1.65 + rnd() * 2.55;
-        instDummy.position.set(fx, fy + rad * 0.35, fz);
+        const rad = 1.45 + rnd() * 2.15;
+        instDummy.position.set(fx, fy + rad * 0.28, fz);
         instDummy.rotation.set(0, rnd() * Math.PI * 2, 0);
-        instDummy.scale.set(rad * (1.15 + rnd() * 0.35), rad * (0.72 + rnd() * 0.25), rad * (1.10 + rnd() * 0.30));
+        instDummy.scale.set(rad * (1.22 + rnd() * 0.30), rad * (0.68 + rnd() * 0.22), rad * (1.15 + rnd() * 0.28));
         instDummy.updateMatrix();
         forestInst.setMatrixAt(f, instDummy.matrix);
-        forestInst.setColorAt(f, instColor.setHex(forestGreens[f % forestGreens.length]));
+        forestInst.setColorAt(f, instColor.setHex(forestGreens[f % forestGreens.length]).convertSRGBToLinear());
       }
       if (forestInst.instanceColor) forestInst.instanceColor.needsUpdate = true;
       env.add(forestInst);
 
-      // 4. BỤI TRE NỨA UỐN CONG TỰ NHIÊN TRÊN SƯỜN ĐỒI SAU LĂNG (Z <= -10.2m)
+      // 4. BỤI TRE NỨA UỐN CONG TỰ NHIÊN TRÊN SƯỜN ĐỒI SAU LĂNG (Z <= -10.5m, cắm sâu vào sườn đất)
       function createCurvedBambooCulmGeo() {
-        const g = new THREE.CylinderGeometry(0.014, 0.034, 1, 5, 6);
+        const g = new THREE.CylinderGeometry(0.011, 0.025, 1, 5, 6);
         const pos = g.attributes.position;
         for (let i = 0; i < pos.count; i++) {
           const y = pos.getY(i); // -0.5 .. +0.5
           const t = y + 0.5;
-          pos.setZ(i, pos.getZ(i) + t * t * 0.18);
+          pos.setZ(i, pos.getZ(i) + t * t * 0.16);
         }
         g.computeVertexNormals();
         return g;
       }
       const bambooClumps = [
-        [-13.5, -11.4, 9], [-7.2, -10.6, 10], [-1.8, -11.2, 8],
-        [3.6, -10.8, 9], [9.4, -11.5, 10], [15.2, -12.8, 8],
-        [-10.5, -15.6, 8], [6.5, -16.2, 8]
+        [-13.5, -11.6, 8], [-7.2, -10.8, 9], [-1.8, -11.4, 8],
+        [3.6, -11.0, 9], [9.4, -11.6, 9], [15.2, -12.8, 8],
+        [-10.5, -15.6, 7], [6.5, -16.2, 7]
       ];
       const totalCulms = bambooClumps.reduce((s, c) => s + c[2], 0);
       const leavesPerCulm = 6;
-      const bambooCulmMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.80 });
+      const bambooCulmMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.84 });
       const bambooCulmGeo = createCurvedBambooCulmGeo();
       const bambooCulmInst = new THREE.InstancedMesh(bambooCulmGeo, bambooCulmMat, totalCulms);
       const bambooLeafInst = new THREE.InstancedMesh(unitPlane, bambooLeafMat, totalCulms * leavesPerCulm);
       bambooCulmInst.castShadow = !IS_MOBILE;
 
       let cIdx = 0, bLeafIdx = 0;
-      const culmCols = [0x586d36, 0x677c3e, 0x4b5e2c];
-      const bLeafCols = [0xdbe8c4, 0xc3d9a2, 0xe8f2d4, 0xafc88e];
+      const culmCols = [0x3d5124, 0x4b602d, 0x33441d];
+      const bLeafCols = [0xc2de92, 0xadd17d, 0xd1ea9c, 0x97be6e];
+      const culmEuler = new THREE.Euler();
+      const leafOffset = new THREE.Vector3();
       bambooClumps.forEach(([cx, cz, cnt]) => {
         for (let j = 0; j < cnt; j++) {
           const angC = (j / cnt) * Math.PI * 2 + rnd() * 0.5;
-          const rC = 0.25 + rnd() * 0.95;
+          const rC = 0.22 + rnd() * 0.85;
           const bx = cx + Math.cos(angC) * rC;
-          const bz = cz + Math.sin(angC) * rC;
+          const bz = Math.min(-10.1, cz + Math.sin(angC) * rC);
           const tz = Math.max(0.01, (mtStartZ - bz) / mtD);
           const groundY = mtElevation(bx, bz, tz);
-          const bh = 4.2 + rnd() * 4.4;
+          const bh = 4.2 + rnd() * 4.0;
+          const tilt = 0.08 + rnd() * 0.14;
           const yaw = angC + (rnd() - 0.5) * 0.5;
-          const tilt = 0.08 + rnd() * 0.16;
 
-          instDummy.position.set(bx, groundY + bh * 0.45, bz);
-          instDummy.rotation.set(tilt, yaw, 0);
+          culmEuler.set(tilt, yaw, 0, 'YXZ');
+          instDummy.position.set(bx, groundY + bh * 0.44 - 0.35, bz);
+          instDummy.rotation.copy(culmEuler);
           instDummy.scale.set(1, bh, 1);
           instDummy.updateMatrix();
           bambooCulmInst.setMatrixAt(cIdx, instDummy.matrix);
@@ -4814,14 +5091,13 @@
           cIdx++;
 
           for (let k = 0; k < leavesPerCulm; k++) {
-            const frac = 0.42 + (k / leavesPerCulm) * 0.56;
-            const arch = frac * frac * 0.18 * bh;
-            const lx = bx + Math.sin(yaw) * (frac * bh * Math.sin(tilt) + arch);
-            const lz = bz + Math.cos(yaw) * (frac * bh * Math.sin(tilt) + arch);
-            const ly = groundY + frac * bh * 0.92;
-            const lSz = 1.35 + rnd() * 0.65;
-            instDummy.position.set(lx + (rnd() - 0.5) * 0.45, ly, lz + (rnd() - 0.5) * 0.45);
-            instDummy.rotation.set((rnd() - 0.5) * 0.65, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.55);
+            const frac = 0.44 + (k / (leavesPerCulm - 1)) * 0.54;
+            const localY = (frac - 0.5) * bh;
+            const localZ = frac * frac * 0.16 * bh;
+            leafOffset.set((rnd() - 0.5) * 0.28, localY, localZ + (rnd() - 0.5) * 0.28).applyEuler(culmEuler);
+            const lSz = 1.40 + rnd() * 0.65;
+            instDummy.position.set(bx + leafOffset.x, groundY + bh * 0.44 - 0.35 + leafOffset.y, bz + leafOffset.z);
+            instDummy.rotation.set((rnd() - 0.5) * 0.55, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.45);
             instDummy.scale.set(lSz, lSz * 1.05, 1);
             instDummy.updateMatrix();
             bambooLeafInst.setMatrixAt(bLeafIdx, instDummy.matrix);
@@ -4834,53 +5110,51 @@
       if (bambooLeafInst.instanceColor) bambooLeafInst.instanceColor.needsUpdate = true;
       env.add(bambooCulmInst, bambooLeafInst);
 
-      // 5. CÂY XOÀI / NHÃN PHỐI CẢNH BÊN NGOÀI GIỐNG CÂY THẬT (THÂN CÀNH TỰ NHIÊN + TÁN CHÙM LÁ XỐP MỀM #86, #90)
-      const gardenCoreMat = new THREE.MeshStandardMaterial({ color: 0x1a3811, roughness: 0.94 });
+      // 5. CÂY XOÀI / NHÃN PHỐI CẢNH BÊN NGOÀI GIỐNG CÂY THẬT (TÁN DÀY XỐP MỀM #86, #90)
+      const gardenCoreMat = new THREE.MeshStandardMaterial({ color: 0x193811, roughness: 0.95 });
       const gardenLeafCards = [];
-      const treeTrunkGeo = new THREE.CylinderGeometry(0.11, 0.22, 2.1, 8);
-      const treeBranchGeo = new THREE.CylinderGeometry(0.042, 0.095, 1.55, 6);
-      const treeTwigGeo = new THREE.CylinderGeometry(0.018, 0.042, 0.95, 5);
+      const treeTrunkGeo = new THREE.CylinderGeometry(0.11, 0.22, 2.0, 8);
+      const treeBranchGeo = new THREE.CylinderGeometry(0.042, 0.095, 1.35, 6);
+      const treeTwigGeo = new THREE.CylinderGeometry(0.018, 0.042, 0.85, 5);
 
       function addNaturalGardenTree(tx, tz, scale, groundBase = -0.17) {
-        const tr = addMesh(env, treeTrunkGeo, MAT.bark, tx, groundBase + 1.02 * scale, tz);
+        const tr = addMesh(env, treeTrunkGeo, MAT.bark, tx, groundBase + 0.96 * scale, tz);
         tr.scale.set(scale, scale, scale);
         tr.rotation.set((rnd() - 0.5) * 0.08, rnd() * Math.PI, (rnd() - 0.5) * 0.08);
 
         const limbs = [
-          [-0.42, 0.26], [0.38, -0.28], [0.18, 0.42], [-0.22, -0.38], [0.02, 0.05]
+          [-0.36, 0.24], [0.34, -0.24], [0.16, 0.36], [-0.22, -0.34], [0.02, 0.04]
         ];
         limbs.forEach(([dx, dz], li) => {
           const br = addMesh(env, treeBranchGeo, MAT.bark,
-            tx + dx * 0.72 * scale, groundBase + (2.15 + li * 0.08) * scale, tz + dz * 0.72 * scale,
-            dz * 0.85, 0, -dx * 0.85);
+            tx + dx * 0.55 * scale, groundBase + (1.98 + li * 0.06) * scale, tz + dz * 0.55 * scale,
+            dz * 0.78, 0, -dx * 0.78);
           br.scale.setScalar(scale);
 
           const tw = addMesh(env, treeTwigGeo, MAT.bark,
-            tx + dx * 1.45 * scale, groundBase + 2.75 * scale, tz + dz * 1.45 * scale,
-            dz * 1.1, rnd(), -dx * 1.1);
+            tx + dx * 1.05 * scale, groundBase + 2.48 * scale, tz + dz * 1.05 * scale,
+            dz * 0.95, rnd(), -dx * 0.95);
           tw.scale.setScalar(scale);
 
-          // Lõi tối nhỏ nằm sâu bên trong từng cụm tán (không lộ khối cầu ra ngoài)
           const core = new THREE.Mesh(canopyGeo, gardenCoreMat);
-          const cx = tx + dx * 1.45 * scale;
-          const cy = groundBase + (2.92 + rnd() * 0.35) * scale;
-          const cz = tz + dz * 1.45 * scale;
+          const cx = tx + dx * 1.15 * scale;
+          const cy = groundBase + (2.68 + rnd() * 0.38) * scale;
+          const cz = tz + dz * 1.15 * scale;
           core.position.set(cx, cy, cz);
           const cs = (0.48 + rnd() * 0.16) * scale;
-          core.scale.set(cs * 1.15, cs * 0.78, cs * 1.10);
+          core.scale.set(cs * 1.18, cs * 0.80, cs * 1.12);
           core.castShadow = true; core.receiveShadow = true;
           env.add(core);
 
-          // Chùm lá Xoài/Nhãn đan chéo 3D tạo dáng tán bồng tự nhiên
-          for (let c = 0; c < 10; c++) {
-            const oy = (rnd() - 0.35) * 1.05 * scale;
-            const colHex = oy > 0.25 * scale ? 0xd9efc0 : (oy < -0.15 * scale ? 0x8db376 : 0xb5d698);
+          for (let c = 0; c < 18; c++) {
+            const oy = (rnd() - 0.38) * 1.05 * scale;
+            const colHex = oy > 0.22 * scale ? 0xcde9ad : (oy < -0.18 * scale ? 0x769f5e : 0xa5cc82);
             gardenLeafCards.push({
               x: cx + (rnd() - 0.5) * 1.45 * scale,
               y: cy + oy,
               z: cz + (rnd() - 0.5) * 1.45 * scale,
               rx: (rnd() - 0.5) * 1.1, ry: rnd() * Math.PI * 2, rz: (rnd() - 0.5) * 0.9,
-              w: (1.42 + rnd() * 0.45) * scale, h: (1.35 + rnd() * 0.40) * scale,
+              w: (1.52 + rnd() * 0.48) * scale, h: (1.42 + rnd() * 0.44) * scale,
               col: colHex
             });
           }
@@ -5006,13 +5280,12 @@
       let p = CAM_PRESETS[key];
       if (key === 'sky') {
         const sunDir = lastSolarVec.clone().normalize();
-        const camBack = sunDir.clone().multiplyScalar(-6.8);
-        const cx = Math.max(-7.5, Math.min(7.5, camBack.x));
-        const cz = Math.max(-8.8, Math.min(8.8, camBack.z));
-        const aimY = Math.max(2.6, Math.min(9.5, 1.1 + sunDir.y * 10.5));
+        const cx = Math.max(-1.6, Math.min(1.6, -sunDir.x * 1.5));
+        const cz = Math.max(-1.4, Math.min(2.6, 0.75 - sunDir.z * 1.6));
+        const aimY = Math.max(2.6, Math.min(10.5, 1.3 + sunDir.y * 11.0));
         p = {
-          pos: [cx, 1.25, cz],
-          tgt: [sunDir.x * 8.5, aimY, sunDir.z * 8.5]
+          pos: [cx, 1.35, cz],
+          tgt: [cx + sunDir.x * 9.0, aimY, cz + sunDir.z * 9.0]
         };
       }
       if (!p) return;
