@@ -1423,9 +1423,18 @@
           drawDetailedLotus(tCtx, w / 2, h * 0.68, u / 220, fg, hi, darkLine, true);
 
         } else if (kind === 'pillar_panel') {
-          // Mặt cột vuông trung gian 8 khuông tường rào (#03, #19)
+          // Mặt cột vuông trung gian 8 khuông tường rào (#03, #06, #19, #42)
           drawPanelBorder(tCtx, pad * 0.7, frameCol, hi);
-          drawKeyFretCorners(tCtx, pad * 1.15, w * 0.22, fg, w * 0.035);
+          drawKeyFretCorners(tCtx, pad * 1.15, w * 0.22, fg, w * 0.032);
+          // Dây triện khung giữa + hoa lá tây dọc thân cột (#06, #42)
+          tCtx.strokeStyle = fg; tCtx.lineWidth = w * 0.055;
+          tCtx.strokeRect(w * 0.24, h * 0.20, w * 0.52, h * 0.60);
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 2.0;
+          tCtx.strokeRect(w * 0.28, h * 0.23, w * 0.44, h * 0.54);
+          tCtx.beginPath();
+          tCtx.arc(w * 0.50, h * 0.50, w * 0.14, 0, Math.PI * 2);
+          tCtx.fillStyle = fg; tCtx.fill();
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 2.2; tCtx.stroke();
 
         } else if (kind === 'corner_floral') {
           // Mặt cột đèn góc tiền/hậu (#05, #49): Hoa cúc giữa + dây lá đối xứng dọc
@@ -1455,19 +1464,32 @@
           tCtx.fillStyle = hi; tCtx.fill();
 
         } else if (kind === 'van_band') {
-          tCtx.strokeStyle = fg;
-          tCtx.lineWidth = Math.max(4, h * 0.12);
-          const step = h * 0.86;
-          for (let x = 14; x < w - 10; x += step) {
-            tCtx.strokeRect(x, h * 0.16, step * 0.74, h * 0.68);
-            tCtx.beginPath();
-            tCtx.moveTo(x + step * 0.37, h * 0.16); tCtx.lineTo(x + step * 0.37, h * 0.84);
-            tCtx.moveTo(x, h * 0.50); tCtx.lineTo(x + step * 0.74, h * 0.50);
-            tCtx.stroke();
+          // Dạ chữ Vạn / chữ Công chạy nối liền nét chuẩn ảnh #06, #49, #80
+          tCtx.strokeStyle = frameCol; tCtx.lineWidth = 5;
+          tCtx.strokeRect(3, 3, w - 6, h - 6);
+          const step = h * 0.92;
+          const topY = h * 0.22, midY = h * 0.50, botY = h * 0.78;
+          tCtx.lineCap = 'square';
+          tCtx.lineJoin = 'miter';
+          tCtx.beginPath();
+          let x = 12;
+          tCtx.moveTo(x, botY);
+          while (x + step < w - 10) {
+            tCtx.lineTo(x + step * 0.58, botY);
+            tCtx.lineTo(x + step * 0.58, topY);
+            tCtx.lineTo(x + step * 0.22, topY);
+            tCtx.lineTo(x + step * 0.22, midY);
+            tCtx.lineTo(x + step * 0.40, midY);
+            tCtx.moveTo(x + step * 0.58, topY);
+            tCtx.lineTo(x + step * 0.96, topY);
+            tCtx.lineTo(x + step * 0.96, botY);
+            tCtx.lineTo(x + step * 0.76, botY);
+            tCtx.lineTo(x + step * 0.76, midY);
+            tCtx.moveTo(x + step * 0.96, botY);
+            x += step;
           }
-          tCtx.strokeStyle = hi;
-          tCtx.lineWidth = 1.6;
-          tCtx.strokeRect(4, 4, w - 8, h - 8);
+          tCtx.strokeStyle = fg; tCtx.lineWidth = Math.max(4, h * 0.13); tCtx.stroke();
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 1.8; tCtx.stroke();
 
         } else if (kind === 'lotus_petals') {
           // Cánh sen đều nhau không kéo dãn (số cánh tự động tính theo w/h)
@@ -1694,75 +1716,110 @@
           });
 
         } else if (kind === 'pine_deer') {
-          // Cánh Lăng Cấp 2: Tùng - Hạc - Hươu - Núi Non (#69)
+          // Cánh Lăng Cấp 2 cong chữ S: Cây Tùng cổ thụ + Đôi Hươu sao có gạc + Chim Hạc (#27, #42, #69)
           drawPanelBorder(tCtx, pad * 0.9, frameCol, hi);
-          drawKeyFretCorners(tCtx, pad * 1.1, u * 0.10, fg, u * 0.014);
-          // Thân Tùng cổ thụ uốn lượn với vân vỏ vảy rồng
-          tCtx.strokeStyle = fg;
-          tCtx.lineWidth = w * 0.044;
-          tCtx.lineCap = 'round';
+          drawSpiralCloudCorners(tCtx, pad * 1.1, u * 0.11, fg, hi, u * 0.013);
+          // Thân Tùng cổ thụ uốn chữ S rậm rạp vươn chéo lên trên (#42)
+          tCtx.strokeStyle = darkLine; tCtx.lineWidth = w * 0.068; tCtx.lineCap = 'round';
           tCtx.beginPath();
-          tCtx.moveTo(w * 0.72, h * 0.86);
-          tCtx.bezierCurveTo(w * 0.62, h * 0.64, w * 0.82, h * 0.46, w * 0.42, h * 0.24);
+          tCtx.moveTo(w * 0.68, h * 0.86);
+          tCtx.bezierCurveTo(w * 0.52, h * 0.68, w * 0.82, h * 0.50, w * 0.44, h * 0.25);
           tCtx.stroke();
-          tCtx.lineWidth = 3; tCtx.strokeStyle = hi; tCtx.stroke();
-          // Tán lá Tùng xếp lớp rậm rạp
-          [[0.40, 0.20, 0.24], [0.64, 0.32, 0.20], [0.28, 0.34, 0.18], [0.48, 0.44, 0.18], [0.74, 0.46, 0.15]].forEach(([px, py, pr]) => {
-            for (let k = -2; k <= 2; k++) {
+          tCtx.strokeStyle = fg; tCtx.lineWidth = w * 0.048; tCtx.stroke();
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 2.6; tCtx.stroke();
+          // Cành nhánh phụ vươn trái & phải đỡ các tán Tùng
+          tCtx.strokeStyle = fg; tCtx.lineWidth = w * 0.026;
+          tCtx.beginPath();
+          tCtx.moveTo(w * 0.64, h * 0.60); tCtx.quadraticCurveTo(w * 0.42, h * 0.52, w * 0.24, h * 0.42);
+          tCtx.moveTo(w * 0.60, h * 0.44); tCtx.quadraticCurveTo(w * 0.72, h * 0.36, w * 0.80, h * 0.30);
+          tCtx.stroke();
+
+          // 7 Tán lá Tùng hình bán nguyệt xòe tia kim xếp tầng rõ nét chuẩn ảnh #42
+          [
+            [0.42, 0.20, 0.23], [0.66, 0.29, 0.21], [0.23, 0.39, 0.19],
+            [0.50, 0.40, 0.20], [0.78, 0.44, 0.17], [0.35, 0.53, 0.17], [0.64, 0.57, 0.15]
+          ].forEach(([px, py, pr]) => {
+            for (let layer = -1; layer <= 1; layer++) {
+              const cxp = w * px + layer * w * pr * 0.34;
+              const cyp = h * py + Math.abs(layer) * h * 0.022;
+              const rx = w * pr * 0.44, ry = h * 0.044;
               tCtx.beginPath();
-              tCtx.ellipse(w * px + k * w * 0.04, h * py + Math.abs(k) * h * 0.012, w * pr * 0.44, h * 0.042, 0, 0, Math.PI * 2);
+              tCtx.ellipse(cxp, cyp, rx, ry, 0, Math.PI, Math.PI * 2);
+              tCtx.closePath();
               tCtx.fillStyle = fg; tCtx.fill();
-              tCtx.lineWidth = 2.5; tCtx.strokeStyle = hi; tCtx.stroke();
+              tCtx.lineWidth = 2.6; tCtx.strokeStyle = hi; tCtx.stroke();
+              // Khía tia kim Tùng tỏa đều trong tán
+              for (let r = -3; r <= 3; r++) {
+                tCtx.beginPath();
+                tCtx.moveTo(cxp, cyp);
+                tCtx.lineTo(cxp + Math.sin(r * 0.38) * rx * 0.88, cyp - Math.cos(r * 0.38) * ry * 0.92);
+                tCtx.lineWidth = 1.6; tCtx.strokeStyle = hi; tCtx.stroke();
+              }
             }
           });
-          // Dãy núi đá gập ghềnh ở chân bức tranh
+
+          // Mô đất đá gập ghềnh dưới gốc Tùng (#27, #42)
           tCtx.fillStyle = fg;
           tCtx.beginPath();
-          tCtx.moveTo(pad, h * 0.92);
-          tCtx.lineTo(w * 0.24, h * 0.78);
-          tCtx.lineTo(w * 0.42, h * 0.84);
-          tCtx.lineTo(w * 0.64, h * 0.74);
-          tCtx.lineTo(w * 0.88, h * 0.82);
+          tCtx.moveTo(pad, h * 0.91);
+          tCtx.lineTo(w * 0.22, h * 0.79);
+          tCtx.lineTo(w * 0.45, h * 0.85);
+          tCtx.lineTo(w * 0.72, h * 0.76);
+          tCtx.lineTo(w - pad, h * 0.84);
           tCtx.lineTo(w - pad, h * 0.92);
           tCtx.closePath();
           tCtx.fill();
-          tCtx.strokeStyle = hi; tCtx.lineWidth = 3; tCtx.stroke();
-          // Cặp Hươu đứng chầu trên dải đồi (Hươu đực có gạc & Hươu cái)
-          [0.34, 0.49].forEach((hx, idx) => {
-            const hy = idx === 0 ? 0.72 : 0.74;
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 2.8; tCtx.stroke();
+
+          // Chú Hươu Sao ngoái đầu lên Tùng (4 chân rõ + gạc phân nhánh + đốm sao #27, #42)
+          [0.36, 0.56].forEach((hx, idx) => {
+            const hy = idx === 0 ? 0.73 : 0.75;
             tCtx.fillStyle = fg;
             tCtx.beginPath();
-            tCtx.ellipse(w * hx, h * hy, w * 0.068, h * 0.036, 0, 0, Math.PI * 2);
+            tCtx.ellipse(w * hx, h * hy, w * 0.072, h * 0.036, idx === 0 ? -0.06 : 0.05, 0, Math.PI * 2);
             tCtx.fill();
             tCtx.strokeStyle = hi; tCtx.lineWidth = 2.2; tCtx.stroke();
-            tCtx.lineWidth = 5; tCtx.strokeStyle = fg;
+            // Chấm sao trắng trên lưng Hươu
+            [-0.025, 0, 0.025].forEach(sdx => {
+              tCtx.beginPath(); tCtx.arc(w * (hx + sdx), h * (hy - 0.006), 2.4, 0, Math.PI * 2);
+              tCtx.fillStyle = hi; tCtx.fill();
+            });
+            // 4 chân + cổ ngoái lên
+            tCtx.lineWidth = 4.2; tCtx.strokeStyle = fg; tCtx.lineCap = 'round';
             tCtx.beginPath();
-            tCtx.moveTo(w * (hx - 0.03), h * hy); tCtx.lineTo(w * (hx - 0.04), h * (hy + 0.10));
-            tCtx.moveTo(w * (hx + 0.03), h * hy); tCtx.lineTo(w * (hx + 0.04), h * (hy + 0.10));
-            tCtx.moveTo(w * (hx + 0.045), h * (hy - 0.02)); tCtx.lineTo(w * (hx + 0.078), h * (hy - 0.095));
+            tCtx.moveTo(w * (hx - 0.042), h * (hy + 0.01)); tCtx.lineTo(w * (hx - 0.052), h * (hy + 0.095));
+            tCtx.moveTo(w * (hx - 0.020), h * (hy + 0.01)); tCtx.lineTo(w * (hx - 0.012), h * (hy + 0.095));
+            tCtx.moveTo(w * (hx + 0.024), h * (hy + 0.01)); tCtx.lineTo(w * (hx + 0.018), h * (hy + 0.095));
+            tCtx.moveTo(w * (hx + 0.045), h * (hy + 0.01)); tCtx.lineTo(w * (hx + 0.054), h * (hy + 0.095));
+            const headDir = idx === 0 ? 1 : -1;
+            tCtx.moveTo(w * (hx + headDir * 0.045), h * (hy - 0.015));
+            tCtx.lineTo(w * (hx + headDir * 0.072), h * (hy - 0.088));
             tCtx.stroke();
-            if (idx === 0) {
-              // Nhánh gạc hươu
-              tCtx.lineWidth = 2.5; tCtx.strokeStyle = hi;
-              tCtx.beginPath();
-              tCtx.moveTo(w * (hx + 0.075), h * (hy - 0.10)); tCtx.lineTo(w * (hx + 0.06), h * (hy - 0.145));
-              tCtx.moveTo(w * (hx + 0.075), h * (hy - 0.10)); tCtx.lineTo(w * (hx + 0.10), h * (hy - 0.14));
-              tCtx.stroke();
-            }
-          });
-          // Đôi chim Hạc bay lượn dưới tán Tùng
-          [0.24, 0.66].forEach(bx => {
             tCtx.fillStyle = fg;
             tCtx.beginPath();
-            tCtx.ellipse(w * bx, h * 0.56, w * 0.045, h * 0.018, -0.1, 0, Math.PI * 2);
-            tCtx.fill();
-            tCtx.lineWidth = 5; tCtx.strokeStyle = hi;
-            tCtx.beginPath();
-            tCtx.moveTo(w * bx - 42, h * 0.58);
-            tCtx.quadraticCurveTo(w * bx, h * 0.48, w * bx + 42, h * 0.58);
-            tCtx.stroke();
+            tCtx.ellipse(w * (hx + headDir * 0.076), h * (hy - 0.095), w * 0.028, h * 0.016, headDir * 0.2, 0, Math.PI * 2);
+            tCtx.fill(); tCtx.strokeStyle = hi; tCtx.lineWidth = 1.8; tCtx.stroke();
+            if (idx === 0) {
+              // Gạc hươu 2 nhánh rõ nét
+              tCtx.beginPath();
+              tCtx.moveTo(w * (hx + 0.068), h * (hy - 0.105)); tCtx.lineTo(w * (hx + 0.052), h * (hy - 0.155));
+              tCtx.moveTo(w * (hx + 0.068), h * (hy - 0.105)); tCtx.lineTo(w * (hx + 0.095), h * (hy - 0.145));
+              tCtx.strokeStyle = hi; tCtx.lineWidth = 2.4; tCtx.stroke();
+            }
           });
-          [[0.22, 0.18], [0.76, 0.22]].forEach(([mx, my]) => drawCloudCluster(tCtx, w * mx, h * my, w / 980, hi, fg));
+          // Chim Hạc đang sải cánh bay dưới gốc Tùng (#42 góc dưới trái)
+          tCtx.save();
+          tCtx.translate(w * 0.20, h * 0.63);
+          tCtx.rotate(-0.18);
+          tCtx.fillStyle = fg;
+          tCtx.beginPath(); tCtx.ellipse(0, 0, w * 0.052, h * 0.018, 0, 0, Math.PI * 2); tCtx.fill();
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 2.4;
+          tCtx.beginPath();
+          tCtx.moveTo(-w * 0.09, -h * 0.04); tCtx.quadraticCurveTo(0, -h * 0.01, w * 0.09, -h * 0.04);
+          tCtx.moveTo(w * 0.045, 0); tCtx.lineTo(w * 0.11, -h * 0.02);
+          tCtx.stroke();
+          tCtx.restore();
+          [[0.18, 0.22], [0.80, 0.20]].forEach(([mx, my]) => drawCloudCluster(tCtx, w * mx, h * my, w / 920, hi, fg));
 
         } else if (kind === 'tomb_dragon') {
           // Mặt hông Rồng trên thân mộ Cụ Bà (#33, 1140×380 khớp 1:1!)
@@ -1972,53 +2029,57 @@
             tCtx.arc(w * 0.50, h * 0.48, h * 0.172, 0, Math.PI * 2);
             tCtx.lineWidth = 3.5; tCtx.strokeStyle = hi; tCtx.stroke();
 
-            // Chữ 福 thư pháp Khải thư mềm mại dày khỏe chuẩn ảnh #14, #93
+            // Chữ 福 thư pháp Khải thư nét mập chân bút mềm mại chuẩn ảnh #14, #93
             tCtx.save();
-            tCtx.translate(w * 0.50, h * 0.48);
-            const fs = h * 0.124;
+            tCtx.translate(w * 0.50, h * 0.485);
+            const fs = h * 0.132;
             const drawPhucGlyph = (strokeCol, lw, fillOverlay) => {
               tCtx.strokeStyle = strokeCol;
               tCtx.lineCap = 'round';
               tCtx.lineJoin = 'round';
               tCtx.lineWidth = lw;
               tCtx.beginPath();
+              // Bộ Thị (礻): chấm giọt nước trên -> ngang vươn hất xuống -> sổ đứng -> chấm nhỏ
               tCtx.moveTo(-fs * 0.68, -fs * 0.78);
-              tCtx.quadraticCurveTo(-fs * 0.50, -fs * 0.68, -fs * 0.42, -fs * 0.56);
-              tCtx.moveTo(-fs * 0.82, -fs * 0.36);
-              tCtx.lineTo(-fs * 0.32, -fs * 0.42);
-              tCtx.quadraticCurveTo(-fs * 0.54, -fs * 0.04, -fs * 0.84, fs * 0.24);
-              tCtx.moveTo(-fs * 0.54, -fs * 0.08);
-              tCtx.lineTo(-fs * 0.56, fs * 0.78);
-              tCtx.moveTo(-fs * 0.54, fs * 0.04);
-              tCtx.lineTo(-fs * 0.30, fs * 0.24);
-              tCtx.moveTo(-fs * 0.14, -fs * 0.66);
-              tCtx.lineTo(fs * 0.72, -fs * 0.72);
+              tCtx.bezierCurveTo(-fs * 0.58, -fs * 0.72, -fs * 0.50, -fs * 0.62, -fs * 0.44, -fs * 0.54);
+              tCtx.moveTo(-fs * 0.84, -fs * 0.34);
+              tCtx.quadraticCurveTo(-fs * 0.54, -fs * 0.42, -fs * 0.30, -fs * 0.44);
+              tCtx.bezierCurveTo(-fs * 0.42, -fs * 0.16, -fs * 0.64, fs * 0.08, -fs * 0.86, fs * 0.25);
+              tCtx.moveTo(-fs * 0.53, -fs * 0.06);
+              tCtx.quadraticCurveTo(-fs * 0.54, fs * 0.36, -fs * 0.55, fs * 0.78);
+              tCtx.moveTo(-fs * 0.51, fs * 0.06);
+              tCtx.quadraticCurveTo(-fs * 0.38, fs * 0.14, -fs * 0.27, fs * 0.24);
+              // Bên phải (畐): nét ngang trên -> 口 bầu Khải thư -> 田 vững chãi
+              tCtx.moveTo(-fs * 0.14, -fs * 0.65);
+              tCtx.quadraticCurveTo(fs * 0.30, -fs * 0.72, fs * 0.74, -fs * 0.74);
               tCtx.moveTo(-fs * 0.04, -fs * 0.44);
-              tCtx.lineTo(fs * 0.60, -fs * 0.48);
-              tCtx.lineTo(fs * 0.55, -fs * 0.16);
-              tCtx.lineTo(fs * 0.01, -fs * 0.13);
-              tCtx.closePath();
+              tCtx.quadraticCurveTo(fs * 0.28, -fs * 0.49, fs * 0.60, -fs * 0.48);
+              tCtx.quadraticCurveTo(fs * 0.57, -fs * 0.30, fs * 0.53, -fs * 0.15);
+              tCtx.quadraticCurveTo(fs * 0.28, -fs * 0.13, fs * 0.02, -fs * 0.13);
+              tCtx.quadraticCurveTo(-fs * 0.02, -fs * 0.28, -fs * 0.04, -fs * 0.44);
               tCtx.stroke();
               tCtx.beginPath();
-              tCtx.moveTo(-fs * 0.12, fs * 0.12);
-              tCtx.lineTo(fs * 0.72, fs * 0.07);
-              tCtx.lineTo(fs * 0.65, fs * 0.74);
-              tCtx.lineTo(-fs * 0.06, fs * 0.76);
-              tCtx.closePath();
-              tCtx.moveTo(fs * 0.30, fs * 0.10);
-              tCtx.lineTo(fs * 0.29, fs * 0.74);
+              tCtx.moveTo(-fs * 0.13, fs * 0.13);
+              tCtx.quadraticCurveTo(fs * 0.30, fs * 0.09, fs * 0.72, fs * 0.07);
+              tCtx.quadraticCurveTo(fs * 0.69, fs * 0.42, fs * 0.65, fs * 0.76);
+              tCtx.quadraticCurveTo(fs * 0.28, fs * 0.74, -fs * 0.06, fs * 0.77);
+              tCtx.quadraticCurveTo(-fs * 0.10, fs * 0.44, -fs * 0.13, fs * 0.13);
+              tCtx.moveTo(fs * 0.29, fs * 0.10);
+              tCtx.lineTo(fs * 0.29, fs * 0.75);
               tCtx.moveTo(-fs * 0.08, fs * 0.43);
-              tCtx.lineTo(fs * 0.68, fs * 0.39);
+              tCtx.quadraticCurveTo(fs * 0.30, fs * 0.41, fs * 0.67, fs * 0.39);
               tCtx.stroke();
               if (fillOverlay) {
                 tCtx.fillStyle = strokeCol;
-                tCtx.beginPath();
-                tCtx.arc(-fs * 0.56, -fs * 0.68, lw * 0.52, 0, Math.PI * 2);
-                tCtx.fill();
+                [[-0.58, -0.68, 0.58], [-0.30, -0.44, 0.52], [0.74, -0.74, 0.55], [0.60, -0.48, 0.52], [0.72, 0.07, 0.55]].forEach(([bx, by, br]) => {
+                  tCtx.beginPath();
+                  tCtx.arc(fs * bx, fs * by, lw * br, 0, Math.PI * 2);
+                  tCtx.fill();
+                });
               }
             };
-            drawPhucGlyph(darkLine, fs * 0.21, true);
-            drawPhucGlyph(fg, fs * 0.16, true);
+            drawPhucGlyph(darkLine, fs * 0.23, true);
+            drawPhucGlyph(fg, fs * 0.175, true);
             drawPhucGlyph(hi, fs * 0.048, false);
             tCtx.restore();
           } else {
@@ -2127,6 +2188,38 @@
               tCtx.restore();
             });
           });
+
+        } else if (kind === 'hau_banh_front') {
+          // Chạm khắc 5 múi mây cuộn xoắn quanh Hậu Bành bia mộ Cụ Ông & Cụ Bà (#27)
+          [[0.50, 0.10], [0.24, 0.23], [0.76, 0.23], [0.10, 0.42], [0.90, 0.42], [0.10, 0.68], [0.90, 0.68]].forEach(([mx, my]) => {
+            drawCloudCluster(tCtx, w * mx, h * my, u / 480, fg, hi);
+          });
+          tCtx.beginPath();
+          tCtx.arc(w * 0.50, h * 0.11, u * 0.052, 0, Math.PI * 2);
+          tCtx.fillStyle = fg; tCtx.fill();
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 2.8; tCtx.stroke();
+
+        } else if (kind === 'crest_cloud') {
+          // Trán mây Mặt Trời rực lửa trên đỉnh mái Lăng Thờ & mái cánh (#27)
+          drawCloudCluster(tCtx, w * 0.24, h * 0.68, u / 260, fg, hi);
+          drawCloudCluster(tCtx, w * 0.76, h * 0.68, u / 260, fg, hi);
+          drawCloudCluster(tCtx, w * 0.36, h * 0.48, u / 300, fg, hi);
+          drawCloudCluster(tCtx, w * 0.64, h * 0.48, u / 300, fg, hi);
+          for (let r = -5; r <= 5; r++) {
+            tCtx.save();
+            tCtx.translate(w * 0.50, h * 0.42);
+            tCtx.rotate(r * 0.25);
+            tCtx.beginPath();
+            tCtx.moveTo(-7, -h * 0.10);
+            tCtx.quadraticCurveTo(0, -h * 0.34, 7, -h * 0.10);
+            tCtx.fillStyle = fg; tCtx.fill();
+            tCtx.strokeStyle = hi; tCtx.lineWidth = 2.0; tCtx.stroke();
+            tCtx.restore();
+          }
+          tCtx.beginPath();
+          tCtx.arc(w * 0.50, h * 0.44, h * 0.15, 0, Math.PI * 2);
+          tCtx.fillStyle = fg; tCtx.fill();
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 3; tCtx.stroke();
 
         } else if (kind === 'crest_trien') {
           // Trán mây chữ Triện 3 bậc trên 2 cánh cổng (#07, #12)
@@ -2340,9 +2433,22 @@
 
       if (opts.border !== false) {
         const p = opts.pad || 18;
+        const bv = opts.bevel || 0;
         ctx.strokeStyle = '#eab308';
         ctx.lineWidth = opts.borderW || 6;
-        ctx.strokeRect(p, p, w - p * 2, h - p * 2);
+        if (bv > 0) {
+          ctx.beginPath();
+          ctx.moveTo(p, h - p);
+          ctx.lineTo(w - p, h - p);
+          ctx.lineTo(w - p, p + bv);
+          ctx.lineTo(w - p - bv, p);
+          ctx.lineTo(p + bv, p);
+          ctx.lineTo(p, p + bv);
+          ctx.closePath();
+          ctx.stroke();
+        } else {
+          ctx.strokeRect(p, p, w - p * 2, h - p * 2);
+        }
       }
 
       ctx.textAlign = 'center';
@@ -2375,7 +2481,7 @@
 
       const tex = new THREE.CanvasTexture(c);
       tex.encoding = THREE.sRGBEncoding;
-      tex.anisotropy = 16;
+      tex.anisotropy = MAX_ANISO;
       return tex;
     }
 
@@ -2695,13 +2801,14 @@
       chuPhuc: reliefMat('chu_phuc', 520, 380),
       pillarScroll: reliefMat('pillar_scroll', 140, 420),
       chuThoRound: reliefMat('chu_tho_round', 512, 440),
+      chuThoFence: reliefMat('chu_tho_round', 610, 390),
       chuThoSquare: reliefMat('chu_tho_square', 512, 512),
       vanLong: reliefMat('van_band', 1024, 140),
       vanShort: reliefMat('van_band', 512, 140),
       lotusPetalsFront: reliefMat('lotus_petals', 840, 150),
       lotusPetalsSide: reliefMat('lotus_petals', 1320, 150),
       lotusFence: reliefMat('lotus_fence', 924, 400),
-      lotusBack: reliefMat('lotus_fence', 720, 460),
+      lotusBack: reliefMat('lotus_fence', 490, 460),
       lotusSingle: reliefMat('lotus_single', 768, 520),
       pillarPanel: reliefMat('pillar_panel', 220, 620),
       cornerFloral: reliefMat('corner_floral', 260, 760),
@@ -2721,6 +2828,8 @@
       coins: reliefMat('ancient_coins', 260, 1260),
       cuonThuFront: reliefMat('cuon_thu_front', 1480, 1080),
       cuonThuBack: reliefMat('cuon_thu_back', 1480, 1080),
+      hauBanhFront: reliefMat('hau_banh_front', 700, 560),
+      crestCloud: reliefMat('crest_cloud', 560, 260),
       crestTrien: reliefMat('crest_trien', 520, 240),
       smallBevel: reliefMat('small_bevel', 470, 890)
     };
@@ -2965,9 +3074,9 @@
 
       function roofSurfY(nx, nz) {
         const slope = 1 - Math.pow(Math.max(Math.abs(nx) * 0.86, Math.abs(nz)), 1.36);
-        const cornerFlare = Math.pow(Math.abs(nx) * Math.abs(nz), 2.15) * (h * 0.56);
-        const waveMask = Math.max(0, 1 - Math.pow(Math.abs(nx) / 0.90, 6));
-        const tileRib = Math.max(0, Math.cos(nx * Math.PI * tileWaves)) * 0.015 * waveMask * (Math.abs(nz) > 0.10 ? 1 : 0.35);
+        const cornerFlare = Math.pow(Math.abs(nx) * Math.abs(nz), 2.05) * (h * 0.64);
+        const waveMask = Math.max(0, 1 - Math.pow(Math.abs(nx) / 0.92, 6));
+        const tileRib = Math.max(0, Math.cos(nx * Math.PI * tileWaves)) * 0.018 * waveMask * (Math.abs(nz) > 0.10 ? 1 : 0.35);
         return yBase + Math.max(0, slope) * h + cornerFlare + tileRib;
       }
 
@@ -2997,19 +3106,15 @@
       }
       // 4 riềm mép nối lớp trên với lớp dưới (độ dày mái đá thật)
       for (let ix = 0; ix < segX; ix++) {
-        // Mép trước (iz = segZ)
         const t1 = segZ * (segX + 1) + ix, t2 = t1 + 1;
         const b1 = stride + t1, b2 = stride + t2;
         idx.push(t1, b1, t2, t2, b1, b2);
-        // Mép sau (iz = 0)
         const rt1 = ix, rt2 = ix + 1, rb1 = stride + rt1, rb2 = stride + rt2;
         idx.push(rt1, rt2, rb1, rt2, rb2, rb1);
       }
       for (let iz = 0; iz < segZ; iz++) {
-        // Mép trái (ix = 0)
         const lt1 = iz * (segX + 1), lt2 = (iz + 1) * (segX + 1), lb1 = stride + lt1, lb2 = stride + lt2;
         idx.push(lt1, lb1, lt2, lt2, lb1, lb2);
-        // Mép phải (ix = segX)
         const rt1 = iz * (segX + 1) + segX, rt2 = (iz + 1) * (segX + 1) + segX, rb1 = stride + rt1, rb2 = stride + rt2;
         idx.push(rt1, rt2, rb1, rt2, rb2, rb1);
       }
@@ -3023,18 +3128,18 @@
       mesh.castShadow = true; mesh.receiveShadow = true;
       grp.add(mesh);
 
-      // Đầu ống ngói tròn đồng tâm dọc mép mái trước & sau (#73) - dùng chung geometry & không castShadow
-      for (let k = -Math.floor(tileWaves / 2) + 1; k <= Math.floor(tileWaves / 2) - 1; k += 2) {
+      // Hàng đầu ống ngói tròn đồng tâm dày đều suốt riềm mái trước (#27, #73)
+      for (let k = -Math.floor(tileWaves / 2) + 1; k <= Math.floor(tileWaves / 2) - 1; k += 1) {
         const nx = k / tileWaves;
-        if (Math.abs(nx) > 0.85) continue;
+        if (Math.abs(nx) > 0.86) continue;
         const tx = nx * hw;
-        const yEdgeF = roofSurfY(nx, 0.98) - 0.012;
+        const yEdgeF = roofSurfY(nx, 0.98) - 0.014;
         const capO = new THREE.Mesh(ROOF_CAP_OUTER_GEO, MAT.stoneRail);
         capO.position.set(tx, yEdgeF, zCenter + hd * 0.99);
         capO.rotation.x = Math.PI / 2;
         grp.add(capO);
         const capI = new THREE.Mesh(ROOF_CAP_INNER_GEO, MAT.stoneDark);
-        capI.position.set(tx, yEdgeF, zCenter + hd * 0.992);
+        capI.position.set(tx, yEdgeF, zCenter + hd * 0.993);
         capI.rotation.x = Math.PI / 2;
         grp.add(capI);
       }
@@ -3042,34 +3147,51 @@
       // Diềm cổ đỡ dưới mái
       addMesh(grp, new THREE.BoxGeometry(w * 0.80, 0.045, d * 0.78), MAT.stoneDark, 0, yBase - 0.01, zCenter);
 
-      // 4 Búp mây xoắn nhỏ nằm gọn trên 4 đầu đao cong của mái (không chĩa ống thẳng ra ngoài!)
+      // 4 Đầu đao mái vểnh cong vuốt mây thanh thoát ở 4 góc mái (#27)
+      const tipS = new THREE.Shape();
+      tipS.moveTo(0, -0.02);
+      tipS.quadraticCurveTo(0.055, 0.0, 0.072, 0.068);
+      tipS.quadraticCurveTo(0.042, 0.092, 0.015, 0.062);
+      tipS.quadraticCurveTo(0.025, 0.035, -0.015, 0.015);
+      tipS.closePath();
+      const tipGeo = new THREE.ExtrudeGeometry(tipS, { depth: 0.028, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004 });
+      tipGeo.translate(0, 0, -0.014);
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
         const cy = roofSurfY(sx, sz);
-        addMesh(grp, new THREE.TorusGeometry(0.024, 0.012, 8, 14, Math.PI * 1.4), MAT.stoneRail, sx * hw * 0.96, cy + 0.012, zCenter + sz * hd * 0.96, 0, Math.PI / 4 * sx * sz, sx * 0.35);
+        const yaw = Math.atan2(-sz * hd, sx * hw);
+        addMesh(grp, tipGeo, MAT.stoneRail, sx * hw * 0.95, cy - 0.012, zCenter + sz * hd * 0.95, 0, yaw, 0);
       });
 
-      // Bờ nóc hoặc Trán mây rồng cuộn cắm sát khít xuống đỉnh mái (không bao giờ hở khe!)
+      // Bờ nóc hoặc Trán mây Mặt Trời rực lửa chạm tinh xảo (#27)
       if (crestStyle === 'scroll' || crestStyle === 'phoenix') {
-        addMesh(grp, new THREE.BoxGeometry(w * 0.56, 0.055, 0.10), MAT.stoneDark, 0, yBase + h - 0.005, zCenter);
+        addMesh(grp, new THREE.BoxGeometry(w * 0.62, 0.05, 0.11), MAT.stoneDark, 0, yBase + h - 0.005, zCenter);
         const cs = new THREE.Shape();
-        cs.moveTo(-w * 0.30, -0.02);
-        cs.lineTo(w * 0.30, -0.02);
-        cs.lineTo(w * 0.24, 0.08);
-        cs.lineTo(w * 0.14, 0.11);
-        cs.lineTo(w * 0.08, 0.20);
-        cs.quadraticCurveTo(0, 0.28, -w * 0.08, 0.20);
-        cs.lineTo(-w * 0.14, 0.11);
-        cs.lineTo(-w * 0.24, 0.08);
-        cs.closePath();
-        const cg = new THREE.ExtrudeGeometry(cs, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01 });
+        cs.moveTo(-w * 0.34, -0.015);
+        cs.lineTo(w * 0.34, -0.015);
+        cs.quadraticCurveTo(w * 0.32, 0.09, w * 0.24, 0.10);
+        cs.quadraticCurveTo(w * 0.20, 0.18, w * 0.12, 0.17);
+        cs.quadraticCurveTo(w * 0.08, 0.27, 0, 0.30);
+        cs.quadraticCurveTo(-w * 0.08, 0.27, -w * 0.12, 0.17);
+        cs.quadraticCurveTo(-w * 0.20, 0.18, -w * 0.24, 0.10);
+        cs.quadraticCurveTo(-w * 0.32, 0.09, -w * 0.34, -0.015);
+        const cg = new THREE.ExtrudeGeometry(cs, { depth: 0.085, bevelEnabled: true, bevelThickness: 0.009, bevelSize: 0.009 });
+        cg.translate(0, 0, -0.0425);
         const cm = new THREE.Mesh(cg, MAT.stoneRail);
-        cm.position.set(0, yBase + h - 0.005, zCenter - 0.045);
+        cm.position.set(0, yBase + h - 0.005, zCenter);
         cm.castShadow = true;
         grp.add(cm);
-        addMesh(grp, new THREE.PlaneGeometry(w * 0.44, 0.16), REL.crestTrien, 0, yBase + h + 0.075, zCenter + 0.056);
-        addMesh(grp, new THREE.PlaneGeometry(w * 0.44, 0.16), REL.crestTrien, 0, yBase + h + 0.075, zCenter - 0.056, 0, Math.PI, 0);
+
+        const cFace = new THREE.ShapeGeometry(cs, 16);
+        const cUv = cFace.attributes.uv, cPos = cFace.attributes.position;
+        for (let i = 0; i < cPos.count; i++) {
+          cUv.setXY(i, (cPos.getX(i) + w * 0.34) / (w * 0.68), Math.max(0.01, Math.min(0.99, (cPos.getY(i) + 0.015) / 0.32)));
+        }
+        cUv.needsUpdate = true;
+        addMesh(grp, cFace, REL.crestCloud, 0, yBase + h - 0.005, zCenter + 0.053);
+        addMesh(grp, cFace, REL.crestCloud, 0, yBase + h - 0.005, zCenter - 0.053, 0, Math.PI, 0);
+        addMesh(grp, new THREE.SphereGeometry(0.036, 10, 8), MAT.stoneRail, 0, yBase + h + 0.295, zCenter);
       } else {
-        addMesh(grp, new THREE.BoxGeometry(w * 0.50, 0.06, 0.08), MAT.stoneDark, 0, yBase + h + 0.01, zCenter);
+        addMesh(grp, new THREE.BoxGeometry(w * 0.52, 0.055, 0.085), MAT.stoneDark, 0, yBase + h + 0.008, zCenter);
       }
       return grp;
     }
@@ -3374,6 +3496,14 @@
       sbMesh.position.set(p.x, sbY, rearZ - 0.16);
       sbMesh.castShadow = true; sbMesh.receiveShadow = true;
       grp.add(sbMesh);
+      // Mặt trước Hậu Bành chạm mây cuộn 5 múi bao quanh bia đá đen (#27)
+      const sbFrontGeo = new THREE.ShapeGeometry(sbShape, 16);
+      const sbUv = sbFrontGeo.attributes.uv, sbPos = sbFrontGeo.attributes.position;
+      for (let i = 0; i < sbPos.count; i++) {
+        sbUv.setXY(i, (sbPos.getX(i) + sw / 2) / sw, Math.max(0.01, Math.min(0.99, sbPos.getY(i) / (sh * 1.12))));
+      }
+      sbUv.needsUpdate = true;
+      addMesh(grp, sbFrontGeo, REL.hauBanhFront, p.x, sbY, rearZ - 0.045);
 
       // Mặt sau Hậu Bành: 2 trụ đứng đen 2 bên + Chữ Thọ Triện vuông lớn (#43, #44)
       addMesh(grp, new THREE.PlaneGeometry(sw * 0.66, sh * 0.68), REL.chuThoSquare, p.x, sbY + sh * 0.38, rearZ - 0.175, 0, Math.PI, 0);
@@ -3424,25 +3554,41 @@
       addMesh(grp, new THREE.TorusGeometry(0.036, 0.0035, 6, 16), MAT.incenseCoil, p.x, 0.40, p.z - 0.15, 0.2, 0.2, 0);
       addMesh(grp, new THREE.CylinderGeometry(0.0025, 0.0025, 0.12, 6), MAT.incenseRed, p.x, 0.38, p.z - 0.15);
 
-      // Bia đứng vát đúng góc trên phải (x = +0.20 khi nhìn chính diện +Z)
+      // Bia đứng cắt vát đối xứng cả 2 góc trên TRÁI & PHẢI (#49, #51)
       const sShape = new THREE.Shape();
       sShape.moveTo(-0.20, 0);
       sShape.lineTo(0.20, 0);
-      sShape.lineTo(0.20, 0.43);
-      sShape.lineTo(0.14, 0.49);
-      sShape.lineTo(-0.20, 0.49);
+      sShape.lineTo(0.20, 0.435);
+      sShape.lineTo(0.145, 0.49);
+      sShape.lineTo(-0.145, 0.49);
+      sShape.lineTo(-0.20, 0.435);
       sShape.closePath();
       const sBody = new THREE.Mesh(new THREE.ExtrudeGeometry(sShape, { depth: 0.068, bevelEnabled: false }), MAT.stoneDark);
       sBody.position.set(p.x, 0.275, p.z - 0.35);
       sBody.castShadow = true;
       grp.add(sBody);
 
+      const sFaceShape = new THREE.Shape();
+      sFaceShape.moveTo(-0.185, 0.015);
+      sFaceShape.lineTo(0.185, 0.015);
+      sFaceShape.lineTo(0.185, 0.425);
+      sFaceShape.lineTo(0.135, 0.475);
+      sFaceShape.lineTo(-0.135, 0.475);
+      sFaceShape.lineTo(-0.185, 0.425);
+      sFaceShape.closePath();
+      const sFaceGeo = new THREE.ShapeGeometry(sFaceShape);
+      const sFaceUv = sFaceGeo.attributes.uv, sFacePos = sFaceGeo.attributes.position;
+      for (let i = 0; i < sFacePos.count; i++) {
+        sFaceUv.setXY(i, (sFacePos.getX(i) + 0.185) / 0.37, (sFacePos.getY(i) - 0.015) / 0.46);
+      }
+      sFaceUv.needsUpdate = true;
+
       const smallTex = makeGoldPlaqueTexture([
-        { t: 'PHẦN MỘ',        s: 38, w: 700, y: 82,  c: '#f5c518' },
-        { t: 'ĐỖ THỊ TÂN',     s: 62, w: 900, y: 205, c: '#f5c518' },
-        { t: '05 - 05 - 2005', s: 44, w: 700, y: 320, c: '#f5c518' }
-      ], { w: 420, h: 460, borderW: 6, pad: 16, botLotus: true });
-      addMesh(grp, new THREE.PlaneGeometry(0.37, 0.43), new THREE.MeshStandardMaterial({ map: smallTex, roughness: 0.26, metalness: 0.14 }), p.x, 0.51, p.z - 0.281);
+        { t: 'PHẦN MỘ',        s: 38, w: 700, y: 88,  c: '#f5c518' },
+        { t: 'ĐỖ THỊ TÂN',     s: 60, w: 900, y: 210, c: '#f5c518' },
+        { t: '05 - 05 - 2005', s: 42, w: 700, y: 325, c: '#f5c518' }
+      ], { w: 420, h: 480, borderW: 6, pad: 16, bevel: 54, botLotus: true });
+      addMesh(grp, sFaceGeo, new THREE.MeshStandardMaterial({ map: smallTex, roughness: 0.26, metalness: 0.14 }), p.x, 0.275, p.z - 0.281);
 
       scene.add(grp);
     }
@@ -3570,6 +3716,100 @@
         return g;
       }
 
+      // Helper điêu khắc Búp Lửa Rồng Tứ Phượng trên 2 trụ chính cổng (#06, #07)
+      const flameCollarPts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.14, 0.0),
+        new THREE.Vector2(0.135, 0.032),
+        new THREE.Vector2(0.095, 0.055),
+        new THREE.Vector2(0.115, 0.085),
+        new THREE.Vector2(0.0, 0.085)
+      ];
+      const flameCollarGeo = new THREE.LatheGeometry(flameCollarPts, 16);
+
+      const flameSpirePts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.105, 0.02),
+        new THREE.Vector2(0.118, 0.10),
+        new THREE.Vector2(0.092, 0.21),
+        new THREE.Vector2(0.048, 0.31),
+        new THREE.Vector2(0.015, 0.37),
+        new THREE.Vector2(0.0, 0.39)
+      ];
+      const flameSpireGeo = new THREE.LatheGeometry(flameSpirePts, 14);
+
+      const flameWingS = new THREE.Shape();
+      flameWingS.moveTo(0, 0);
+      flameWingS.quadraticCurveTo(0.09, -0.01, 0.125, 0.045);
+      flameWingS.quadraticCurveTo(0.115, 0.095, 0.075, 0.072);
+      flameWingS.quadraticCurveTo(0.12, 0.16, 0.065, 0.245);
+      flameWingS.quadraticCurveTo(0.035, 0.20, 0.01, 0.15);
+      flameWingS.closePath();
+      const flameWingGeo = new THREE.ExtrudeGeometry(flameWingS, { depth: 0.024, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.005 });
+      flameWingGeo.translate(0, 0, -0.012);
+
+      const budPetalS = new THREE.Shape();
+      budPetalS.moveTo(-0.048, 0);
+      budPetalS.quadraticCurveTo(-0.058, 0.085, 0, 0.145);
+      budPetalS.quadraticCurveTo(0.058, 0.085, 0.048, 0);
+      budPetalS.closePath();
+      const budPetalGeo = new THREE.ExtrudeGeometry(budPetalS, { depth: 0.020, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.005 });
+      budPetalGeo.translate(0, 0, -0.010);
+
+      function addMainGateFlameFinial(parent, x, y, z) {
+        const fg = new THREE.Group();
+        fg.position.set(x, y, z);
+        addMesh(fg, flameCollarGeo, MAT.stoneRail, 0, 0, 0);
+        addMesh(fg, flameSpireGeo, MAT.stoneBush, 0, 0.075, 0);
+        for (let k = 0; k < 4; k++) {
+          const ang = (k * Math.PI) / 2 + Math.PI / 4;
+          addMesh(fg, flameWingGeo, MAT.stoneRail, Math.cos(ang) * 0.045, 0.075, Math.sin(ang) * 0.045, 0, -ang, 0);
+        }
+        for (let t = 0; t < 2; t++) {
+          const sc = t === 0 ? 0.92 : 0.72;
+          for (let b = 0; b < 8; b++) {
+            const ang = (b / 8) * Math.PI * 2 + t * (Math.PI / 8);
+            const pt = addMesh(fg, budPetalGeo, (b + t) % 2 ? MAT.stoneRail : MAT.stoneBush,
+              Math.cos(ang) * (0.078 - t * 0.024), 0.11 + t * 0.11, Math.sin(ang) * (0.078 - t * 0.024),
+              0, -ang + Math.PI / 2, 0);
+            pt.scale.setScalar(sc);
+            pt.rotation.x += 0.28;
+          }
+        }
+        parent.add(fg);
+      }
+
+      // Helper Búp Sen Nụ Tròn Bầu 8 cánh ôm khít trên 2 trụ phụ & 4 trụ đèn góc (#05, #06, #49)
+      const budNeckPts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.115, 0.0),
+        new THREE.Vector2(0.110, 0.032),
+        new THREE.Vector2(0.078, 0.056),
+        new THREE.Vector2(0.118, 0.088),
+        new THREE.Vector2(0.0, 0.088)
+      ];
+      const budNeckGeo = new THREE.LatheGeometry(budNeckPts, 16);
+      const budDomeGeo = new THREE.SphereGeometry(0.108, 16, 12);
+
+      function addLotusBudFinial(parent, x, y, z, scale = 1.0) {
+        const bg = new THREE.Group();
+        bg.position.set(x, y, z);
+        bg.scale.setScalar(scale);
+        addMesh(bg, budNeckGeo, MAT.stoneRail, 0, 0, 0);
+        const dome = addMesh(bg, budDomeGeo, MAT.stoneRail, 0, 0.145, 0);
+        dome.scale.set(1.02, 1.08, 1.02);
+        addMesh(bg, new THREE.ConeGeometry(0.038, 0.065, 10), MAT.stoneRail, 0, 0.258, 0);
+        for (let b = 0; b < 8; b++) {
+          const ang = (b / 8) * Math.PI * 2;
+          const pt = addMesh(bg, budPetalGeo, b % 2 ? MAT.stoneRail : MAT.stoneBush,
+            Math.cos(ang) * 0.095, 0.092, Math.sin(ang) * 0.095,
+            0, -ang + Math.PI / 2, 0);
+          pt.scale.set(0.95, 0.96, 0.95);
+          pt.rotation.x += 0.26;
+        }
+        parent.add(bg);
+      }
+
       [-1, 1].forEach((sign, idx) => {
         // CỘT CHÍNH (30×30cm tại X = ±0.70m)
         const mx = sign * 0.70;
@@ -3585,7 +3825,7 @@
         addMesh(grp, new THREE.PlaneGeometry(0.22, 1.24), REL.coins, mx - sign * 0.152, 0.96, frontZ, 0, sign > 0 ? -Math.PI / 2 : Math.PI / 2, 0);
         addMesh(grp, new THREE.PlaneGeometry(0.24, 1.24), REL.coins, mx, 0.96, frontZ - 0.152, 0, Math.PI, 0);
 
-        // Đấu cột 4 mặt chạm Chữ Thọ Triện vuông (#07, #13, #81) + Đỉnh Búp Lửa Sen Rồng sáng màu
+        // Đấu cột 4 mặt chạm Chữ Thọ Triện vuông (#07, #13, #81) + Búp Lửa Rồng Tứ Phượng
         addMesh(grp, new THREE.BoxGeometry(0.36, 0.08, 0.36), MAT.stoneRail, mx, 1.72, frontZ);
         addMesh(grp, new THREE.BoxGeometry(0.28, 0.34, 0.28), MAT.stoneDark, mx, 1.93, frontZ);
         addMesh(grp, new THREE.PlaneGeometry(0.23, 0.26), REL.chuThoSquare, mx, 1.93, frontZ + 0.142);
@@ -3594,13 +3834,7 @@
           addMesh(grp, new THREE.PlaneGeometry(0.23, 0.26), REL.chuThoSquare, mx + ox, 1.93, frontZ, 0, ox < 0 ? -Math.PI / 2 : Math.PI / 2, 0);
         });
         addMesh(grp, new THREE.BoxGeometry(0.38, 0.08, 0.38), MAT.stoneRail, mx, 2.14, frontZ);
-        addMesh(grp, new THREE.CylinderGeometry(0.11, 0.14, 0.08, 8), MAT.stoneBush, mx, 2.22, frontZ);
-        addMesh(grp, new THREE.SphereGeometry(0.105, 12, 10), MAT.stoneBush, mx, 2.31, frontZ);
-        for (let k = 0; k < 8; k++) {
-          const ang = (k / 8) * Math.PI * 2;
-          addMesh(grp, new THREE.ConeGeometry(0.042, 0.19, 6), MAT.stoneBush, mx + Math.cos(ang) * 0.072, 2.33, frontZ + Math.sin(ang) * 0.072, Math.sin(ang) * 0.38, 0, -Math.cos(ang) * 0.38);
-        }
-        addMesh(grp, new THREE.ConeGeometry(0.068, 0.28, 8), MAT.stoneRail, mx, 2.45, frontZ);
+        addMainGateFlameFinial(grp, mx, 2.18, frontZ);
 
         // CỘT PHỤ (26×26cm tại X = ±1.65m)
         const sx = sign * 1.65;
@@ -3617,12 +3851,7 @@
         addMesh(grp, new THREE.PlaneGeometry(0.19, 0.19), REL.chuThoSquare, sx, 1.64, frontZ + 0.122);
         addMesh(grp, new THREE.PlaneGeometry(0.19, 0.19), REL.chuThoSquare, sx, 1.64, frontZ - 0.122, 0, Math.PI, 0);
         addMesh(grp, new THREE.BoxGeometry(0.34, 0.07, 0.34), MAT.stoneRail, sx, 1.79, frontZ);
-        // Búp sen 8 cánh dày tròn (#06, #11)
-        addMesh(grp, new THREE.SphereGeometry(0.12, 16, 12), MAT.stoneRail, sx, 1.93, frontZ);
-        for (let b = 0; b < 8; b++) {
-          const ang = (b / 8) * Math.PI * 2;
-          addMesh(grp, new THREE.ConeGeometry(0.048, 0.14, 6), MAT.stoneBush, sx + Math.cos(ang) * 0.055, 1.97, frontZ + Math.sin(ang) * 0.055, -Math.sin(ang) * 0.24, 0, Math.cos(ang) * 0.24);
-        }
+        addLotusBudFinial(grp, sx, 1.825, frontZ, 1.0);
 
         // CÁNH CỔNG / VÁCH NỐI CỘT CHÍNH & CỘT PHỤ (#08, #11, #12, #80)
         const cx = sign * 1.175;
@@ -3738,8 +3967,8 @@
           const bx = x1 + (i + 0.5) * bw;
           const panelW = bw - 0.14;
           addMesh(grp, new THREE.BoxGeometry(panelW, 0.43, 0.14), MAT.stoneDark, bx, 0.345, frontZ);
-          addMesh(grp, new THREE.PlaneGeometry(panelW - 0.04, 0.39), REL.chuThoRound, bx, 0.345, frontZ + 0.072);
-          addMesh(grp, new THREE.PlaneGeometry(panelW - 0.04, 0.39), REL.chuThoRound, bx, 0.345, frontZ - 0.072, 0, Math.PI, 0);
+          addMesh(grp, new THREE.PlaneGeometry(panelW - 0.04, 0.39), REL.chuThoFence, bx, 0.345, frontZ + 0.072);
+          addMesh(grp, new THREE.PlaneGeometry(panelW - 0.04, 0.39), REL.chuThoFence, bx, 0.345, frontZ - 0.072, 0, Math.PI, 0);
           // 2 Tai mây nhỏ đỡ góc trên trong khoảng thông thoáng dưới tay vịn (#54)
           [-1, 1].forEach(dir => {
             addMesh(grp, new THREE.SphereGeometry(0.035, 8, 8), MAT.stoneDark, bx + dir * (panelW / 2 - 0.045), 0.67, frontZ);
@@ -3778,10 +4007,25 @@
         const interPosts = Math.max(0, panels - 1);
         const bayLen = (total - interPosts * postW) / panels;
 
-        // Dầm dạ chữ Vạn dưới chân
+        // Dầm dạ chữ Vạn nối liền nét dưới chân (lặp đúng tỷ lệ 1:1 theo chiều dài rào)
         addMesh(sub, new THREE.BoxGeometry(0.22, 0.13, total), MAT.stoneDark, 0, 0.065, total / 2);
-        addMesh(sub, new THREE.PlaneGeometry(total - 0.04, 0.11), REL.vanLong, 0.112, 0.065, total / 2, 0, Math.PI / 2, 0);
-        addMesh(sub, new THREE.PlaneGeometry(total - 0.04, 0.11), REL.vanLong, -0.112, 0.065, total / 2, 0, -Math.PI / 2, 0);
+        let vanMat = REL.vanShort;
+        if (total > 1.2) {
+          const repX = Math.max(2, Math.round(total / 0.85));
+          vanMat = REL.vanLong.clone();
+          [vanMat.map, vanMat.bumpMap, vanMat.roughnessMap].forEach((tx, idx) => {
+            if (!tx) return;
+            const c = tx.clone();
+            c.wrapS = c.wrapT = THREE.RepeatWrapping;
+            c.repeat.set(repX, 1);
+            c.needsUpdate = true;
+            if (idx === 0) vanMat.map = c;
+            else if (idx === 1) vanMat.bumpMap = c;
+            else vanMat.roughnessMap = c;
+          });
+        }
+        addMesh(sub, new THREE.PlaneGeometry(total - 0.04, 0.11), vanMat, 0.112, 0.065, total / 2, 0, Math.PI / 2, 0);
+        addMesh(sub, new THREE.PlaneGeometry(total - 0.04, 0.11), vanMat, -0.112, 0.065, total / 2, 0, -Math.PI / 2, 0);
 
         for (let i = 0; i < panels; i++) {
           const cz = i * (bayLen + postW) + bayLen / 2;
@@ -3846,23 +4090,11 @@
           grp.add(wm);
         });
 
-        // Mái đèn cong 4 góc + Đài & Búp Sen 8 cánh khum nhọn (#05, #49)
+        // Mái đèn cong 4 góc + Đài & Búp Sen nụ tròn 8 cánh khum mượt (#05, #06, #49)
         const lRoof = createAuthenticTileRoof(0.40, 0.40, 0.12, 1.29, lz, 'bar');
         lRoof.position.x = lx;
         grp.add(lRoof);
-        addMesh(grp, new THREE.CylinderGeometry(0.07, 0.085, 0.035, 12), MAT.stoneDark, lx, 1.47, lz);
-        const budS = new THREE.Shape();
-        budS.moveTo(0, 0);
-        budS.quadraticCurveTo(-0.042, 0.055, 0, 0.115);
-        budS.quadraticCurveTo(0.042, 0.055, 0, 0);
-        const budGeo = new THREE.ExtrudeGeometry(budS, { depth: 0.016, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004 });
-        budGeo.translate(0, 0, -0.008);
-        for (let b = 0; b < 8; b++) {
-          const ang = (b / 8) * Math.PI * 2;
-          const petal = addMesh(grp, budGeo, b % 2 ? MAT.stoneRail : MAT.stoneBush, lx + Math.cos(ang) * 0.034, 1.485, lz + Math.sin(ang) * 0.034, 0, -ang + Math.PI / 2, 0);
-          petal.rotation.x += 0.22;
-        }
-        addMesh(grp, new THREE.ConeGeometry(0.028, 0.09, 8), MAT.stoneRail, lx, 1.545, lz);
+        addLotusBudFinial(grp, lx, 1.445, lz, 0.72);
       });
 
       scene.add(grp);
