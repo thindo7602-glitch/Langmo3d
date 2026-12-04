@@ -131,6 +131,266 @@
       cursor: default;
     }
 
+    /* HEADER QUICK TOOLS & PERFORMANCE BADGE (NO 3D TILT) */
+    .header-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tool-pill {
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .tool-pill:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      background: rgba(14, 116, 144, 0.38);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .tool-pill.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(16, 185, 129, 0.32));
+      border-color: #34d399;
+      color: #ecfdf5;
+    }
+
+    .perf-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #a7f3d0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* RIGHT COLLAPSIBLE SCIENTIFIC & GEO-PHYSICS DRAWER (FROSTED LIQUID GLASS, NO 3D TILT) */
+    .sci-drawer {
+      position: fixed;
+      top: 64px;
+      right: 14px;
+      z-index: 32;
+      width: 326px;
+      max-height: calc(100vh - 178px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(8, 14, 26, 0.80);
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 40px rgba(2, 6, 23, 0.52);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sci-drawer.collapsed {
+      opacity: 0;
+      transform: translateX(18px);
+      pointer-events: none;
+    }
+
+    .sci-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .sci-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sci-close-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(30, 41, 59, 0.65);
+      color: #cbd5e1;
+      font-size: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .sci-close-btn:hover {
+      background: rgba(239, 68, 68, 0.28);
+      color: #ffffff;
+    }
+
+    .sci-card {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 13px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sci-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #bae6fd;
+    }
+
+    .sci-sub {
+      font-size: 10px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+
+    .sci-date-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .sci-date-input {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-size: 10.5px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .mini-chip {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.68);
+      color: #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 6px;
+      font-size: 9.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mini-chip:hover {
+      transform: translateY(-1px);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #ffffff;
+    }
+
+    .mini-chip.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+
+    .sci-bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .sci-metric {
+      background: rgba(2, 6, 23, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 9px;
+      padding: 5px 7px;
+    }
+
+    .sci-metric-label {
+      font-size: 9.5px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .sci-metric-val {
+      font-size: 11px;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sci-shadow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sci-shadow-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 6px;
+      border-radius: 7px;
+      background: rgba(2, 6, 23, 0.35);
+      color: #cbd5e1;
+    }
+
+    .sci-shadow-row strong {
+      color: #fde68a;
+      font-weight: 800;
+    }
+
+    .sci-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px;
+      font-size: 10.8px;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .sci-toggle-row input[type="checkbox"] {
+      accent-color: #10b981;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .perf-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
     /* BOTTOM STACK FOR SOLAR BAR & CAMERA DOCK (NEVER OVERLAPS) */
     .hud-bottom-stack {
       position: fixed;
@@ -294,6 +554,7 @@
     body.hud-hidden .hud-brand-pill,
     body.hud-hidden .hud-bottom-dock,
     body.hud-hidden .hud-solar-bar,
+    body.hud-hidden .sci-drawer,
     body.hud-hidden .hud-note {
       opacity: 0;
       pointer-events: none;
@@ -327,17 +588,33 @@
 
     @media (max-width: 1320px) {
       .hud-note { display: none; }
+      .header-tools .perf-badge { display: none; }
     }
     @media (max-width: 980px) {
-      .hud-brand-pill, .hud-bottom-dock, .hud-solar-bar {
+      .hud-brand-pill, .hud-bottom-dock, .hud-solar-bar, .sci-drawer {
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
       }
-      .hud-brand-pill { flex-wrap: wrap; }
-      .hud-bottom-stack { bottom: 8px; max-width: calc(100vw - 16px); }
-      .hud-bottom-dock { max-width: calc(100vw - 64px); }
-      .hud-solar-bar { max-width: calc(100vw - 64px); gap: 5px; padding: 5px 8px; }
-      .solar-slider { width: 110px; }
+      .hud-brand-pill { flex-wrap: wrap; padding: 5px 10px; gap: 6px; }
+      .header-tools { border-left: none; padding-left: 0; }
+      .sci-drawer {
+        top: 96px;
+        right: 8px;
+        left: 8px;
+        width: auto;
+        max-height: calc(100vh - 210px);
+      }
+      .hud-bottom-stack { bottom: 8px; max-width: calc(100vw - 12px); }
+      .hud-bottom-dock, .hud-solar-bar {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: calc(100vw - 58px);
+        padding: 5px 8px;
+      }
+      .hud-bottom-dock::-webkit-scrollbar, .hud-solar-bar::-webkit-scrollbar { display: none; }
+      .solar-slider { width: 96px; flex-shrink: 0; }
       .solar-meta { display: none; }
       .brand-group { border-right: none; padding-right: 0; }
     }
@@ -346,22 +623,115 @@
 <body>
   <div id="loader">
     <div class="spinner"></div>
-    <div style="font-size:13px;font-weight:700;color:#fde68a;letter-spacing:0.4px;">Đang tái tạo chi tiết từng hoa văn & phối cảnh núi khu lăng mộ đá xanh Ninh Bình...</div>
+    <div style="font-size:13px;font-weight:700;color:#fde68a;letter-spacing:0.4px;">Đang tái tạo hoa văn đá xanh Ninh Bình & vật lý thiên văn Yên Hòa, Yên Thủy (98° ĐN)...</div>
   </div>
 
-  <!-- FLOATING 3-TAB BAR -->
+  <!-- FLOATING 3-TAB & SCIENTIFIC TOOLS HEADER -->
   <div class="hud-brand-pill" id="hudBrandPill">
     <div class="brand-group">
       <span>⛩️</span>
       <span class="pill-title">LĂNG MỘ GIA TỘC HỌ ĐỖ</span>
-      <span class="pill-badge">7.35m × 11.00m • 8 Khuông Thành Đá</span>
+      <span class="pill-badge">7.35m × 11.00m • 98° ĐN</span>
     </div>
     <nav class="tab-switcher" aria-label="Chuyển chế độ xem">
       <a href="./index.html" class="tab-pill" title="Mô hình 3D Quy Hoạch tương tác">🏛️ 3D Quy Hoạch</a>
       <a href="./2d.html" class="tab-pill tab-3d-cad" title="Bản vẽ kỹ thuật 2D CAD">📐 2D CAD</a>
       <span class="tab-pill tab-active" title="Mô phỏng 3D hình ảnh thực tế">📸 3D Thực Tế</span>
     </nav>
+    <div class="header-tools">
+      <button class="tool-pill active" id="btnToggleSciPanel" title="Mở/Đóng Bảng Khoa Học Địa Lý, Vật Lý Ánh Sáng & Bóng Đổ (Phím I)">🧭 Khoa Học</button>
+      <button class="tool-pill" id="btnCyclePerf" title="Chuyển nhanh chế độ hiệu năng đồ họa">⚡ Mượt Cao</button>
+      <span class="perf-badge" id="perfStateBadge" title="Trạng thái tối ưu GPU thông minh">🟢 Mượt</span>
+    </div>
   </div>
+
+  <!-- SCIENTIFIC GEOSPATIAL, SOLAR PHYSICS & CONTROLS DRAWER -->
+  <aside class="sci-drawer" id="sciDrawer" aria-label="Bảng thông số khoa học địa lý và vật lý">
+    <div class="sci-header">
+      <div class="sci-title">🧭 ĐỊA VẬT LÝ & QUANG HỌC THỰC ĐỊA</div>
+      <button class="sci-close-btn" id="btnCloseSciDrawer" title="Thu gọn bảng (Phím I)">✕</button>
+    </div>
+
+    <div class="sci-card">
+      <div class="sci-card-head">
+        <span>📍 Yên Hòa, Yên Thủy, Hòa Bình</span>
+        <span style="color:#fcd34d;">Tọa 278° TB → 98° ĐN</span>
+      </div>
+      <div class="sci-sub">Tọa độ: 20.4222°B, 105.6212°Đ (UTC+7) • Thuật toán NOAA &amp; Khí quyển Kasten–Young</div>
+      <div class="sci-date-row">
+        <input type="date" id="solarDateInput" class="sci-date-input" title="Chọn ngày bất kỳ trong năm để tính chính xác quỹ đạo Mặt Trời & tiết khí" />
+        <button class="mini-chip active" data-season="today" title="Đồng bộ đúng ngày giờ hiện tại">Hôm nay</button>
+        <button class="mini-chip" data-season="thanhminh" title="Tiết Thanh Minh (05/04)">Thanh Minh</button>
+        <button class="mini-chip" data-season="hachi" title="Tiết Hạ Chí (21/06 - Mặt Trời cao nhất)">Hạ Chí</button>
+        <button class="mini-chip" data-season="dongchi" title="Tiết Đông Chí (21/12 - Bóng dài nhất)">Đông Chí</button>
+      </div>
+      <div class="sci-bento-grid">
+        <div class="sci-metric">
+          <div class="sci-metric-label">Phương vị Mặt Trời</div>
+          <div class="sci-metric-val" id="valGeoAz">--°</div>
+        </div>
+        <div class="sci-metric">
+          <div class="sci-metric-label">Góc cao thực (θ)</div>
+          <div class="sci-metric-val" id="valSolarEl">--°</div>
+        </div>
+        <div class="sci-metric">
+          <div class="sci-metric-label">Tiết khí &amp; Xích vĩ δ</div>
+          <div class="sci-metric-val" id="valSolarTerm">--</div>
+        </div>
+        <div class="sci-metric">
+          <div class="sci-metric-label">Khối khí &amp; Nhiệt màu</div>
+          <div class="sci-metric-val" id="valAirMass">--</div>
+        </div>
+        <div class="sci-metric">
+          <div class="sci-metric-label">Bình minh / Chính ngọ</div>
+          <div class="sci-metric-val" id="valRiseNoon">-- / --</div>
+        </div>
+        <div class="sci-metric">
+          <div class="sci-metric-label">Hoàng hôn / Chế độ</div>
+          <div class="sci-metric-val" id="valSunsetMode">--</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sci-card">
+      <div class="sci-card-head">
+        <span>📐 Giải Tích Bóng Đổ (L = H · cot θ)</span>
+        <span id="valShadowSummary" style="color:#34d399;font-size:10px;">--</span>
+      </div>
+      <div class="sci-shadow-list">
+        <div class="sci-shadow-row"><span>⛩️ Đại Lăng Thờ (H = 3.35m)</span><strong id="shLangTho">--</strong></div>
+        <div class="sci-shadow-row"><span>🚪 Trụ Chính Cổng (H = 2.57m)</span><strong id="shGate">--</strong></div>
+        <div class="sci-shadow-row"><span>📜 Cuốn Thư Đá (H = 1.36m)</span><strong id="shCuonThu">--</strong></div>
+        <div class="sci-shadow-row"><span>🪷 Mộ Cụ Ông &amp; Bà (H = 1.25m)</span><strong id="shTombs">--</strong></div>
+      </div>
+    </div>
+
+    <div class="sci-card">
+      <div class="sci-card-head">
+        <span>🔬 Công Cụ Trực Quan &amp; Hiệu Năng</span>
+      </div>
+      <label class="sci-toggle-row" title="Hiển thị vòng La bàn địa lý 98° ĐN và đường cong quỹ đạo Mặt Trời thực tế từ Bình minh tới Hoàng hôn (Phím C)">
+        <span>🧭 La bàn Thực địa 98° ĐN &amp; Quỹ đạo Mặt Trời</span>
+        <input type="checkbox" id="chkCompass3D" />
+      </label>
+      <label class="sci-toggle-row" title="Hiển thị tia chiếu Mặt Trời & thước đo chiều dài bóng thực tế từ đỉnh Đại Lăng Thờ (Phím V)">
+        <span>📐 Tia chiếu nắng &amp; Thước Vector bóng đổ</span>
+        <input type="checkbox" id="chkShadowVector" />
+      </label>
+      <label class="sci-toggle-row" title="Bật/Tắt khói hương linh thiêng tự động nghỉ 0% GPU khi dừng thao tác">
+        <span>💨 Khói hương linh thiêng (Tự nghỉ GPU)</span>
+        <input type="checkbox" id="chkSmokeDrawer" checked />
+      </label>
+      <div class="perf-seg" role="group" aria-label="Chế độ đồ họa">
+        <button class="mini-chip" data-perf="eco" title="Siêu nhẹ, tiết kiệm pin tối đa cho điện thoại">⚡ Siêu Nhẹ</button>
+        <button class="mini-chip active" data-perf="balanced" title="Cân bằng độ nét cao & tốc độ mượt 60 FPS">🚀 Mượt Cao</button>
+        <button class="mini-chip" data-perf="ultra" title="Độ phân giải & bóng đổ siêu nét cho máy tính">💎 Siêu Nét</button>
+      </div>
+      <div class="sci-sub">
+        <strong>Thao tác nhanh:</strong> Kéo trái xoay • Kéo phải trượt • Con lăn thu phóng • Phím <strong>1–9</strong> góc nhìn • <strong>C</strong> La bàn • <strong>V</strong> Tia bóng • <strong>H</strong> Ẩn UI.
+      </div>
+    </div>
+  </aside>
 
   <div id="canvas-wrap"></div>
 
@@ -369,34 +739,35 @@
     <!-- SOLAR REAL-TIME & SHADOW CONTROLS -->
     <div class="hud-solar-bar" id="hudSolarBar">
       <span class="solar-time-badge" id="solarTimeBadge">☀️ --:--</span>
-      <input type="range" min="0" max="1439" value="540" class="solar-slider" id="solarSlider" title="Kéo chọn giờ trong ngày để xem bóng đổ" />
-      <button class="cam-btn active" id="btnSolarRealtime" title="Đồng bộ đúng giờ thực tế tại Yên Hòa, Yên Thủy, Hòa Bình">⏱ Thực tế</button>
-      <button class="cam-btn" id="btnSolarPlay" title="Tua nhanh quỹ đạo Mặt Trời & bóng đổ 24 giờ">▶ 24H</button>
+      <input type="range" min="0" max="1439" value="540" class="solar-slider" id="solarSlider" title="Kéo chọn giờ trong ngày (00:00 - 23:59) để quan sát nắng & bóng đổ" />
+      <button class="cam-btn active" id="btnSolarRealtime" title="Đồng bộ đúng ngày giờ thực tế tại Yên Hòa, Yên Thủy, Hòa Bình">⏱ Thực tế</button>
+      <button class="cam-btn" id="btnSolarPlay" title="Tua nhanh chu kỳ Mặt Trời & bóng đổ 24 giờ (Phím Space)">▶ 24H</button>
       <div class="dock-sep"></div>
-      <button class="cam-btn" data-tod="390" title="Bình minh (06:30)">🌅</button>
-      <button class="cam-btn" data-tod="540" title="Buổi sáng (09:00)">🌤️</button>
-      <button class="cam-btn" data-tod="720" title="Chính ngọ (12:00)">☀️</button>
-      <button class="cam-btn" data-tod="930" title="Buổi chiều (15:30)">🌇</button>
-      <button class="cam-btn" data-tod="1040" title="Hoàng hôn (17:20)">🌆</button>
-      <button class="cam-btn" data-tod="1260" title="Ban đêm (21:00)">🌙</button>
+      <button class="cam-btn" data-tod="390" title="Bình minh (06:30)">🌅 06:30</button>
+      <button class="cam-btn" data-tod="540" title="Buổi sáng (09:00)">🌤️ 09:00</button>
+      <button class="cam-btn" data-tod="708" title="Chính ngọ thực địa Yên Thủy (~11:48)">☀️ Ngọ</button>
+      <button class="cam-btn" data-tod="930" title="Xế chiều (15:30)">🌇 15:30</button>
+      <button class="cam-btn" data-tod="1035" title="Hoàng hôn (17:15)">🌆 17:15</button>
+      <button class="cam-btn" data-tod="1260" title="Ban đêm không đổ bóng (21:00)">🌙 Đêm</button>
       <span class="solar-meta" id="solarMetaText">98° ĐN • Yên Hòa, Yên Thủy</span>
     </div>
 
     <!-- BOTTOM CAMERA PRESETS -->
     <div class="hud-bottom-dock" id="hudBottomDock">
-      <button class="cam-btn active" data-cam="overview">🌅 Toàn Cảnh</button>
-      <button class="cam-btn" data-cam="gate">🚪 Cổng Tứ Trụ</button>
-      <button class="cam-btn" data-cam="sanctuary">⛩️ Lăng Thờ</button>
-      <button class="cam-btn" data-cam="tombs">🪷 Mộ 2 Cụ</button>
-      <button class="cam-btn" data-cam="small">🪦 Mộ Nhỏ</button>
-      <button class="cam-btn" data-cam="fence">🧱 Tường 8 Khuông</button>
-      <button class="cam-btn" data-cam="rear">🏞️ Sau Lăng</button>
-      <button class="cam-btn" data-cam="sky">☀️ Ngắm Trời</button>
-      <button class="cam-btn" data-cam="top">📐 Mặt Bằng</button>
+      <button class="cam-btn active" data-cam="overview" title="Phối cảnh tổng thể khu lăng mộ (Phím 1)">🌅 Toàn Cảnh</button>
+      <button class="cam-btn" data-cam="gate" title="Chính diện Cổng Tứ Trụ & Câu đối (Phím 2)">🚪 Cổng Tứ Trụ</button>
+      <button class="cam-btn" data-cam="scroll" title="Cận cảnh Cuốn Thư Đá Ngũ Phúc (Phím 3)">📜 Cuốn Thư</button>
+      <button class="cam-btn" data-cam="sanctuary" title="Cận cảnh Đại Lăng Thờ 3 mái & Hạc Rùa (Phím 4)">⛩️ Đại Lăng</button>
+      <button class="cam-btn" data-cam="tombs" title="Cận cảnh Phần Mộ Cụ Ông & Cụ Bà (Phím 5)">🪷 Mộ 2 Cụ</button>
+      <button class="cam-btn" data-cam="small" title="Cận cảnh Mộ Nhỏ Đỗ Thị Tân (Phím 6)">🪦 Mộ Nhỏ</button>
+      <button class="cam-btn" data-cam="fence" title="Tường rào đá 8 khuông sen (Phím 7)">🧱 Rào 8 Khuông</button>
+      <button class="cam-btn" data-cam="rear" title="Góc nhìn Tọa Sơn sau lăng nhìn ra Minh Đường 98° ĐN (Phím 8)">🏞️ Sau Lăng</button>
+      <button class="cam-btn" data-cam="sky" title="Ngước nhìn bầu trời & Mặt Trời thực tế">☀️ Ngắm Trời</button>
+      <button class="cam-btn" data-cam="top" title="Mặt bằng quy hoạch vuông góc từ trên cao (Phím 9)">📐 Mặt Bằng</button>
       <div class="dock-sep"></div>
-      <button class="cam-btn" id="btnTour" title="Bay điện ảnh nghệ thuật qua từng góc kiến trúc lăng mộ">🎬 Điện Ảnh</button>
-      <button class="cam-btn active" id="btnSmoke" title="Bật/Tắt khói hương linh thiêng & bụi nắng vàng">💨 Khói Hương</button>
-      <button class="cam-btn" id="btnSnap" title="Chụp ảnh lưu máy sắc nét (không dính thanh điều khiển)">📸 Chụp Ảnh</button>
+      <button class="cam-btn" id="btnTour" title="Bay điện ảnh mượt mà qua toàn bộ công trình">🎬 Điện Ảnh</button>
+      <button class="cam-btn active" id="btnSmoke" title="Bật/Tắt khói hương linh thiêng">💨 Khói Hương</button>
+      <button class="cam-btn" id="btnSnap" title="Chụp ảnh sắc nét lưu máy (Phím P)">📸 Chụp Ảnh</button>
     </div>
   </div>
 
@@ -774,7 +1145,26 @@
       return cA.lerp(cB, Math.max(0, Math.min(1, t)));
     }
 
-    // Thuật toán NOAA tính chính xác phương vị địa lý & độ cao Mặt Trời tại Yên Hòa, Yên Thủy, Hòa Bình
+    function formatClockMinutes(totalMins) {
+      const m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, '0');
+      const mm = String(m % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function compassSectorVN(degAz) {
+      const a = ((degAz % 360) + 360) % 360;
+      if (a >= 337.5 || a < 22.5) return 'Bắc';
+      if (a < 67.5) return 'ĐB';
+      if (a < 112.5) return 'Đông';
+      if (a < 157.5) return 'ĐN';
+      if (a < 202.5) return 'Nam';
+      if (a < 247.5) return 'TN';
+      if (a < 292.5) return 'Tây';
+      return 'TB';
+    }
+
+    // Thuật toán Thiên văn chuẩn NOAA + Khối khí quyển Kasten–Young (1989) tại Yên Hòa, Yên Thủy, Hòa Bình (20.4222°B, 105.6212°Đ)
     function calculateRealSolarPosition(date) {
       const rad = Math.PI / 180;
       const deg = 180 / Math.PI;
@@ -788,7 +1178,22 @@
       const epsilon = 23.439 - 0.0000004 * n;
       const sinDelta = Math.sin(epsilon * rad) * Math.sin(lambda * rad);
       const delta = Math.asin(sinDelta);
+      const declination = delta * deg;
       const alpha = Math.atan2(Math.cos(epsilon * rad) * Math.sin(lambda * rad), Math.cos(lambda * rad));
+      let alphaDeg = (alpha * deg + 360) % 360;
+
+      // Phương trình thời gian (Equation of Time - phút) & Giờ mọc / Chính ngọ / Giờ lặn chuẩn UTC+7 (kinh tuyến 105°Đ)
+      let eotDeg = L - alphaDeg;
+      if (eotDeg > 180) eotDeg -= 360;
+      if (eotDeg < -180) eotDeg += 360;
+      const eqTimeMin = eotDeg * 4.0;
+      const solarNoonMin = 720.0 - 4.0 * (SOLAR_GEO.lon - 105.0) - eqTimeMin;
+      const lat_rad = SOLAR_GEO.lat * rad;
+      const cosH0 = Math.max(-1, Math.min(1, (Math.sin(-0.8333 * rad) - Math.sin(lat_rad) * sinDelta) / (Math.cos(lat_rad) * Math.cos(delta))));
+      const halfDayMin = Math.acos(cosH0) * deg * 4.0;
+      const sunriseMin = solarNoonMin - halfDayMin;
+      const sunsetMin = solarNoonMin + halfDayMin;
+
       let GMST = (280.46061837 + 360.98564736629 * n) % 360;
       if (GMST < 0) GMST += 360;
       let LMST = (GMST + SOLAR_GEO.lon) % 360;
@@ -796,7 +1201,7 @@
       let H = (LMST - alpha * deg) % 360;
       if (H < 0) H += 360;
       if (H > 180) H -= 360;
-      const H_rad = H * rad, lat_rad = SOLAR_GEO.lat * rad;
+      const H_rad = H * rad;
       const sinAlt = Math.sin(lat_rad) * Math.sin(delta) + Math.cos(lat_rad) * Math.cos(delta) * Math.cos(H_rad);
       const alt_rad = Math.asin(sinAlt);
       const geomElevation = alt_rad * deg;
@@ -814,11 +1219,22 @@
         if (az < 0) az += 360;
         azimuthGeo = az;
       }
-      // Trong hệ 3D: +Z là cổng (98° ĐN), quay thuận chiều kim đồng hồ sang Nam (-X), Lăng (-Z), Bắc (+X)
+      // Trong hệ 3D: +Z là cổng (98° ĐN), quay thuận chiều kim đồng hồ sang Nam (-X = 188°), Lăng (-Z = 278° TB), Bắc (+X = 8°)
       const azimuthModel = (azimuthGeo - SOLAR_GEO.gateAzimuth + 360) % 360;
       const shadowRatio = elevation > 0.5 ? (1.0 / Math.tan(elevation * rad)) : 999;
 
-      // Xác định buổi trong ngày dựa trên cao độ Mặt Trời & góc giờ H (sáng H < 0, chiều H > 0)
+      // Vật lý quang học khí quyển Kasten–Young (1989): Khối khí AM & Nhiệt độ màu Planckian (Kelvin)
+      let airMass = 0;
+      let beamTransmittance = 0;
+      let colorTempK = 4100;
+      if (elevation > 0.2) {
+        airMass = 1.0 / (Math.sin(Math.max(0.2, elevation) * rad) + 0.50572 * Math.pow(Math.max(0.2, elevation) + 6.07995, -1.6364));
+        beamTransmittance = Math.pow(0.72, Math.pow(airMass, 0.678));
+        colorTempK = Math.round(2050 + 3600 * Math.pow(Math.min(1, beamTransmittance / 0.72), 0.85));
+      } else if (elevation >= -5.5) {
+        colorTempK = Math.round(2200 + ((elevation + 5.5) / 5.7) * 350);
+      }
+
       let periodLabel = 'Ban đêm';
       let periodIcon = '🌙';
       if (elevation >= -4 && elevation < 0.5) {
@@ -837,10 +1253,17 @@
 
       return {
         elevation,
+        declination,
         azimuthGeo,
         azimuthModel,
         hourAngle: H,
         shadowRatio,
+        airMass,
+        beamTransmittance,
+        colorTempK,
+        sunriseMin,
+        solarNoonMin,
+        sunsetMin,
         solarTerm: getSolarTermAndSeason(date),
         periodLabel,
         periodIcon,
@@ -850,9 +1273,203 @@
     }
 
     let lastSolarVec = new THREE.Vector3(0.4, 0.7, 0.5).normalize();
+    let lastSolarData = null;
+    let lastSimDate = new Date();
+
+    // =========================================================================
+    // LỚP TRỰC QUAN KHOA HỌC 3D (LA BÀN ĐỊA LÝ 98° ĐN + QUỸ ĐẠO MẶT TRỜI + VECTOR BÓNG ĐỔ)
+    // Khởi tạo lười (Lazy Init) & Mặc định TẮT để giữ thảm cỏ xanh thuần khiết 100%
+    // =========================================================================
+    let sciCompassGroup = null;
+    let sciSolarArcLine = null;
+    let sciSunArcMarker = null;
+    let lastArcDayKey = '';
+    let sciShadowGroup = null;
+    let sciIncidentLine = null;
+    let sciShadowVectorLine = null;
+    let sciShadowEndMarker = null;
+
+    function buildScientificCompass3D() {
+      if (sciCompassGroup) return;
+      sciCompassGroup = new THREE.Group();
+      sciCompassGroup.visible = false;
+
+      // Vẽ đĩa La bàn thực địa độ phân giải cao (Cổng +Z = 98° ĐN, Tọa Lăng -Z = 278° TB, Chính Bắc = +X lệch 8°)
+      const sz = 1024;
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = sz;
+      const g = cv.getContext('2d');
+      const cx = sz / 2, cy = sz / 2;
+
+      g.beginPath();
+      g.arc(cx, cy, 476, 0, Math.PI * 2);
+      g.arc(cx, cy, 342, 0, Math.PI * 2, true);
+      g.fillStyle = 'rgba(8, 15, 28, 0.72)';
+      g.fill();
+
+      [476, 446, 372, 342].forEach((radR, idx) => {
+        g.beginPath();
+        g.arc(cx, cy, radR, 0, Math.PI * 2);
+        g.strokeStyle = idx === 0 || idx === 3 ? 'rgba(251, 191, 36, 0.80)' : 'rgba(56, 189, 248, 0.38)';
+        g.lineWidth = idx === 0 || idx === 3 ? 3.5 : 1.5;
+        g.stroke();
+      });
+
+      // Vạch chia độ 360° chuẩn địa lý (trong PlaneGeometry xoay -PI/2: +X là phải, +Z là dưới màn hình = góc +PI/2)
+      for (let degGeo = 0; degGeo < 360; degGeo += 5) {
+        const modelDeg = (degGeo - SOLAR_GEO.gateAzimuth + 360) % 360;
+        const radA = (modelDeg * Math.PI) / 180;
+        // World (x, z) = (-sin(radA), cos(radA)) -> Canvas (u, v): u = cx - R*sin(radA), v = cy + R*cos(radA)
+        const sx = -Math.sin(radA), sy = Math.cos(radA);
+        const isMajor = degGeo % 30 === 0;
+        const isMid = degGeo % 15 === 0;
+        const r1 = 474, r2 = isMajor ? 448 : (isMid ? 456 : 464);
+        g.beginPath();
+        g.moveTo(cx + sx * r1, cy + sy * r1);
+        g.lineTo(cx + sx * r2, cy + sy * r2);
+        g.strokeStyle = isMajor ? '#fde68a' : 'rgba(226, 232, 240, 0.55)';
+        g.lineWidth = isMajor ? 2.6 : 1.2;
+        g.stroke();
+      }
+
+      const labels = [
+        { deg: 0,   text: 'BẮC 0°',            col: '#38bdf8', szF: 24 },
+        { deg: 45,  text: 'ĐB 45°',            col: '#cbd5e1', szF: 18 },
+        { deg: 90,  text: 'ĐÔNG 90°',          col: '#fde68a', szF: 21 },
+        { deg: 98,  text: '⬆ HƯỚNG CỔNG 98°ĐN', col: '#fbbf24', szF: 23 },
+        { deg: 135, text: 'ĐN 135°',           col: '#cbd5e1', szF: 18 },
+        { deg: 180, text: 'NAM 180°',          col: '#f87171', szF: 24 },
+        { deg: 225, text: 'TN 225°',           col: '#cbd5e1', szF: 18 },
+        { deg: 270, text: 'TÂY 270°',          col: '#fde68a', szF: 21 },
+        { deg: 278, text: '⬇ TỌA LĂNG 278°TB',  col: '#34d399', szF: 22 },
+        { deg: 315, text: 'TB 315°',           col: '#cbd5e1', szF: 18 }
+      ];
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      labels.forEach(lb => {
+        if (lb.deg === 90 || lb.deg === 270) return; // Tránh đè sát nhãn 98° & 278°
+        const modelDeg = (lb.deg - SOLAR_GEO.gateAzimuth + 360) % 360;
+        const radA = (modelDeg * Math.PI) / 180;
+        const rTxt = lb.deg === 98 || lb.deg === 278 ? 406 : 412;
+        const lx = cx - Math.sin(radA) * rTxt;
+        const ly = cy + Math.cos(radA) * rTxt;
+        g.save();
+        g.translate(lx, ly);
+        let rot = -radA;
+        if (Math.cos(rot) < -0.1) rot += Math.PI;
+        g.rotate(rot);
+        g.font = `800 ${lb.szF}px "Segoe UI", sans-serif`;
+        g.fillStyle = lb.col;
+        g.fillText(lb.text, 0, 0);
+        g.restore();
+      });
+
+      const compTex = new THREE.CanvasTexture(cv);
+      compTex.encoding = THREE.sRGBEncoding;
+      compTex.anisotropy = MAX_ANISO;
+      const compRing = new THREE.Mesh(
+        new THREE.PlaneGeometry(16.8, 16.8),
+        new THREE.MeshBasicMaterial({ map: compTex, transparent: true, depthWrite: false, side: THREE.DoubleSide })
+      );
+      compRing.rotation.x = -Math.PI / 2;
+      compRing.position.set(0, -0.145, 0);
+      sciCompassGroup.add(compRing);
+
+      // Cung quỹ đạo Mặt Trời trong ngày (từ Bình minh -> Chính ngọ -> Hoàng hôn) ở bán kính 9.2m
+      const arcGeo = new THREE.BufferGeometry();
+      sciSolarArcLine = new THREE.Line(
+        arcGeo,
+        new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.90 })
+      );
+      sciCompassGroup.add(sciSolarArcLine);
+
+      sciSunArcMarker = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 16, 12),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      );
+      sciCompassGroup.add(sciSunArcMarker);
+      scene.add(sciCompassGroup);
+    }
+
+    function updateScientificCompassArc(date, solar) {
+      if (!sciCompassGroup || !sciCompassGroup.visible) return;
+      const dayKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+      const rArc = 9.2;
+      if (dayKey !== lastArcDayKey) {
+        lastArcDayKey = dayKey;
+        const pts = [];
+        const startM = Math.max(0, Math.floor(solar.sunriseMin));
+        const endM = Math.min(1439, Math.ceil(solar.sunsetMin));
+        for (let m = startM; m <= endM; m += 12) {
+          const dSample = new Date(date.getFullYear(), date.getMonth(), date.getDate(), Math.floor(m / 60), m % 60, 0);
+          const s = calculateRealSolarPosition(dSample);
+          if (s.elevation >= 0) {
+            const rAz = (s.azimuthModel * Math.PI) / 180;
+            const rEl = (s.elevation * Math.PI) / 180;
+            pts.push(new THREE.Vector3(-Math.cos(rEl) * Math.sin(rAz) * rArc, Math.sin(rEl) * rArc, Math.cos(rEl) * Math.cos(rAz) * rArc));
+          }
+        }
+        sciSolarArcLine.geometry.dispose();
+        sciSolarArcLine.geometry = new THREE.BufferGeometry().setFromPoints(pts);
+      }
+      if (solar.isDay) {
+        sciSunArcMarker.visible = true;
+        const rAz = (solar.azimuthModel * Math.PI) / 180;
+        const rEl = (solar.elevation * Math.PI) / 180;
+        sciSunArcMarker.position.set(-Math.cos(rEl) * Math.sin(rAz) * rArc, Math.sin(rEl) * rArc, Math.cos(rEl) * Math.cos(rAz) * rArc);
+      } else {
+        sciSunArcMarker.visible = false;
+      }
+    }
+
+    function buildScientificShadowVector3D() {
+      if (sciShadowGroup) return;
+      sciShadowGroup = new THREE.Group();
+      sciShadowGroup.visible = false;
+
+      sciIncidentLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+        new THREE.LineBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.85 })
+      );
+      sciShadowVectorLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+        new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.95 })
+      );
+      sciShadowEndMarker = new THREE.Mesh(
+        new THREE.RingGeometry(0.09, 0.15, 24),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, depthWrite: false, transparent: true, opacity: 0.92 })
+      );
+      sciShadowEndMarker.rotation.x = -Math.PI / 2;
+      sciShadowGroup.add(sciIncidentLine, sciShadowVectorLine, sciShadowEndMarker);
+      scene.add(sciShadowGroup);
+    }
+
+    function updateScientificShadowVector(solar, dirX, dirY, dirZ) {
+      if (!sciShadowGroup) return;
+      const chk = document.getElementById('chkShadowVector');
+      const wantVisible = chk && chk.checked && solar.isDay && solar.elevation > 1.0;
+      sciShadowGroup.visible = !!wantVisible;
+      if (!wantVisible) return;
+
+      // Đỉnh Đại Lăng Thờ (cao H = 3.35m tại x = 0, z = -5.05m)
+      const apex = new THREE.Vector3(0, 3.35, -5.05);
+      const base = new THREE.Vector3(0, 0.015, -5.05);
+      const sunSource = apex.clone().add(new THREE.Vector3(dirX, dirY, dirZ).multiplyScalar(7.5));
+      const horizLen = Math.hypot(dirX, dirZ) || 1e-4;
+      const shLen = Math.min(22.0, 3.35 * solar.shadowRatio);
+      const shDirX = -dirX / horizLen;
+      const shDirZ = -dirZ / horizLen;
+      const shadowTip = new THREE.Vector3(base.x + shDirX * shLen, 0.015, base.z + shDirZ * shLen);
+
+      sciIncidentLine.geometry.setFromPoints([sunSource, apex]);
+      sciShadowVectorLine.geometry.setFromPoints([base, shadowTip]);
+      sciShadowEndMarker.position.copy(shadowTip);
+    }
 
     function applySolarAtDate(date) {
+      lastSimDate = date;
       const solar = calculateRealSolarPosition(date);
+      lastSolarData = solar;
       const rOrb = 158;
       const rLight = 30;
       const hh = String(date.getHours()).padStart(2, '0');
@@ -889,8 +1506,9 @@
       let lanternGlow = 0;
 
       if (el >= 0.2) {
-        // BAN NGÀY: nội suy liên tục ánh sáng & bầu trời theo cao độ Mặt Trời (0.2° -> 70°)
+        // BAN NGÀY: Cường độ bức xạ chuẩn Kasten–Young & màu quang phổ theo cao độ Mặt Trời
         sunLight.castShadow = true;
+        const beamNorm = Math.min(1, solar.beamTransmittance / 0.72);
         if (el < 16) {
           const t = (el - 0.2) / 15.8;
           sunOrbMat.color.copy(lerpColorHex(0xff8c42, 0xfff3b8, t));
@@ -898,7 +1516,7 @@
           sunHaloMat.opacity = 0.96 - t * 0.12;
           sunHalo.scale.setScalar(34 - t * 6);
           sunLight.color.copy(lerpColorHex(0xff8e47, 0xfff3d4, t));
-          sunLight.intensity = 0.92 + t * 0.72;
+          sunLight.intensity = 0.86 + beamNorm * 0.88;
           hemiLight.color.copy(lerpColorHex(0xf4b692, 0xdbeafe, t));
           hemiLight.groundColor.copy(lerpColorHex(0x4b443c, 0x62685b, t));
           hemiLight.intensity = 0.44 + t * 0.18;
@@ -907,9 +1525,9 @@
           skyUniforms.uHorizonColor.value.copy(lerpColorHex(0xf2a66d, 0xd6e6f2, t));
           skyUniforms.uSunGlowColor.value.copy(lerpColorHex(0xff9b54, 0xffe8b0, t));
           scene.fog.color.copy(lerpColorHex(0xd4a483, 0xc9d8e4, t));
-          scene.fog.density = 0.0046 - t * 0.0008;
+          scene.fog.density = 0.0045 - t * 0.0008;
           scene.environment = t < 0.5 ? sunsetEnvTex : dayEnvTex;
-          renderer.toneMappingExposure = 0.96 - t * 0.03;
+          renderer.toneMappingExposure = 0.97 - t * 0.02;
           lanternGlow = Math.max(0, 1 - t * 2.2) * 0.45;
         } else {
           const t = Math.min(1, (el - 16) / 42);
@@ -918,7 +1536,7 @@
           sunHaloMat.opacity = 0.84 - t * 0.10;
           sunHalo.scale.setScalar(28 - t * 4);
           sunLight.color.copy(lerpColorHex(0xfff4d8, 0xfffdf5, t));
-          sunLight.intensity = 1.64 + t * 0.26;
+          sunLight.intensity = 1.48 + beamNorm * 0.44;
           hemiLight.color.copy(lerpColorHex(0xdbeafe, 0xe8f3fc, t));
           hemiLight.groundColor.setHex(0x646b5c);
           hemiLight.intensity = 0.62 + t * 0.10;
@@ -927,7 +1545,7 @@
           skyUniforms.uHorizonColor.value.copy(lerpColorHex(0xd6e6f2, 0xdfedf6, t));
           skyUniforms.uSunGlowColor.value.copy(lerpColorHex(0xffe8b0, 0xfff6dc, t));
           scene.fog.color.copy(lerpColorHex(0xc9d8e4, 0xd1e2ee, t));
-          scene.fog.density = 0.0038 - t * 0.0005;
+          scene.fog.density = 0.0037 - t * 0.0005;
           scene.environment = dayEnvTex;
           renderer.toneMappingExposure = 1.01;
         }
@@ -988,6 +1606,11 @@
       lanternGlowMats.forEach(m => { m.emissiveIntensity = lanternGlow * 2.6; m.opacity = lanternGlow > 0.05 ? 0.90 : 0.0; });
       lanternNightLights.forEach(l => { l.intensity = lanternGlow * 1.45; });
 
+      // Cập nhật các lớp đo đạc khoa học 3D (nếu đang bật)
+      updateScientificCompassArc(date, solar);
+      updateScientificShadowVector(solar, dirX, dirY, dirZ);
+
+      // Cập nhật Thanh Mặt Trời & Bảng Địa Vật Lý Thực Địa
       const badgeEl = document.getElementById('solarTimeBadge');
       const sliderEl = document.getElementById('solarSlider');
       const metaEl = document.getElementById('solarMetaText');
@@ -995,9 +1618,52 @@
       if (sliderEl) sliderEl.value = date.getHours() * 60 + date.getMinutes();
       if (metaEl) {
         metaEl.textContent = solar.isDay
-          ? `${solar.periodLabel} • ${solar.solarTerm.icon} ${solar.solarTerm.name} • Hướng ${Math.round(solar.azimuthGeo)}° • Cao ${Math.round(solar.elevation)}° • Bóng ${solar.shadowRatio.toFixed(2)}×h`
+          ? `${solar.periodLabel} • ${solar.solarTerm.icon} ${solar.solarTerm.name} • Hướng ${Math.round(solar.azimuthGeo)}° (${compassSectorVN(solar.azimuthGeo)}) • Cao ${solar.elevation.toFixed(1)}°`
           : `${solar.periodLabel} (Không đổ bóng) • ${solar.solarTerm.icon} ${solar.solarTerm.name} • Yên Hòa`;
       }
+
+      const dateInputEl = document.getElementById('solarDateInput');
+      if (dateInputEl) {
+        const yStr = date.getFullYear();
+        const mStr = String(date.getMonth() + 1).padStart(2, '0');
+        const dStr = String(date.getDate()).padStart(2, '0');
+        const iso = `${yStr}-${mStr}-${dStr}`;
+        if (dateInputEl.value !== iso) dateInputEl.value = iso;
+      }
+
+      const elGeoAz = document.getElementById('valGeoAz');
+      const elSolarEl = document.getElementById('valSolarEl');
+      const elTerm = document.getElementById('valSolarTerm');
+      const elAM = document.getElementById('valAirMass');
+      const elRiseNoon = document.getElementById('valRiseNoon');
+      const elSunset = document.getElementById('valSunsetMode');
+      if (elGeoAz) elGeoAz.textContent = `${solar.azimuthGeo.toFixed(1)}° (${compassSectorVN(solar.azimuthGeo)})`;
+      if (elSolarEl) elSolarEl.textContent = `${solar.elevation.toFixed(1)}°`;
+      if (elTerm) elTerm.textContent = `${solar.solarTerm.icon} ${solar.solarTerm.name} (${solar.declination >= 0 ? '+' : ''}${solar.declination.toFixed(1)}°)`;
+      if (elAM) elAM.textContent = solar.isDay ? `AM ${solar.airMass.toFixed(2)} • ${solar.colorTempK}K` : `Đêm • ${solar.colorTempK}K`;
+      if (elRiseNoon) elRiseNoon.textContent = `${formatClockMinutes(solar.sunriseMin)} / ${formatClockMinutes(solar.solarNoonMin)}`;
+      if (elSunset) elSunset.textContent = `${formatClockMinutes(solar.sunsetMin)} • ${solar.periodLabel}`;
+
+      const elShSum = document.getElementById('valShadowSummary');
+      const shLang = document.getElementById('shLangTho');
+      const shGate = document.getElementById('shGate');
+      const shCuon = document.getElementById('shCuonThu');
+      const shTomb = document.getElementById('shTombs');
+      if (solar.isDay && solar.elevation > 0.5) {
+        const shBearing = (solar.azimuthGeo + 180) % 360;
+        if (elShSum) elShSum.textContent = `Hướng bóng ${Math.round(shBearing)}° (${compassSectorVN(shBearing)}) • ${solar.shadowRatio.toFixed(2)}×H`;
+        if (shLang) shLang.textContent = `${(3.35 * solar.shadowRatio).toFixed(2)} m`;
+        if (shGate) shGate.textContent = `${(2.57 * solar.shadowRatio).toFixed(2)} m`;
+        if (shCuon) shCuon.textContent = `${(1.36 * solar.shadowRatio).toFixed(2)} m`;
+        if (shTomb) shTomb.textContent = `${(1.25 * solar.shadowRatio).toFixed(2)} m`;
+      } else {
+        if (elShSum) elShSum.textContent = '🌙 Ban đêm: Không đổ bóng';
+        if (shLang) shLang.textContent = '0.00 m (Tắt bóng)';
+        if (shGate) shGate.textContent = '0.00 m (Tắt bóng)';
+        if (shCuon) shCuon.textContent = '0.00 m (Tắt bóng)';
+        if (shTomb) shTomb.textContent = '0.00 m (Tắt bóng)';
+      }
+
       renderer.shadowMap.needsUpdate = true;
       markDirty(4);
     }
@@ -1837,16 +2503,42 @@
           drawDetailedLotus(tCtx, w / 2, h * 0.68, u / 215, fg, hi, darkLine, true);
 
         } else if (kind === 'pillar_panel') {
-          // Mặt cột vuông trung gian 8 khuông tường rào (#03, #06, #19, #42)
+          // Mặt cột lồng đèn vuông 8 khuông rào & cột phụ Khám thờ (#03, #06, #34): Khung lồng đèn đầu Như Ý trên-dưới + Bông sen tròn 8 cánh chính giữa
           drawPanelBorder(tCtx, pad * 0.7, frameCol, hi);
-          drawKeyFretCorners(tCtx, pad * 1.15, w * 0.22, fg, w * 0.032);
-          // Dây triện khung giữa + hoa lá tây dọc thân cột (#06, #42)
-          tCtx.strokeStyle = fg; tCtx.lineWidth = w * 0.055;
-          tCtx.strokeRect(w * 0.24, h * 0.20, w * 0.52, h * 0.60);
-          tCtx.strokeStyle = hi; tCtx.lineWidth = 2.0;
-          tCtx.strokeRect(w * 0.28, h * 0.23, w * 0.44, h * 0.54);
+          drawKeyFretCorners(tCtx, pad * 1.12, w * 0.22, fg, w * 0.030);
+          const cx = w * 0.50;
+          [0.24, 0.76].forEach((cyFrac, idx) => {
+            const dir = idx === 0 ? 1 : -1;
+            const py = h * cyFrac;
+            tCtx.beginPath();
+            tCtx.moveTo(w * 0.24, py + dir * h * 0.14);
+            tCtx.lineTo(w * 0.24, py - dir * h * 0.06);
+            tCtx.quadraticCurveTo(w * 0.34, py - dir * h * 0.13, cx, py - dir * h * 0.10);
+            tCtx.quadraticCurveTo(w * 0.66, py - dir * h * 0.13, w * 0.76, py - dir * h * 0.06);
+            tCtx.lineTo(w * 0.76, py + dir * h * 0.14);
+            tCtx.closePath();
+            tCtx.strokeStyle = fg; tCtx.lineWidth = w * 0.055; tCtx.stroke();
+            tCtx.strokeStyle = hi; tCtx.lineWidth = 2.0; tCtx.stroke();
+            // Mây như ý nhỏ hai đầu khung lồng đèn (#34)
+            tCtx.beginPath();
+            tCtx.arc(cx, py - dir * h * 0.04, w * 0.09, 0, Math.PI * 2);
+            tCtx.strokeStyle = hi; tCtx.lineWidth = 2.0; tCtx.stroke();
+          });
+          // Bông hoa sen 8 cánh tròn nổi ở chính giữa thân cột (#34)
+          for (let p = 0; p < 8; p++) {
+            tCtx.save();
+            tCtx.translate(cx, h * 0.50);
+            tCtx.rotate((p * Math.PI) / 4);
+            tCtx.beginPath();
+            tCtx.moveTo(0, -w * 0.04);
+            tCtx.quadraticCurveTo(-w * 0.095, -w * 0.16, 0, -w * 0.24);
+            tCtx.quadraticCurveTo(w * 0.095, -w * 0.16, 0, -w * 0.04);
+            tCtx.fillStyle = fg; tCtx.fill();
+            tCtx.strokeStyle = hi; tCtx.lineWidth = 1.9; tCtx.stroke();
+            tCtx.restore();
+          }
           tCtx.beginPath();
-          tCtx.arc(w * 0.50, h * 0.50, w * 0.14, 0, Math.PI * 2);
+          tCtx.arc(cx, h * 0.50, w * 0.075, 0, Math.PI * 2);
           tCtx.fillStyle = fg; tCtx.fill();
           tCtx.strokeStyle = hi; tCtx.lineWidth = 2.2; tCtx.stroke();
 
@@ -1945,44 +2637,84 @@
           }
 
         } else if (kind === 'ho_phu') {
+          // Bệ Mặt Hổ Phù uy nghi chuẩn ảnh cận cảnh #34: Bờm lửa + cặp mày xoắn gồ + mắt lồi + mũi sư tử + hàm răng nanh ngậm mây chữ Thọ + 2 chân vuốt vờn mây
           drawPanelBorder(tCtx, pad, frameCol, hi);
-          const cx = w / 2, cy = h * 0.48;
-          drawKeyFretCorners(tCtx, pad * 1.2, u * 0.12, fg, u * 0.015);
-          // Mặt Hổ Phù trung tâm + bờm lửa tỏa tròn
-          for (let r = -5; r <= 5; r++) {
+          const cx = w / 2, cy = h * 0.49;
+          drawKeyFretCorners(tCtx, pad * 1.15, u * 0.12, fg, u * 0.015);
+          // Bờm lửa & sừng mây tỏa phía trên trán (#34)
+          for (let r = -6; r <= 6; r++) {
             tCtx.save();
-            tCtx.translate(cx, cy - h * 0.06);
-            tCtx.rotate(r * 0.24);
+            tCtx.translate(cx, cy - h * 0.05);
+            tCtx.rotate(r * 0.21);
             tCtx.beginPath();
-            tCtx.moveTo(-14, -h * 0.15);
-            tCtx.quadraticCurveTo(0, -h * 0.42, 14, -h * 0.15);
+            tCtx.moveTo(-12, -h * 0.14);
+            tCtx.bezierCurveTo(-16, -h * 0.29, 4, -h * 0.44, 0, -h * 0.46 + Math.abs(r) * 6);
+            tCtx.bezierCurveTo(14, -h * 0.30, 12, -h * 0.20, 11, -h * 0.14);
             tCtx.fillStyle = fg; tCtx.fill();
-            tCtx.strokeStyle = hi; tCtx.lineWidth = 2.5; tCtx.stroke();
+            tCtx.strokeStyle = hi; tCtx.lineWidth = 2.2; tCtx.stroke();
             tCtx.restore();
           }
+          // Khối mặt Hổ Phù gồ cao
           tCtx.fillStyle = fg;
           tCtx.beginPath();
-          tCtx.ellipse(cx, cy, u * 0.24, u * 0.22, 0, 0, Math.PI * 2);
+          tCtx.ellipse(cx, cy, u * 0.28, u * 0.23, 0, 0, Math.PI * 2);
           tCtx.fill();
-          tCtx.strokeStyle = hi; tCtx.lineWidth = 4; tCtx.stroke();
-          // Mắt & mũi Hổ Phù
-          tCtx.fillStyle = hi;
-          tCtx.beginPath();
-          tCtx.arc(cx - u * 0.09, cy - u * 0.04, u * 0.045, 0, Math.PI * 2);
-          tCtx.arc(cx + u * 0.09, cy - u * 0.04, u * 0.045, 0, Math.PI * 2);
-          tCtx.fill();
-          // Thân râu rồng uốn 2 bên
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 3.8; tCtx.stroke();
+
+          // Cặp mày xoắn ốc gồ + mắt tròn lồi sắc + sống mũi nở 2 cánh mũi + nanh nhọn (#34)
           [-1, 1].forEach(dir => {
-            tCtx.strokeStyle = fg;
-            tCtx.lineWidth = u * 0.055;
+            tCtx.beginPath();
+            tCtx.moveTo(cx + dir * u * 0.03, cy - u * 0.07);
+            tCtx.bezierCurveTo(cx + dir * u * 0.12, cy - u * 0.18, cx + dir * u * 0.25, cy - u * 0.14, cx + dir * u * 0.22, cy - u * 0.04);
+            tCtx.lineWidth = u * 0.042; tCtx.strokeStyle = fg; tCtx.stroke();
+            tCtx.lineWidth = 2.6; tCtx.strokeStyle = hi; tCtx.stroke();
+
+            tCtx.beginPath();
+            tCtx.arc(cx + dir * u * 0.115, cy - u * 0.035, u * 0.048, 0, Math.PI * 2);
+            tCtx.fillStyle = hi; tCtx.fill();
+            tCtx.beginPath();
+            tCtx.arc(cx + dir * u * 0.115, cy - u * 0.035, u * 0.020, 0, Math.PI * 2);
+            tCtx.fillStyle = darkLine; tCtx.fill();
+
+            // Nanh Hổ Phù chìa hai bên mép hàm trên
+            tCtx.beginPath();
+            tCtx.moveTo(cx + dir * u * 0.11, cy + u * 0.09);
+            tCtx.quadraticCurveTo(cx + dir * u * 0.15, cy + u * 0.18, cx + dir * u * 0.09, cy + u * 0.19);
+            tCtx.quadraticCurveTo(cx + dir * u * 0.07, cy + u * 0.13, cx + dir * u * 0.07, cy + u * 0.09);
+            tCtx.fillStyle = hi; tCtx.fill();
+
+            // Dải mây rồng & chân 4 móng vuốt vươn đối xứng 2 bên (#34)
             for (let k = 0; k < 3; k++) {
               tCtx.beginPath();
-              tCtx.moveTo(cx + dir * u * 0.22, cy + (k - 1) * h * 0.14);
-              tCtx.bezierCurveTo(cx + dir * w * 0.25, cy - h * 0.22 + k * h * 0.18, cx + dir * w * 0.34, cy + h * 0.22, cx + dir * w * 0.44, cy + (k - 1) * h * 0.16);
-              tCtx.stroke();
-              tCtx.lineWidth = 2.5; tCtx.strokeStyle = hi; tCtx.stroke();
-              tCtx.lineWidth = u * 0.055; tCtx.strokeStyle = fg;
+              tCtx.moveTo(cx + dir * u * 0.24, cy + (k - 1) * h * 0.13);
+              tCtx.bezierCurveTo(cx + dir * w * 0.25, cy - h * 0.24 + k * h * 0.18, cx + dir * w * 0.34, cy + h * 0.24, cx + dir * w * 0.43, cy + (k - 1) * h * 0.15);
+              tCtx.lineWidth = u * 0.052; tCtx.strokeStyle = fg; tCtx.stroke();
+              tCtx.lineWidth = 2.4; tCtx.strokeStyle = hi; tCtx.stroke();
             }
+            drawCloudCluster(tCtx, cx + dir * w * 0.34, cy - h * 0.20, u / 460, fg, hi);
+            drawCloudCluster(tCtx, cx + dir * w * 0.36, cy + h * 0.22, u / 460, fg, hi);
+          });
+          // Sống mũi sư tử ở tâm
+          tCtx.beginPath();
+          tCtx.ellipse(cx, cy + u * 0.035, u * 0.078, u * 0.048, 0, 0, Math.PI * 2);
+          tCtx.fillStyle = fg; tCtx.fill();
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 3.0; tCtx.stroke();
+
+        } else if (kind === 'ho_phu_arch') {
+          // Diềm cửa vòm 3 cung Khám thờ chuẩn ảnh #32: Dơi Phúc / Hổ Phù nhỏ ở đỉnh vòm + 2 dải mây rồng uốn xuống 2 góc vòm
+          const cx = w / 2, cy = h * 0.42;
+          tCtx.beginPath();
+          tCtx.arc(cx, cy, h * 0.24, 0, Math.PI * 2);
+          tCtx.fillStyle = fg; tCtx.fill();
+          tCtx.strokeStyle = hi; tCtx.lineWidth = 3.0; tCtx.stroke();
+          [-1, 1].forEach(dir => {
+            tCtx.beginPath();
+            tCtx.moveTo(cx + dir * h * 0.22, cy);
+            tCtx.bezierCurveTo(cx + dir * w * 0.18, h * 0.14, cx + dir * w * 0.30, h * 0.76, cx + dir * w * 0.45, h * 0.62);
+            tCtx.lineWidth = h * 0.16; tCtx.strokeStyle = fg; tCtx.stroke();
+            tCtx.lineWidth = 2.6; tCtx.strokeStyle = hi; tCtx.stroke();
+            drawCloudCluster(tCtx, cx + dir * w * 0.22, h * 0.46, h / 195, fg, hi);
+            drawCloudCluster(tCtx, cx + dir * w * 0.38, h * 0.56, h / 210, fg, hi);
           });
 
         } else if (kind === 'flower_rosette') {
@@ -2376,22 +3108,44 @@
           drawDetailedLotus(tCtx, cx - w * 0.04, h * 0.25, w / 300, fg, hi, darkLine, false);
 
         } else if (kind === 'ancient_coins') {
-          // 5 Đồng tiền cổ lớn chồng gối mép nhau dọc trụ chính cổng (#13, #15)
+          // Chuỗi 6 đồng Kim Tiền cổ xếp chồng liên hoàn dọc trụ chính cổng chuẩn ảnh cận cảnh #13 (đồng thứ 4 ở tâm nằm nổi trên cả trên & dưới, lỗ vuông bọc gờ thoi 4 cạnh)
           drawPanelBorder(tCtx, pad * 0.7, frameCol, hi);
-          drawKeyFretCorners(tCtx, pad * 1.1, w * 0.24, fg, w * 0.035);
+          drawKeyFretCorners(tCtx, pad * 1.08, w * 0.24, fg, w * 0.034);
           const cx = w / 2;
-          [0.21, 0.355, 0.50, 0.645, 0.79].forEach(py => {
+          // Thứ tự vẽ lớp đè chuẩn ảnh #13: [6, 5, 2, 3, 1, 4] để đồng số 1 và đồng số 4 nổi nguyên vành tròn trên cùng
+          const coinY = [0.165, 0.298, 0.431, 0.564, 0.697, 0.830];
+          [5, 4, 1, 2, 0, 3].forEach(cIdx => {
+            const cy = h * coinY[cIdx];
+            const rOuter = w * 0.345;
+            // Đổ viền rãnh tách lớp giữa các đồng tiền xếp chồng
             tCtx.beginPath();
-            tCtx.arc(cx, h * py, w * 0.36, 0, Math.PI * 2);
+            tCtx.arc(cx, cy, rOuter + 3, 0, Math.PI * 2);
+            tCtx.fillStyle = darkLine; tCtx.fill();
+
+            tCtx.beginPath();
+            tCtx.arc(cx, cy, rOuter, 0, Math.PI * 2);
             tCtx.fillStyle = fg; tCtx.fill();
-            tCtx.lineWidth = w * 0.055; tCtx.strokeStyle = frameCol; tCtx.stroke();
+            tCtx.lineWidth = w * 0.048; tCtx.strokeStyle = frameCol; tCtx.stroke();
+
             tCtx.beginPath();
-            tCtx.arc(cx, h * py, w * 0.27, 0, Math.PI * 2);
-            tCtx.lineWidth = 2.8; tCtx.strokeStyle = hi; tCtx.stroke();
-            tCtx.strokeStyle = darkLine; tCtx.lineWidth = w * 0.045;
-            tCtx.strokeRect(cx - w * 0.095, h * py - w * 0.095, w * 0.19, w * 0.19);
+            tCtx.arc(cx, cy, rOuter * 0.80, 0, Math.PI * 2);
+            tCtx.lineWidth = 2.6; tCtx.strokeStyle = hi; tCtx.stroke();
+
+            // Gờ thoi chéo 4 cánh bao quanh lỗ vuông đồng tiền cổ (#13)
+            const dR = w * 0.185;
+            tCtx.beginPath();
+            tCtx.moveTo(cx, cy - dR);
+            tCtx.lineTo(cx + dR, cy);
+            tCtx.lineTo(cx, cy + dR);
+            tCtx.lineTo(cx - dR, cy);
+            tCtx.closePath();
+            tCtx.strokeStyle = hi; tCtx.lineWidth = 2.4; tCtx.stroke();
+
+            const sq = w * 0.088;
+            tCtx.fillStyle = darkLine;
+            tCtx.fillRect(cx - sq, cy - sq, sq * 2, sq * 2);
             tCtx.strokeStyle = hi; tCtx.lineWidth = 2.4;
-            tCtx.strokeRect(cx - w * 0.12, h * py - w * 0.12, w * 0.24, w * 0.24);
+            tCtx.strokeRect(cx - sq, cy - sq, sq * 2, sq * 2);
           });
 
         } else if (kind === 'tai_ngai') {
@@ -2410,14 +3164,25 @@
         } else if (kind === 'cuon_thu_front' || kind === 'cuon_thu_back') {
           // Cuốn thư đá (1480×1080 khớp 1:1 ShapeGeometry mép trên giật cấp 3 múi mây & mặt sau Long Vân #14, #46, #93)
           const isBack = kind === 'cuon_thu_back';
-          // Diềm chữ Công dưới chân
+          // Dải đế sập chạm Triện Móc Câu & Hoa Lá Tây đối xứng chuẩn ảnh #14 dưới chân Cuốn thư
           tCtx.strokeStyle = frameCol;
           tCtx.lineWidth = 10;
-          tCtx.strokeRect(w * 0.08, h * 0.905, w * 0.84, h * 0.072);
-          for (let vx = w * 0.10; vx < w * 0.86; vx += w * 0.055) {
-            tCtx.strokeStyle = fg; tCtx.lineWidth = 4.8;
-            tCtx.strokeRect(vx, h * 0.922, w * 0.036, h * 0.038);
-          }
+          tCtx.strokeRect(w * 0.08, h * 0.902, w * 0.84, h * 0.076);
+          [-1, 1].forEach(dir => {
+            for (let m = 0; m < 4; m++) {
+              const bx = w * 0.50 + dir * (w * 0.065 + m * w * 0.092);
+              const by = h * 0.940;
+              tCtx.strokeStyle = fg; tCtx.lineWidth = 5.4;
+              tCtx.beginPath();
+              tCtx.moveTo(bx - dir * 18, by + 15);
+              tCtx.lineTo(bx + dir * 22, by + 15);
+              tCtx.lineTo(bx + dir * 22, by - 15);
+              tCtx.lineTo(bx - dir * 8, by - 15);
+              tCtx.lineTo(bx - dir * 8, by + 2);
+              tCtx.stroke();
+              tCtx.strokeStyle = hi; tCtx.lineWidth = 1.8; tCtx.stroke();
+            }
+          });
 
           // Dải triện chữ Vạn cong ôm gọn dưới vành mây đỉnh 3 bậc (#14, #46)
           for (let k = 0; k <= 18; k++) {
@@ -2477,16 +3242,46 @@
           }
 
           if (!isBack) {
-            drawCornerScrolls(tCtx, w * 0.50, h * 0.48, h * 0.21, h * 0.17, fg, hi);
+            // MẶT TRƯỚC CUỐN THƯ CHUẨN ẢNH #14: Chữ Phúc tròn ở tâm + NGŨ PHÚC LÂM MÔN (Dơi chúa sải cánh khía thùy ở đỉnh 12h + 4 Dơi mây chầu quanh vòng tròn)
+            const drawFiveBlessingBat = (bx, by, rot, scBat) => {
+              tCtx.save();
+              tCtx.translate(bx, by);
+              tCtx.rotate(rot);
+              tCtx.scale(scBat, scBat);
+              [-1, 1].forEach(s => {
+                tCtx.beginPath();
+                tCtx.moveTo(0, -6);
+                tCtx.bezierCurveTo(s * 26, -34, s * 68, -28, s * 86, -4);
+                tCtx.quadraticCurveTo(s * 62, 4, s * 52, 16);
+                tCtx.quadraticCurveTo(s * 32, 6, s * 22, 18);
+                tCtx.quadraticCurveTo(s * 10, 8, 0, 12);
+                tCtx.closePath();
+                tCtx.fillStyle = fg; tCtx.fill();
+                tCtx.lineWidth = 2.4; tCtx.strokeStyle = hi; tCtx.stroke();
+              });
+              tCtx.beginPath();
+              tCtx.ellipse(0, 2, 11, 16, 0, 0, Math.PI * 2);
+              tCtx.fillStyle = fg; tCtx.fill();
+              tCtx.strokeStyle = hi; tCtx.lineWidth = 2.2; tCtx.stroke();
+              tCtx.restore();
+            };
+            // Dơi Phúc chúa ở đỉnh 12h + 4 Dơi mây chầu 4 góc quanh chữ Phúc (#14)
+            drawFiveBlessingBat(w * 0.50, h * 0.278, 0, u / 980);
+            drawFiveBlessingBat(w * 0.345, h * 0.375, -0.72, u / 1220);
+            drawFiveBlessingBat(w * 0.655, h * 0.375, 0.72, u / 1220);
+            drawFiveBlessingBat(w * 0.352, h * 0.595, -2.25, u / 1250);
+            drawFiveBlessingBat(w * 0.648, h * 0.595, 2.25, u / 1250);
+            drawCornerScrolls(tCtx, w * 0.50, h * 0.485, h * 0.20, h * 0.16, fg, hi);
+
             tCtx.beginPath();
-            tCtx.arc(w * 0.50, h * 0.48, h * 0.192, 0, Math.PI * 2);
+            tCtx.arc(w * 0.50, h * 0.485, h * 0.186, 0, Math.PI * 2);
             tCtx.lineWidth = 14; tCtx.strokeStyle = frameCol; tCtx.stroke();
             tCtx.beginPath();
-            tCtx.arc(w * 0.50, h * 0.48, h * 0.172, 0, Math.PI * 2);
+            tCtx.arc(w * 0.50, h * 0.485, h * 0.166, 0, Math.PI * 2);
             tCtx.lineWidth = 3.5; tCtx.strokeStyle = hi; tCtx.stroke();
 
             // Chữ 福 thư pháp Khải thư nét mập chân bút mềm mại chuẩn ảnh #14, #93
-            drawCarvedPhucGlyph(tCtx, w * 0.50, h * 0.485, h * 0.132, fg, hi, darkLine);
+            drawCarvedPhucGlyph(tCtx, w * 0.50, h * 0.490, h * 0.128, fg, hi, darkLine);
           } else {
             // MẶT SAU QUAY VÀO SÂN (#46, #47): Long Vân Cuốn Thủy (Rồng lớn uốn S dày nổi vảy bán nguyệt dọc thân + vây mây lửa + Minh Châu)
             drawCornerScrolls(tCtx, w * 0.50, h * 0.49, h * 0.22, h * 0.18, fg, hi);
@@ -2584,28 +3379,54 @@
               tCtx.strokeStyle = hi; tCtx.lineWidth = 2.0;
               tCtx.strokeRect(-ww / 2 + 4, -wh / 2 - 11, ww - 8, 10);
 
-              // Thân cành Tứ Quý / Bút Kiếm
+              // Nếp cuốn Cúc (cánh trái -X ảnh #14) & Mai cổ thụ (cánh phải +X ảnh #14); ống ngoài chạm rồng mây dọc
               tCtx.strokeStyle = fg;
-              tCtx.lineWidth = 5.5;
+              tCtx.lineWidth = 6.2;
               tCtx.beginPath();
-              tCtx.moveTo(0, wh * 0.36);
-              tCtx.quadraticCurveTo(dir * ww * 0.24, 0, -dir * ww * 0.16, -wh * 0.32);
+              tCtx.moveTo(0, wh * 0.38);
+              tCtx.bezierCurveTo(dir * ww * 0.26, wh * 0.10, -dir * ww * 0.22, -wh * 0.12, dir * ww * 0.10, -wh * 0.32);
               tCtx.stroke();
-              const isMaiSide = isBack ? (dir > 0) : (dir < 0);
-              if (isMaiSide && wingIdx === 0) {
-                [[-0.18, -0.20], [0.16, -0.02], [-0.14, 0.18]].forEach(([fx, fy]) => {
-                  for (let p = 0; p < 5; p++) {
-                    const a = (p / 5) * Math.PI * 2;
+              tCtx.strokeStyle = hi; tCtx.lineWidth = 2.0; tCtx.stroke();
+
+              const isCucPanel = isBack ? (dir > 0) : (dir < 0);
+              if (wingIdx === 0 && isCucPanel) {
+                // Cánh Cúc đại đóa 14 cánh xếp tầng + lá cúc khía trên mỏm đá (#14 bên trái)
+                [[0.0, -0.14, 1.0], [-0.16, 0.08, 0.72]].forEach(([fx, fy, fsc]) => {
+                  const cxF = fx * ww, cyF = fy * wh;
+                  for (let p = 0; p < 12; p++) {
+                    const a = (p / 12) * Math.PI * 2;
+                    tCtx.save();
+                    tCtx.translate(cxF, cyF);
+                    tCtx.rotate(a);
                     tCtx.beginPath();
-                    tCtx.arc(fx * ww + Math.cos(a) * 9, fy * wh + Math.sin(a) * 9, 5, 0, Math.PI * 2);
-                    tCtx.fillStyle = hi; tCtx.fill();
+                    tCtx.ellipse(0, -14 * fsc, 4.5 * fsc, 11 * fsc, 0, 0, Math.PI * 2);
+                    tCtx.fillStyle = fg; tCtx.fill();
+                    tCtx.strokeStyle = hi; tCtx.lineWidth = 1.6; tCtx.stroke();
+                    tCtx.restore();
                   }
+                  tCtx.beginPath();
+                  tCtx.arc(cxF, cyF, 6 * fsc, 0, Math.PI * 2);
+                  tCtx.fillStyle = hi; tCtx.fill();
+                });
+              } else if (wingIdx === 0) {
+                // Cánh Mai cổ thụ 5 cánh tròn nhụy điểm (#14 bên phải)
+                [[-0.14, -0.20, 1.0], [0.15, -0.02, 0.92], [-0.12, 0.16, 0.85]].forEach(([fx, fy, fsc]) => {
+                  const cxF = fx * ww, cyF = fy * wh;
+                  for (let p = 0; p < 5; p++) {
+                    const a = (p / 5) * Math.PI * 2 - Math.PI / 2;
+                    tCtx.beginPath();
+                    tCtx.arc(cxF + Math.cos(a) * 10 * fsc, cyF + Math.sin(a) * 10 * fsc, 6.5 * fsc, 0, Math.PI * 2);
+                    tCtx.fillStyle = fg; tCtx.fill();
+                    tCtx.strokeStyle = hi; tCtx.lineWidth = 1.7; tCtx.stroke();
+                  }
+                  tCtx.beginPath();
+                  tCtx.arc(cxF, cyF, 4 * fsc, 0, Math.PI * 2);
+                  tCtx.fillStyle = hi; tCtx.fill();
                 });
               } else {
-                [[-0.14, -0.20], [0.16, -0.04], [-0.10, 0.16]].forEach(([fx, fy]) => {
-                  tCtx.beginPath();
-                  tCtx.ellipse(fx * ww, fy * wh, ww * 0.28, wh * 0.055, 0, 0, Math.PI * 2);
-                  tCtx.fillStyle = hi; tCtx.fill();
+                // Ống cuốn ngoài cùng chạm dây mây & triện cổ ống cuốn (#14)
+                [-0.24, -0.06, 0.12, 0.28].forEach((fy, idxC) => {
+                  drawCloudCluster(tCtx, (idxC % 2 ? 0.08 : -0.08) * ww, fy * wh, ww / 95, fg, hi);
                 });
               }
               tCtx.restore();
@@ -3388,7 +4209,7 @@
       cloudBase: reliefMat('cloud_scroll_base', 960, 180),
       taiNgai: reliefMat('tai_ngai', 220, 140),
       hoPhu: reliefMat('ho_phu', 960, 440),
-      hoPhuArch: reliefMat('ho_phu', 1000, 180),
+      hoPhuArch: reliefMat('ho_phu_arch', 1000, 180),
       flowerRosette: reliefMat('flower_rosette', 640, 420),
       craneTurtle: craneTurtleLeft,
       craneTurtleRight: flipMaterialX(craneTurtleLeft),
@@ -5185,25 +6006,26 @@
       if (gardenLeafInst.instanceColor) gardenLeafInst.instanceColor.needsUpdate = true;
       env.add(gardenLeafInst);
 
-      // 6. DÃY NÚI ĐÁ VÔI TAI MÈO HÒA BÌNH 5 TẦNG HÙNG VĨ Ở CHÂN TRỜI MINH ĐƯỜNG (+Z, #54264 & #55317)
-      // Sắc núi trầm tự nhiên hòa quyện vào sương mù khí quyển theo giờ (sáng lam xanh, hoàng hôn tím hồng, đêm xanh thẫm)
+      // 6. DÃY NÚI ĐÁ VÔI KARST HÒA BÌNH 5 TẦNG HÙNG VĨ Ở MINH ĐƯỜNG 98° ĐN (CHUẨN ĐỊA HÌNH ẢNH THỰC ĐỊA #45)
       const karstLayers = [
-        { dist: 46,  h: 7.5,  baseCol: [0.10, 0.17, 0.11], peakCol: [0.16, 0.24, 0.19], xOff: -8,  sharp: 1.55 },
-        { dist: 64,  h: 13.8, baseCol: [0.13, 0.20, 0.17], peakCol: [0.22, 0.29, 0.29], xOff: 16,  sharp: 1.75 },
-        { dist: 84,  h: 19.5, baseCol: [0.18, 0.24, 0.25], peakCol: [0.28, 0.35, 0.37], xOff: -22, sharp: 1.85 },
-        { dist: 108, h: 25.0, baseCol: [0.23, 0.29, 0.32], peakCol: [0.34, 0.40, 0.44], xOff: 10,  sharp: 1.65 },
-        { dist: 136, h: 30.0, baseCol: [0.28, 0.34, 0.38], peakCol: [0.39, 0.45, 0.49], xOff: -4,  sharp: 1.45 }
+        { dist: 46,  h: 7.8,  baseCol: [0.11, 0.19, 0.12], peakCol: [0.17, 0.26, 0.20], xOff: -6,  sharp: 1.50, towerX: -14, towerH: 5.5 },
+        { dist: 66,  h: 15.2, baseCol: [0.14, 0.22, 0.18], peakCol: [0.23, 0.31, 0.30], xOff: 14,  sharp: 1.72, towerX: -18, towerH: 11.5 },
+        { dist: 88,  h: 21.0, baseCol: [0.18, 0.25, 0.26], peakCol: [0.29, 0.36, 0.38], xOff: -20, sharp: 1.82, towerX: 24,  towerH: 8.0 },
+        { dist: 112, h: 26.5, baseCol: [0.23, 0.30, 0.33], peakCol: [0.35, 0.41, 0.45], xOff: 10,  sharp: 1.65, towerX: -8,  towerH: 9.5 },
+        { dist: 138, h: 31.0, baseCol: [0.28, 0.34, 0.39], peakCol: [0.40, 0.46, 0.50], xOff: -4,  sharp: 1.45, towerX: 32,  towerH: 7.0 }
       ];
       karstLayers.forEach((layer, lIdx) => {
         const kPos = [], kCol = [], kIdx = [];
-        const kSeg = 128, kW = 240;
+        const kSeg = 144, kW = 246;
         for (let ix = 0; ix <= kSeg; ix++) {
           const x = (ix / kSeg - 0.5) * kW + layer.xOff;
           const w1 = Math.sin(ix * 0.14 + lIdx * 1.9);
           const w2 = Math.cos(ix * 0.31 - lIdx * 1.3) * 0.58;
           const w3 = Math.sin(ix * 0.67 + lIdx * 0.7) * 0.28;
           const ridge = Math.max(0, (w1 + w2 + w3 + 1.45) / 3.31);
-          const peak = (0.16 + 0.84 * Math.pow(ridge, layer.sharp)) * layer.h;
+          // Đỉnh núi đá vôi vòm dốc đứng đặc trưng Yên Thủy - Hòa Bình (ảnh #45)
+          const karstTower = Math.exp(-Math.pow((x - layer.towerX) / 10.5, 2)) * layer.towerH;
+          const peak = (0.16 + 0.84 * Math.pow(ridge, layer.sharp)) * layer.h + karstTower;
           const zJitter = Math.sin(ix * 0.23 + lIdx) * 3.2;
 
           kPos.push(x, -0.8, layer.dist);
@@ -5339,10 +6161,11 @@
 
     const CAM_PRESETS = {
       overview:  { pos: [5.8, 4.3, 9.4],     tgt: [0, 0.95, -0.45] },
-      gate:      { pos: [0.0, 1.85, 10.6],   tgt: [0, 1.25, 3.8] },
-      sanctuary: { pos: [0.55, 2.05, 0.95],  tgt: [0, 1.65, -4.8] },
-      tombs:     { pos: [-2.20, 1.65, -0.25], tgt: [0, 0.72, -3.0] },
-      small:     { pos: [-1.75, 1.35, 5.20], tgt: [-3.08, 0.45, 4.55] },
+      gate:      { pos: [0.0, 1.80, 9.8],    tgt: [0, 1.20, 4.4] },
+      scroll:    { pos: [0.0, 1.08, 6.25],   tgt: [0, 0.78, 4.45] },
+      sanctuary: { pos: [0.50, 2.00, 0.85],  tgt: [0, 1.62, -4.85] },
+      tombs:     { pos: [-2.10, 1.62, -0.25], tgt: [0, 0.72, -3.0] },
+      small:     { pos: [-1.75, 1.32, 5.20], tgt: [-3.08, 0.45, 4.55] },
       fence:     { pos: [6.8, 2.2, 2.8],     tgt: [3.4, 0.65, -0.6] },
       rear:      { pos: [-4.4, 3.1, -8.9],   tgt: [0.2, 1.05, 0.5] },
       top:       { pos: [0.0, 17.8, 0.9],    tgt: [0, 0.0, 0.0] }
@@ -5384,19 +6207,20 @@
       TWEEN.removeAll();
       const sPos = { x: camera.position.x, y: camera.position.y, z: camera.position.z };
       const sTgt = { x: controls.target.x, y: controls.target.y, z: controls.target.z };
-      new TWEEN.Tween(sPos).to({ x: p.pos[0], y: p.pos[1], z: p.pos[2] }, 850).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => { camera.position.set(sPos.x, sPos.y, sPos.z); markDirty(4); }).start();
-      new TWEEN.Tween(sTgt).to({ x: p.tgt[0], y: p.tgt[1], z: p.tgt[2] }, 850).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => { controls.target.set(sTgt.x, sTgt.y, sTgt.z); markDirty(4); }).start();
+      new TWEEN.Tween(sPos).to({ x: p.pos[0], y: p.pos[1], z: p.pos[2] }, 820).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => { camera.position.set(sPos.x, sPos.y, sPos.z); markDirty(4); }).start();
+      new TWEEN.Tween(sTgt).to({ x: p.tgt[0], y: p.tgt[1], z: p.tgt[2] }, 820).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => { controls.target.set(sTgt.x, sTgt.y, sTgt.z); markDirty(4); }).start();
       markDirty(12);
     }
 
+    function activateCamPresetBtn(key) {
+      isTour = false;
+      btnTour.classList.remove('active');
+      document.querySelectorAll('.cam-btn[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === key));
+      flyToPreset(key);
+    }
+
     document.querySelectorAll('.cam-btn[data-cam]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        isTour = false;
-        btnTour.classList.remove('active');
-        document.querySelectorAll('.cam-btn[data-cam]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        flyToPreset(btn.dataset.cam);
-      });
+      btn.addEventListener('click', () => activateCamPresetBtn(btn.dataset.cam));
     });
 
     let isTour = false;
@@ -5408,41 +6232,118 @@
     });
 
     const btnSmoke = document.getElementById('btnSmoke');
-    if (btnSmoke) {
-      btnSmoke.addEventListener('click', () => {
-        smokeEnabled = !smokeEnabled;
-        btnSmoke.classList.toggle('active', smokeEnabled);
-        smokeGroup.visible = smokeEnabled;
-        markDirty(4);
-      });
+    const chkSmokeDrawer = document.getElementById('chkSmokeDrawer');
+    function setSmokeState(enabled) {
+      smokeEnabled = !!enabled;
+      if (btnSmoke) btnSmoke.classList.toggle('active', smokeEnabled);
+      if (chkSmokeDrawer) chkSmokeDrawer.checked = smokeEnabled;
+      smokeGroup.visible = smokeEnabled;
+      markDirty(4);
     }
+    if (btnSmoke) btnSmoke.addEventListener('click', () => setSmokeState(!smokeEnabled));
+    if (chkSmokeDrawer) chkSmokeDrawer.addEventListener('change', (e) => setSmokeState(e.target.checked));
 
     const btnSnap = document.getElementById('btnSnap');
-    if (btnSnap) {
-      btnSnap.addEventListener('click', () => {
-        renderer.render(scene, camera);
-        try {
-          const link = document.createElement('a');
-          const d = new Date();
-          const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}_${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
-          link.download = `Lang_Mo_Da_3D_Nghe_Thuat_${stamp}.png`;
-          link.href = renderer.domElement.toDataURL('image/png');
-          link.click();
-        } catch (e) { console.warn('Không xuất được ảnh:', e); }
+    function captureCleanSnapshot() {
+      renderer.render(scene, camera);
+      try {
+        const link = document.createElement('a');
+        const d = new Date();
+        const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}_${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
+        link.download = `Lang_Mo_Gia_Toc_Ho_Do_3D_${stamp}.png`;
+        link.href = renderer.domElement.toDataURL('image/png');
+        link.click();
+      } catch (e) { console.warn('Không xuất được ảnh:', e); }
+    }
+    if (btnSnap) btnSnap.addEventListener('click', captureCleanSnapshot);
+
+    // Điều khiển Bảng Khoa Học Địa Vật Lý (tự thu gọn mặc định trên màn hình nhỏ < 1260px để thông thoáng)
+    const sciDrawer = document.getElementById('sciDrawer');
+    const btnToggleSciPanel = document.getElementById('btnToggleSciPanel');
+    const btnCloseSciDrawer = document.getElementById('btnCloseSciDrawer');
+    function setSciDrawerOpen(open) {
+      if (!sciDrawer) return;
+      sciDrawer.classList.toggle('collapsed', !open);
+      if (btnToggleSciPanel) btnToggleSciPanel.classList.toggle('active', open);
+    }
+    if (window.innerWidth < 1260) setSciDrawerOpen(false);
+    if (btnToggleSciPanel) btnToggleSciPanel.addEventListener('click', () => setSciDrawerOpen(sciDrawer.classList.contains('collapsed')));
+    if (btnCloseSciDrawer) btnCloseSciDrawer.addEventListener('click', () => setSciDrawerOpen(false));
+
+    // Công tắc La Bàn Địa Lý 98° ĐN & Tia Vector Bóng Đổ 3D
+    const chkCompass3D = document.getElementById('chkCompass3D');
+    const chkShadowVector = document.getElementById('chkShadowVector');
+    function setCompass3DVisible(vis) {
+      if (vis) buildScientificCompass3D();
+      if (sciCompassGroup) sciCompassGroup.visible = !!vis;
+      if (chkCompass3D) chkCompass3D.checked = !!vis;
+      if (vis && lastSolarData) updateScientificCompassArc(lastSimDate, lastSolarData);
+      markDirty(6);
+    }
+    function setShadowVectorVisible(vis) {
+      if (vis) buildScientificShadowVector3D();
+      if (chkShadowVector) chkShadowVector.checked = !!vis;
+      if (lastSolarData) updateScientificShadowVector(lastSolarData, lastSolarVec.x, lastSolarVec.y, lastSolarVec.z);
+      markDirty(6);
+    }
+    if (chkCompass3D) chkCompass3D.addEventListener('change', (e) => setCompass3DVisible(e.target.checked));
+    if (chkShadowVector) chkShadowVector.addEventListener('change', (e) => setShadowVectorVisible(e.target.checked));
+
+    // Bộ chuyển 3 mức Hiệu Năng Đồ Họa linh hoạt (Siêu nhẹ / Mượt cao / Siêu nét HD)
+    let currentPerfTier = IS_MOBILE ? 'eco' : 'balanced';
+    const btnCyclePerf = document.getElementById('btnCyclePerf');
+    function applyPerformanceTier(tier) {
+      currentPerfTier = tier;
+      const dpr = window.devicePixelRatio || 1;
+      let targetPR = Math.min(dpr, 1.65);
+      let shadowSz = 2048;
+      let labelTxt = '⚡ Mượt Cao';
+      if (tier === 'eco') {
+        targetPR = Math.min(dpr, 1.15);
+        shadowSz = 1024;
+        labelTxt = '⚡ Siêu Nhẹ';
+      } else if (tier === 'ultra') {
+        targetPR = Math.min(dpr, 2.0);
+        shadowSz = IS_MOBILE ? 2048 : 3072;
+        labelTxt = '💎 Siêu Nét';
+      }
+      renderer.setPixelRatio(targetPR);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      if (sunLight.shadow.mapSize.width !== shadowSz) {
+        sunLight.shadow.mapSize.set(shadowSz, shadowSz);
+        if (sunLight.shadow.map) {
+          sunLight.shadow.map.dispose();
+          sunLight.shadow.map = null;
+        }
+      }
+      renderer.shadowMap.needsUpdate = true;
+      if (btnCyclePerf) btnCyclePerf.textContent = labelTxt;
+      document.querySelectorAll('[data-perf]').forEach(b => b.classList.toggle('active', b.dataset.perf === tier));
+      markDirty(6);
+    }
+    document.querySelectorAll('[data-perf]').forEach(btn => {
+      btn.addEventListener('click', () => applyPerformanceTier(btn.dataset.perf));
+    });
+    if (btnCyclePerf) {
+      btnCyclePerf.addEventListener('click', () => {
+        const order = ['eco', 'balanced', 'ultra'];
+        applyPerformanceTier(order[(order.indexOf(currentPerfTier) + 1) % order.length]);
       });
     }
+    if (IS_MOBILE) applyPerformanceTier('eco');
 
-    // Hệ thống điều khiển Thời gian thực & Tua 24H Mặt Trời (Yên Hòa, Yên Thủy, Hòa Bình • 98° ĐN)
+    // Hệ thống điều khiển Ngày trong năm, Thời gian thực & Tua 24H Mặt Trời (Yên Hòa, Yên Thủy, Hòa Bình • 98° ĐN)
     let solarRealtime = true;
     let solarPlaying24h = false;
-    let solarMinutes = new Date().getHours() * 60 + new Date().getMinutes();
+    let simBaseDate = new Date();
+    let solarMinutes = simBaseDate.getHours() * 60 + simBaseDate.getMinutes();
     const btnSolarRealtime = document.getElementById('btnSolarRealtime');
     const btnSolarPlay = document.getElementById('btnSolarPlay');
     const solarSlider = document.getElementById('solarSlider');
+    const solarDateInput = document.getElementById('solarDateInput');
 
     function syncSolarFromMinutes(mins) {
-      const now = new Date();
-      const simDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(mins / 60) % 24, Math.floor(mins % 60), 0);
+      const simDate = new Date(simBaseDate.getFullYear(), simBaseDate.getMonth(), simBaseDate.getDate(), Math.floor(mins / 60) % 24, Math.floor(mins % 60), 0);
       applySolarAtDate(simDate);
     }
 
@@ -5453,14 +6354,48 @@
       btnSolarPlay.classList.remove('active');
       btnSolarPlay.textContent = '▶ 24H';
       document.querySelectorAll('.cam-btn[data-tod]').forEach(b => b.classList.remove('active'));
-      const now = new Date();
-      solarMinutes = now.getHours() * 60 + now.getMinutes();
-      applySolarAtDate(now);
+      document.querySelectorAll('[data-season]').forEach(b => b.classList.toggle('active', b.dataset.season === 'today'));
+      simBaseDate = new Date();
+      solarMinutes = simBaseDate.getHours() * 60 + simBaseDate.getMinutes();
+      applySolarAtDate(simBaseDate);
     }
 
     btnSolarRealtime.addEventListener('click', activateRealtimeSolar);
 
-    btnSolarPlay.addEventListener('click', () => {
+    if (solarDateInput) {
+      solarDateInput.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const parts = e.target.value.split('-').map(Number);
+        if (parts.length === 3) {
+          solarRealtime = false;
+          btnSolarRealtime.classList.remove('active');
+          document.querySelectorAll('[data-season]').forEach(b => b.classList.remove('active'));
+          simBaseDate = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+          syncSolarFromMinutes(solarMinutes);
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-season]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = btn.dataset.season;
+        if (s === 'today') {
+          activateRealtimeSolar();
+          return;
+        }
+        solarRealtime = false;
+        btnSolarRealtime.classList.remove('active');
+        document.querySelectorAll('[data-season]').forEach(b => b.classList.toggle('active', b === btn));
+        const yr = new Date().getFullYear();
+        if (s === 'thanhminh') simBaseDate = new Date(yr, 3, 5, 12, 0, 0);
+        else if (s === 'hachi') simBaseDate = new Date(yr, 5, 21, 12, 0, 0);
+        else if (s === 'dongchi') simBaseDate = new Date(yr, 11, 21, 12, 0, 0);
+        if (solarMinutes < 390 || solarMinutes > 1050) solarMinutes = 570; // 09:30 sáng để quan sát rõ bóng các mùa
+        syncSolarFromMinutes(solarMinutes);
+      });
+    });
+
+    function toggleSolar24hPlay() {
       solarPlaying24h = !solarPlaying24h;
       if (solarPlaying24h) {
         solarRealtime = false;
@@ -5473,7 +6408,8 @@
         btnSolarPlay.textContent = '▶ 24H';
       }
       markDirty(6);
-    });
+    }
+    btnSolarPlay.addEventListener('click', toggleSolar24hPlay);
 
     solarSlider.addEventListener('input', (e) => {
       solarRealtime = false;
@@ -5503,14 +6439,37 @@
     activateRealtimeSolar();
     setInterval(() => {
       if (solarRealtime && !solarPlaying24h) {
-        const now = new Date();
-        solarMinutes = now.getHours() * 60 + now.getMinutes();
-        applySolarAtDate(now);
+        simBaseDate = new Date();
+        solarMinutes = simBaseDate.getHours() * 60 + simBaseDate.getMinutes();
+        applySolarAtDate(simBaseDate);
       }
     }, 30000);
 
     document.getElementById('btnToggleHud').addEventListener('click', () => {
       document.body.classList.toggle('hud-hidden');
+    });
+
+    // Phím tắt chuyên nghiệp cho máy tính (1-9 góc nhìn, Space tua 24H, C la bàn, V tia bóng, I bảng khoa học, H ẩn UI, P chụp ảnh)
+    const keyCamMap = ['overview', 'gate', 'scroll', 'sanctuary', 'tombs', 'small', 'fence', 'rear', 'top'];
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      const k = e.key.toLowerCase();
+      if (k >= '1' && k <= '9') {
+        activateCamPresetBtn(keyCamMap[parseInt(k, 10) - 1]);
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        toggleSolar24hPlay();
+      } else if (k === 'c') {
+        setCompass3DVisible(!(chkCompass3D && chkCompass3D.checked));
+      } else if (k === 'v') {
+        setShadowVectorVisible(!(chkShadowVector && chkShadowVector.checked));
+      } else if (k === 'i') {
+        setSciDrawerOpen(sciDrawer.classList.contains('collapsed'));
+      } else if (k === 'h') {
+        document.body.classList.toggle('hud-hidden');
+      } else if (k === 'p') {
+        captureCleanSnapshot();
+      }
     });
 
     window.addEventListener('resize', () => {
@@ -5523,6 +6482,9 @@
     let firstFrameDone = false;
     let lastTimeMs = 0;
     let lastIdleRenderMs = 0;
+    let fpsFrames = 0;
+    let fpsWindowStart = performance.now();
+    const perfStateBadge = document.getElementById('perfStateBadge');
     const prevCamPos = new THREE.Vector3().copy(camera.position);
     const prevTgtPos = new THREE.Vector3().copy(controls.target);
 
@@ -5564,19 +6526,33 @@
         prevTgtPos.copy(controls.target);
         if (dirtyFrames < 3) dirtyFrames = 3;
       }
-      const smokeIntervalMs = IS_MOBILE ? 45 : 33;
+      const smokeIntervalMs = IS_MOBILE || currentPerfTier === 'eco' ? 50 : 33;
       const smokeActiveWindow = (performance.now() - lastActiveTimeMs) < 20000;
       const smokeFrameDue = smokeEnabled && smokeActiveWindow && (time - lastIdleRenderMs >= smokeIntervalMs);
-      if (isTour || solarPlaying24h || hasTween || dirtyFrames > 0 || !firstFrameDone || smokeFrameDue) {
+      const shouldRender = isTour || solarPlaying24h || hasTween || dirtyFrames > 0 || !firstFrameDone || smokeFrameDue;
+
+      if (shouldRender) {
         updateSacredSmoke(time * 0.001);
         renderer.render(scene, camera);
         lastIdleRenderMs = time;
+        fpsFrames++;
         if (dirtyFrames > 0) dirtyFrames--;
         if (!firstFrameDone) {
           firstFrameDone = true;
           const loader = document.getElementById('loader');
           if (loader) loader.remove();
         }
+      }
+
+      if (perfStateBadge && time - fpsWindowStart >= 1000) {
+        if (!shouldRender && fpsFrames === 0) {
+          perfStateBadge.textContent = '💤 Nghỉ 0% GPU';
+        } else {
+          const estFps = Math.min(60, Math.max(30, Math.round((fpsFrames * 1000) / (time - fpsWindowStart))));
+          perfStateBadge.textContent = moved > 1e-7 || isTour || solarPlaying24h ? `🟢 ${estFps} FPS` : '🟢 Mượt';
+        }
+        fpsFrames = 0;
+        fpsWindowStart = time;
       }
     }
     requestAnimationFrame(animate);
