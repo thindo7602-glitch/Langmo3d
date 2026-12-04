@@ -4626,7 +4626,7 @@
         </button>
 
         <!-- NÚT MỞ ĐỒ HỌA 3D TƯƠNG TÁC -->
-        <a href="./index.html" class="btn" id="btnHeader3DView"
+        <a href="./index.html?view=quyhoach" class="btn" id="btnHeader3DView"
           title="Mở không gian Đồ Họa 3D Tương Tác: Khám phá toàn cảnh 360°, đi dạo thực tế ảo và kiểm tra các lớp móng, đá, phong thủy"
           style="font-weight:800; background:linear-gradient(135deg, #059669, #10b981); color:#ffffff; border:1px solid #34d399; box-shadow:0 0 14px rgba(16,185,129,0.45); padding:3.5px 10px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
           <span>🏛️</span> Đồ Họa 3D
@@ -4668,7 +4668,7 @@
         </button>
 
         <!-- THANH CHUYỂN 3 TAB ĐỒNG BỘ (3D QUY HOẠCH • 2D CAD • 3D THỰC TẾ) -->
-        <a href="./index.html" class="btn btn-emerald"
+        <a href="./index.html?view=quyhoach" class="btn btn-emerald"
           style="text-decoration:none; display:inline-flex; align-items:center; gap:5px; font-weight:800; background:linear-gradient(135deg, #059669 0%, #047857 100%); border:1px solid #34d399; color:#fff;"
           title="Mở trang 3D Quy Hoạch Không Gian Lăng Mộ">
           🏛️ 3D Quy Hoạch
@@ -14607,10 +14607,10 @@
 
     function exit2DTo3D() {
       const ref = (document.referrer || '').toLowerCase();
-      if (ref.includes('3d-thuc-te.html')) {
-        window.location.href = './3d-thuc-te.html';
+      if (ref.includes('view=quyhoach') || ref.includes('tab=quyhoach')) {
+        window.location.href = './index.html?view=quyhoach';
       } else {
-        window.location.href = './index.html';
+        window.location.href = './3d-thuc-te.html';
       }
     }
 

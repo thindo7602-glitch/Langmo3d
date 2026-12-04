@@ -3,6 +3,14 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('view') !== 'quyhoach' && params.get('tab') !== 'quyhoach') {
+        window.location.replace('./3d-thuc-te.html' + window.location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
