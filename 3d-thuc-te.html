@@ -3909,59 +3909,81 @@
           drawThujaBranchlet(s * 0.5 + b * 7, s * 0.96, bAng, bLen, 3);
         }
       } else if (kind === 'bamboo') {
-        // Nhánh tre mảnh buông rủ cùng chùm lá tre dài nhọn tự nhiên (#86, #90)
-        for (let t = 0; t < 16; t++) {
-          const tx = s * (0.15 + rnd() * 0.70);
-          const ty = s * (0.10 + rnd() * 0.50);
-          const twigAng = Math.PI * 0.42 + (rnd() - 0.5) * 1.1;
-          const twigLen = 65 + rnd() * 55;
+        // Nhánh tre mảnh buông rủ cùng chùm lá tre dài nhọn tông sáng trung tính để nhận sắc lá tre xanh/vàng tự nhiên (#86, #90)
+        for (let t = 0; t < 18; t++) {
+          const tx = s * (0.14 + rnd() * 0.72);
+          const ty = s * (0.08 + rnd() * 0.52);
+          const twigAng = Math.PI * 0.42 + (rnd() - 0.5) * 1.15;
+          const twigLen = 65 + rnd() * 58;
           const tx2 = tx + Math.cos(twigAng) * twigLen;
           const ty2 = ty + Math.sin(twigAng) * twigLen;
-          ctx.strokeStyle = '#3f5727';
+          ctx.strokeStyle = '#9aa88a';
           ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx2, ty2); ctx.stroke();
 
           const leaves = 6 + Math.floor(rnd() * 4);
           for (let l = 0; l < leaves; l++) {
-            const ft = 0.3 + (l / leaves) * 0.7;
+            const ft = 0.28 + (l / leaves) * 0.72;
             const lx = tx + (tx2 - tx) * ft;
             const ly = ty + (ty2 - ty) * ft;
             const la = twigAng + (l % 2 === 0 ? 1 : -1) * (0.35 + rnd() * 0.45);
-            const ll = 36 + rnd() * 28;
+            const ll = 36 + rnd() * 30;
             ctx.save();
             ctx.translate(lx, ly);
             ctx.rotate(la - Math.PI / 2);
-            ctx.fillStyle = rnd() > 0.55 ? '#4c752c' : (rnd() > 0.25 ? '#375c21' : '#274516');
+            ctx.fillStyle = rnd() > 0.55 ? '#d8e4ce' : (rnd() > 0.25 ? '#b8caa9' : '#8ea47f');
             ctx.beginPath();
             ctx.moveTo(0, 0);
-            ctx.quadraticCurveTo(4.2, ll * 0.42, 0, ll);
-            ctx.quadraticCurveTo(-4.2, ll * 0.42, 0, 0);
+            ctx.quadraticCurveTo(4.4, ll * 0.42, 0, ll);
+            ctx.quadraticCurveTo(-4.4, ll * 0.42, 0, 0);
             ctx.fill();
             ctx.restore();
           }
         }
+      } else if (kind === 'palm') {
+        // Tàu lá Cau / Cọ rừng xòe lông chim đặc trưng vùng đồi Yên Thủy (#54264)
+        ctx.strokeStyle = '#94a684';
+        ctx.lineWidth = 4.0;
+        ctx.beginPath();
+        ctx.moveTo(s * 0.50, s * 0.96);
+        ctx.quadraticCurveTo(s * 0.50, s * 0.46, s * 0.50, s * 0.06);
+        ctx.stroke();
+        for (let k = 0; k < 22; k++) {
+          const t = k / 21;
+          const py = s * (0.90 - t * 0.80);
+          const span = Math.sin(t * Math.PI * 0.92 + 0.14) * (s * 0.42);
+          [-1, 1].forEach(side => {
+            ctx.beginPath();
+            ctx.moveTo(s * 0.50, py);
+            ctx.quadraticCurveTo(s * 0.50 + side * span * 0.58, py - 14, s * 0.50 + side * span, py + 12 + t * 10);
+            ctx.quadraticCurveTo(s * 0.50 + side * span * 0.55, py + 4, s * 0.50, py + 8);
+            ctx.closePath();
+            ctx.fillStyle = k % 2 === 0 ? '#dce6d3' : '#b7c9aa';
+            ctx.fill();
+          });
+        }
       } else {
-        // Chùm lá Xoài / Nhãn xòe tia nhiều lớp lá thuôn nhọn tự nhiên (#86, #90)
-        for (let cl = 0; cl < 18; cl++) {
-          const radCl = rnd() * 135;
+        // Chùm lá rộng nhiệt đới (Xoài, Nhãn, Xoan, Bàng, cây rừng) vẽ bằng sắc sáng trung tính để instanceColor tạo đa sắc lá thật 100%!
+        for (let cl = 0; cl < 20; cl++) {
+          const radCl = rnd() * 140;
           const angCl = rnd() * Math.PI * 2;
           const cx = s / 2 + Math.cos(angCl) * radCl;
           const cy = s / 2 + Math.sin(angCl) * radCl;
           const nLeaves = 9 + Math.floor(rnd() * 5);
           for (let l = 0; l < nLeaves; l++) {
-            const la = (l / nLeaves) * Math.PI * 2 + (rnd() - 0.5) * 0.28;
-            const ll = 42 + rnd() * 34;
-            const lw = 7 + rnd() * 4;
+            const la = (l / nLeaves) * Math.PI * 2 + (rnd() - 0.5) * 0.30;
+            const ll = 40 + rnd() * 36;
+            const lw = 7.5 + rnd() * 4.5;
             ctx.save();
             ctx.translate(cx, cy);
             ctx.rotate(la);
-            ctx.fillStyle = rnd() > 0.52 ? '#346320' : (rnd() > 0.24 ? '#447c2a' : '#214514');
+            ctx.fillStyle = rnd() > 0.52 ? '#d6e0cf' : (rnd() > 0.24 ? '#eef5e8' : '#a8b89f');
             ctx.beginPath();
             ctx.moveTo(0, 0);
             ctx.bezierCurveTo(lw, ll * 0.30, lw * 0.85, ll * 0.72, 0, ll);
             ctx.bezierCurveTo(-lw * 0.85, ll * 0.72, -lw, ll * 0.30, 0, 0);
             ctx.fill();
-            ctx.strokeStyle = 'rgba(130, 175, 86, 0.28)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
             ctx.lineWidth = 0.9;
             ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(0, ll * 0.86); ctx.stroke();
             ctx.restore();
@@ -4011,9 +4033,9 @@
       return { map: tex, normalMap };
     }
 
-    // Texture đá vôi phong hóa bám rêu tự nhiên vùng núi Hòa Bình
+    // Texture đá vôi Karst phong hóa phân tầng + rêu xanh + vân khoáng sắt tự nhiên Hòa Bình (512px + Sobel Normal Map)
     function makeLimestoneRockTex() {
-      const s = 256;
+      const s = 512;
       const c = document.createElement('canvas');
       const b = document.createElement('canvas');
       c.width = b.width = s;
@@ -4021,33 +4043,57 @@
       const ctx = c.getContext('2d');
       const btx = b.getContext('2d');
       const rnd = seededNoise(627);
-      ctx.fillStyle = '#7b807a';
+      ctx.fillStyle = '#858a84';
       ctx.fillRect(0, 0, s, s);
-      btx.fillStyle = '#787878';
+      btx.fillStyle = '#7c7c7c';
       btx.fillRect(0, 0, s, s);
-      // Thớ đá vôi phân tầng nằm ngang
-      for (let y = 0; y < s; y += 6) {
-        const band = Math.round((rnd() - 0.5) * 26);
-        ctx.fillStyle = `rgba(${118 + band},${122 + band},${116 + band},0.28)`;
-        ctx.fillRect(0, y, s, 3 + rnd() * 4);
-        const bv = 112 + band * 2;
+      // Thớ đá vôi phân tầng nằm ngang & xiên nhẹ
+      for (let y = 0; y < s; y += 7) {
+        const band = Math.round((rnd() - 0.5) * 34);
+        const warm = Math.round((rnd() - 0.5) * 14);
+        ctx.fillStyle = `rgba(${126 + band + warm},${128 + band},${122 + band - Math.round(warm * 0.5)},0.34)`;
+        ctx.fillRect(0, y, s, 4 + rnd() * 5);
+        const bv = Math.max(20, Math.min(240, 124 + band * 2));
         btx.fillStyle = `rgb(${bv},${bv},${bv})`;
-        btx.fillRect(0, y, s, 3 + rnd() * 3);
+        btx.fillRect(0, y, s, 3 + rnd() * 4);
       }
-      // Mảng rêu xanh xám & vết nứt phong hóa
-      for (let m = 0; m < 22; m++) {
-        const mx = rnd() * s, my = rnd() * s, mr = 14 + rnd() * 32;
+      // Đường nứt phong hóa sắc cạnh trên đá vôi Karst
+      for (let f = 0; f < 18; f++) {
+        ctx.beginPath();
+        btx.beginPath();
+        let fx = rnd() * s, fy = rnd() * s;
+        ctx.moveTo(fx, fy); btx.moveTo(fx, fy);
+        for (let k = 0; k < 6; k++) {
+          fx += (rnd() - 0.35) * 58;
+          fy += (rnd() - 0.45) * 44;
+          ctx.lineTo(fx, fy); btx.lineTo(fx, fy);
+        }
+        ctx.strokeStyle = 'rgba(34, 38, 36, 0.42)';
+        ctx.lineWidth = 1.2 + rnd() * 1.4;
+        ctx.stroke();
+        btx.strokeStyle = '#1e1e1e';
+        btx.lineWidth = 2.0;
+        btx.stroke();
+      }
+      // Mảng rêu rừng xanh xám & vệt khoáng vàng đất phong hóa
+      for (let m = 0; m < 38; m++) {
+        const mx = rnd() * s, my = rnd() * s, mr = 18 + rnd() * 48;
         const rg = ctx.createRadialGradient(mx, my, 2, mx, my, mr);
-        rg.addColorStop(0, rnd() > 0.45 ? 'rgba(72,88,52,0.42)' : 'rgba(42,46,44,0.34)');
+        const pick = rnd();
+        rg.addColorStop(0, pick > 0.55 ? 'rgba(68,92,46,0.44)' : (pick > 0.25 ? 'rgba(44,48,46,0.36)' : 'rgba(138,116,84,0.34)'));
         rg.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rg;
         ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
       }
+      const normalMap = buildNormalAndCavityFromBump(c, b, 2.6, 0.22, true);
       const map = new THREE.CanvasTexture(c);
       const bump = new THREE.CanvasTexture(b);
-      map.wrapS = map.wrapT = bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+      [map, bump, normalMap].forEach(t => {
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.anisotropy = MAX_ANISO;
+      });
       map.encoding = THREE.sRGBEncoding;
-      return { map, bump };
+      return { map, bump, normalMap };
     }
 
     function makeRealSoilTex() {
@@ -4142,8 +4188,8 @@
         roughness: 0.96, metalness: 0.0
       }),
       mountainRock: new THREE.MeshStandardMaterial({
-        map: limestoneRockT.map, bumpMap: limestoneRockT.bump, bumpScale: 0.036,
-        roughness: 0.94, metalness: 0.02
+        map: limestoneRockT.map, normalMap: limestoneRockT.normalMap, normalScale: new THREE.Vector2(1.4, 1.4),
+        roughness: 0.92, metalness: 0.03
       })
     };
 
@@ -5613,10 +5659,12 @@
       const thujaTex = makeFoliageSprigTexture('thuja');
       const bambooTex = makeFoliageSprigTexture('bamboo');
       const mangoTex = makeFoliageSprigTexture('mango');
+      const palmTex = makeFoliageSprigTexture('palm');
 
       const thujaMat = new THREE.MeshStandardMaterial({ map: thujaTex, alphaTest: 0.34, side: THREE.DoubleSide, roughness: 0.86 });
       const bambooLeafMat = new THREE.MeshStandardMaterial({ map: bambooTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.85 });
       const mangoLeafMat = new THREE.MeshStandardMaterial({ map: mangoTex, alphaTest: 0.32, side: THREE.DoubleSide, roughness: 0.88 });
+      const palmLeafMat = new THREE.MeshStandardMaterial({ map: palmTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.82 });
 
       const instDummy = new THREE.Object3D();
       const instColor = new THREE.Color();
@@ -5697,18 +5745,19 @@
       ground.receiveShadow = true;
       env.add(ground);
 
-      // 3. KHỐI NÚI TỌA SƠN 3D RỪNG XANH HÒA BÌNH NỐI ÊM TRƠN TỪ THẢM CỎ (C1 SMOOTH — KHÔNG VẠCH NGANG CHÂN NÚI)
+      // 3. KHỐI NÚI TỌA SƠN 3D ĐÁ VÔI RỪNG XANH HÒA BÌNH NỐI ÊM TRƠN TỪ THẢM CỎ (C1 SMOOTH + VÁCH ĐÁ LỘ THIÊN TRÊN CAO)
       const mtStartZ = -9.65;
-      const mtW = 114, mtD = 54, segX = 72, segZ = 36;
+      const mtW = 160, mtD = 64, segX = 88, segZ = 40;
       const mtPos = [], mtCol = [], mtUv = [], mtIdx = [];
       function mtElevation(x, z, tz) {
         const wSmooth = tz * tz;
-        const baseSlope = Math.pow(tz, 1.85) * 34.0;
-        const ridge1 = Math.sin(x * 0.095 + 0.5) * 3.3 + Math.cos(x * 0.20 - 1.1) * 1.8;
-        const ridge2 = Math.sin(z * 0.15 + x * 0.08) * 1.5;
-        const centerRise = Math.exp(-Math.pow((x + 4) / 26, 2)) * 6.8 * Math.min(1, wSmooth * 4.2);
-        const sideShoulder = Math.exp(-Math.pow((x - 20) / 15, 2)) * 3.5 * Math.min(1, wSmooth * 3.6);
-        return -0.17 + baseSlope + (ridge1 + ridge2) * Math.min(1, wSmooth * 7.0) + centerRise + sideShoulder;
+        const baseSlope = Math.pow(tz, 1.82) * 38.0;
+        const ridge1 = Math.sin(x * 0.085 + 0.5) * 4.2 + Math.cos(x * 0.19 - 1.1) * 2.2;
+        const ridge2 = Math.sin(z * 0.14 + x * 0.07) * 1.9;
+        const centerRise = Math.exp(-Math.pow((x + 4) / 26, 2)) * 8.2 * Math.min(1, wSmooth * 4.2);
+        const leftPeak = Math.exp(-Math.pow((x + 34) / 18, 2)) * 9.5 * Math.min(1, wSmooth * 3.8);
+        const sideShoulder = Math.exp(-Math.pow((x - 24) / 16, 2)) * 6.8 * Math.min(1, wSmooth * 3.6);
+        return -0.17 + baseSlope + (ridge1 + ridge2) * Math.min(1, wSmooth * 7.0) + centerRise + leftPeak + sideShoulder;
       }
 
       for (let iz = 0; iz <= segZ; iz++) {
@@ -5721,13 +5770,20 @@
           mtPos.push(x, y, z);
           mtUv.push((x + 125) / 250, (z + 125) / 250);
 
-          // Giữ nguyên 100% sắc cỏ đồng nhất dưới chân núi, lên cao sườn rừng mới trầm dần tự nhiên
+          // Dưới chân núi tiệp 100% thảm cỏ; sườn giữa chuyển thảm rừng xanh/ô-liu; vách cao dốc lộ đá vôi xám phong hóa Hòa Bình
           const rawS = Math.min(1, Math.max(0, (tz - 0.08) / 0.22));
           const slopeMix = rawS * rawS * (3 - 2 * rawS);
-          const shade = 0.90 + 0.10 * Math.sin(x * 0.30 + z * 0.24) * Math.cos(x * 0.14 - z * 0.20);
-          const r = 1.0 * (1 - slopeMix) + (0.62 * shade) * slopeMix;
-          const g = 1.0 * (1 - slopeMix) + (0.72 * shade) * slopeMix;
-          const b = 1.0 * (1 - slopeMix) + (0.58 * shade) * slopeMix;
+          const shade = 0.86 + 0.14 * Math.sin(x * 0.28 + z * 0.22) * Math.cos(x * 0.14 - z * 0.19);
+          const cliffNoise = Math.sin(x * 0.24 + 1.2) * Math.cos(z * 0.18 - 0.5);
+          const rockMix = tz > 0.34 ? Math.min(0.68, Math.max(0, (cliffNoise - 0.18) * 1.35 * ((tz - 0.34) / 0.45))) : 0;
+          let r = 1.0 * (1 - slopeMix) + (0.60 * shade) * slopeMix;
+          let g = 1.0 * (1 - slopeMix) + (0.70 * shade) * slopeMix;
+          let b = 1.0 * (1 - slopeMix) + (0.54 * shade) * slopeMix;
+          if (rockMix > 0) {
+            r = r * (1 - rockMix) + 0.78 * rockMix;
+            g = g * (1 - rockMix) + 0.77 * rockMix;
+            b = b * (1 - rockMix) + 0.73 * rockMix;
+          }
           mtCol.push(r, g, b);
         }
       }
@@ -5750,51 +5806,69 @@
       mtMesh.receiveShadow = true;
       env.add(mtMesh);
 
-      // Các mỏm đá vôi phong hóa rêu sẫm găm sâu tự nhiên vào chân ta-luy đất
-      function makeKarstRockGeo(seedOff) {
+      // 3B. HỆ ĐÁ VÔI KARST PHONG HÓA BÁM RÊU ĐA DÁNG (3 MẪU KHỐI ĐÁ VÁCH & TẢNG LỚN — 3 DRAW CALL INSTANCED MESH)
+      function makeKarstRockGeo(seedOff, style) {
         const g = new THREE.IcosahedronGeometry(1, 2);
         const pos = g.attributes.position;
         for (let i = 0; i < pos.count; i++) {
           const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
-          const strata = 0.10 * Math.sin(vy * 8.0 + seedOff);
-          const ridge = 0.16 * Math.abs(Math.sin(vx * 2.5 + vz * 2.1 + seedOff)) - 0.08;
-          const asym = 0.12 * Math.cos(vx * 3.1 - vy * 2.6 + seedOff * 1.3);
+          const strata = (style === 1 ? 0.16 : 0.10) * Math.sin(vy * 9.5 + seedOff);
+          const ridge = 0.20 * Math.abs(Math.sin(vx * 2.7 + vz * 2.2 + seedOff)) - 0.09;
+          const asym = 0.14 * Math.cos(vx * 3.3 - vy * 2.5 + seedOff * 1.4);
           const n = 1 + strata + ridge + asym;
-          const flatY = vy < -0.15 ? (-0.15 + (vy + 0.15) * 0.25) : vy;
-          pos.setXYZ(i, vx * n, flatY * (0.78 + 0.16 * Math.cos(vx * 2.2 + seedOff)), vz * n);
+          const flatY = vy < -0.18 ? (-0.18 + (vy + 0.18) * 0.22) : (style === 2 && vy > 0.25 ? vy * 1.28 : vy);
+          pos.setXYZ(i, vx * n, flatY * (0.76 + 0.18 * Math.cos(vx * 2.1 + seedOff)), vz * n);
         }
         g.computeVertexNormals();
         return g;
       }
 
-      const rockGeos = [makeKarstRockGeo(0.8), makeKarstRockGeo(2.7)];
-      const rockBuckets = [[], []];
-      function pushRockCluster(cx, cz, mainScale, count, spread) {
+      const rockGeos = [makeKarstRockGeo(0.8, 0), makeKarstRockGeo(2.7, 1), makeKarstRockGeo(4.9, 2)];
+      const rockBuckets = [[], [], []];
+      const rockPalette = [0x787f76, 0x676f66, 0x868c82, 0x5d645b, 0x8a8272, 0x5c6852];
+      function pushRockCluster(cx, cz, mainScale, count, spread, onFlatGround = false) {
         for (let k = 0; k < count; k++) {
           const isMain = k === 0;
-          const ang = (k / Math.max(1, count - 1)) * Math.PI * 2 + rnd() * 0.8;
-          const dist = isMain ? 0 : (spread * (0.40 + rnd() * 0.55));
+          const ang = (k / Math.max(1, count - 1)) * Math.PI * 2 + rnd() * 0.9;
+          const dist = isMain ? 0 : (spread * (0.38 + rnd() * 0.58));
           const rx = cx + Math.cos(ang) * dist;
-          const rz = cz + Math.sin(ang) * dist * 0.65;
-          const tz = Math.max(0.01, (mtStartZ - rz) / mtD);
-          const gy = mtElevation(rx, rz, tz);
-          const sc = isMain ? mainScale : mainScale * (0.38 + rnd() * 0.30);
-          const sx = sc * (1.25 + rnd() * 0.42);
-          const sy = sc * (0.40 + rnd() * 0.18);
-          const sz = sc * (0.92 + rnd() * 0.36);
-          const embedY = gy - sy * 0.44;
-          rockBuckets[k % 2].push({
+          const rz = cz + Math.sin(ang) * dist * 0.70;
+          let gy = -0.17;
+          if (!onFlatGround && rz < mtStartZ) {
+            const tz = Math.max(0.01, (mtStartZ - rz) / mtD);
+            gy = mtElevation(rx, rz, tz);
+          }
+          const sc = isMain ? mainScale : mainScale * (0.36 + rnd() * 0.38);
+          const sx = sc * (1.22 + rnd() * 0.48);
+          const sy = sc * (0.46 + rnd() * 0.34);
+          const sz = sc * (0.90 + rnd() * 0.42);
+          const embedY = gy - sy * 0.38;
+          rockBuckets[(k + Math.floor(Math.abs(cx))) % 3].push({
             x: rx, y: embedY, z: rz,
-            rx: 0.22 + (rnd() - 0.5) * 0.18, ry: rnd() * Math.PI * 2, rz: (rnd() - 0.5) * 0.18,
+            rx: (onFlatGround ? 0.04 : 0.18) + (rnd() - 0.5) * 0.22,
+            ry: rnd() * Math.PI * 2,
+            rz: (rnd() - 0.5) * 0.20,
             sx, sy, sz,
-            col: [0x676f63, 0x5c6457, 0x72786d, 0x565d52][Math.floor(rnd() * 4)]
+            col: rockPalette[Math.floor(rnd() * rockPalette.length)]
           });
         }
       }
-      pushRockCluster(-8.5, -10.8, 0.52, 4, 0.75);
-      pushRockCluster(8.8, -11.0, 0.55, 4, 0.78);
-      pushRockCluster(-11.5, -18.0, 0.92, 4, 1.15);
-      pushRockCluster(10.2, -20.5, 0.98, 4, 1.25);
+      // Cụm đá vôi lộ thiên dọc chân & sườn núi Tọa Sơn sau lăng
+      pushRockCluster(-9.2, -11.2, 0.78, 5, 1.15);
+      pushRockCluster(-3.8, -12.6, 0.65, 4, 0.95);
+      pushRockCluster(4.6, -12.2, 0.70, 4, 1.00);
+      pushRockCluster(9.8, -11.4, 0.82, 5, 1.20);
+      pushRockCluster(-15.5, -15.8, 1.35, 5, 1.85);
+      pushRockCluster(-7.5, -19.5, 1.45, 5, 1.90);
+      pushRockCluster(8.5, -18.8, 1.50, 5, 2.00);
+      pushRockCluster(17.2, -16.5, 1.38, 4, 1.80);
+      pushRockCluster(-19.0, -28.0, 2.25, 4, 2.80);
+      pushRockCluster(14.5, -31.0, 2.40, 4, 3.00);
+      // Các tảng đá vôi rêu phong dưới gốc cổ thụ hai bên sườn đồi ngoài khuôn viên
+      pushRockCluster(-11.2, -5.8, 0.68, 4, 1.10, true);
+      pushRockCluster(11.6, -5.2, 0.72, 4, 1.15, true);
+      pushRockCluster(-13.8, 4.8, 0.75, 4, 1.25, true);
+      pushRockCluster(14.4, 5.6, 0.78, 4, 1.30, true);
 
       rockBuckets.forEach((items, bIdx) => {
         if (items.length === 0) return;
@@ -5813,22 +5887,33 @@
         env.add(rInst);
       });
 
-      // THẢM RỪNG CÂY & BỤI CÂY TẦNG THẤP SƯỜN NÚI BẰNG TÁN LÁ THỰC VẬT ĐA TẦNG (0% KHỐI CẦU!)
+      // THẢM RỪNG SƯỜN NÚI ĐA LOÀI & ĐA SẮC LÁ TỰ NHIÊN HÒA BÌNH (Xanh thẫm, Ô-liu, Lộc non vàng chanh, Lá thu đồng ấm, Hoa rừng)
       const forestLeafCards = [];
-      const forestPalette = [0x1a3613, 0x23471a, 0x2e5822, 0x3b6a2b, 0x162f10, 0x457432];
-      const forestTrees = IS_MOBILE ? 120 : 210;
+      const forestSpecies = [
+        [0x1d4018, 0x2a5622, 0x3a6d2c], // Rừng thường xanh sẫm
+        [0x2c5220, 0x45732c, 0x629038], // Cây tán rừng lá rộng
+        [0x4b6324, 0x6b8532, 0x8da642], // Ô-liu nắng sớm
+        [0x3c5c26, 0x769638, 0xa8b848], // Lộc non vàng chanh
+        [0x6e5628, 0x9b7434, 0xc29240], // Cây rừng chuyển lá thu vàng đồng
+        [0x4f6642, 0x6e855c, 0x8ca076], // Rừng núi cao phủ sương
+        [0x506e32, 0xb8a4c4, 0xd8cce0]  // Cây hoa xoan / hoa ban điểm xuyết
+      ];
+      const forestTrees = IS_MOBILE ? 155 : 260;
       for (let f = 0; f < forestTrees; f++) {
-        const fx = -40 + rnd() * 80;
-        const tz = 0.03 + rnd() * 0.66;
+        const fx = -58 + rnd() * 116;
+        const tz = 0.03 + rnd() * 0.72;
         const fz = mtStartZ - tz * mtD;
         const fy = mtElevation(fx, fz, tz);
-        const isLower = tz < 0.15;
-        const rad = isLower ? (1.1 + rnd() * 1.45) : (2.1 + rnd() * 2.9);
+        const isLower = tz < 0.16;
+        const rad = isLower ? (1.15 + rnd() * 1.55) : (2.2 + rnd() * 3.1);
+        const spPick = rnd();
+        const spIdx = spPick < 0.30 ? 0 : (spPick < 0.56 ? 1 : (spPick < 0.74 ? 2 : (spPick < 0.86 ? 3 : (spPick < 0.93 ? 4 : (spPick < 0.97 ? 5 : 6)))));
+        const palette = forestSpecies[spIdx];
         const cardsPerTree = IS_MOBILE ? 3 : 4;
         for (let k = 0; k < cardsPerTree; k++) {
           const ang = (k / cardsPerTree) * Math.PI * 2 + rnd() * 0.9;
-          const offR = rad * 0.30 * rnd();
-          const hOff = rad * (isLower ? (0.28 + rnd() * 0.30) : (0.35 + rnd() * 0.42));
+          const offR = rad * 0.32 * rnd();
+          const hOff = rad * (isLower ? (0.28 + rnd() * 0.32) : (0.36 + rnd() * 0.44));
           forestLeafCards.push({
             x: fx + Math.cos(ang) * offR,
             y: fy + hOff,
@@ -5836,9 +5921,9 @@
             rx: (rnd() - 0.5) * 0.65,
             ry: ang + rnd() * 1.4,
             rz: (rnd() - 0.5) * 0.45,
-            w: rad * (1.32 + rnd() * 0.44),
-            h: rad * (1.06 + rnd() * 0.38),
-            col: forestPalette[(f + k) % forestPalette.length]
+            w: rad * (1.34 + rnd() * 0.46),
+            h: rad * (1.08 + rnd() * 0.38),
+            col: palette[k % palette.length]
           });
         }
       }
@@ -5855,22 +5940,22 @@
       if (forestLeafInst.instanceColor) forestLeafInst.instanceColor.needsUpdate = true;
       env.add(forestLeafInst);
 
-      // 4. RỪNG TRE NỨA UỐN CONG MỀM MẠI ÔM SƯỜN NÚI SAU LĂNG (#52648, #55946)
+      // 4. RỪNG TRE NỨA HÒA BÌNH 12 KHÓM UỐN CONG (TRE NON XANH LỤC XEN TRE GIÀ VÀNG NGÀ #52648, #55317)
       function createCurvedBambooCulmGeo() {
         const g = new THREE.CylinderGeometry(0.011, 0.026, 1, 6, 7);
         const pos = g.attributes.position;
         for (let i = 0; i < pos.count; i++) {
           const y = pos.getY(i);
           const t = y + 0.5;
-          pos.setZ(i, pos.getZ(i) + t * t * 0.22);
+          pos.setZ(i, pos.getZ(i) + t * t * 0.24);
         }
         g.computeVertexNormals();
         return g;
       }
       const bambooClumps = [
-        [-14.5, -11.4, 9], [-8.0, -10.6, 10], [-2.2, -11.2, 9],
-        [3.4, -10.8, 10], [9.2, -11.4, 10], [15.8, -12.6, 9],
-        [-11.2, -15.4, 8], [6.8, -16.0, 8], [-4.8, -18.5, 7]
+        [-21.5, -12.8, 9], [-14.5, -11.4, 10], [-8.0, -10.6, 10], [-2.2, -11.2, 9],
+        [3.4, -10.8, 10], [9.2, -11.4, 10], [15.8, -12.6, 9], [22.4, -13.5, 9],
+        [-11.2, -15.8, 8], [6.8, -16.4, 8], [-4.8, -19.0, 8], [13.5, -18.2, 8]
       ];
       const totalCulms = bambooClumps.reduce((s, c) => s + c[2], 0);
       const leavesPerCulm = 7;
@@ -5881,20 +5966,20 @@
       bambooCulmInst.castShadow = !IS_MOBILE;
 
       let cIdx = 0, bLeafIdx = 0;
-      const culmCols = [0x3b4e22, 0x495e2b, 0x31421c, 0x526731];
-      const bLeafCols = [0x8db366, 0x7aa056, 0xa2c778, 0x678a47];
+      const culmCols = [0x475e26, 0x587131, 0x8e8648, 0x3b5020, 0xa89b56];
+      const bLeafCols = [0x6f9442, 0x8cb054, 0x537532, 0xa6be62, 0x7a9946];
       const culmEuler = new THREE.Euler();
       const leafOffset = new THREE.Vector3();
       bambooClumps.forEach(([cx, cz, cnt]) => {
         for (let j = 0; j < cnt; j++) {
           const angC = (j / cnt) * Math.PI * 2 + rnd() * 0.55;
-          const rC = 0.22 + rnd() * 0.92;
+          const rC = 0.22 + rnd() * 0.95;
           const bx = cx + Math.cos(angC) * rC;
           const bz = Math.min(-10.1, cz + Math.sin(angC) * rC);
           const tz = Math.max(0.01, (mtStartZ - bz) / mtD);
           const groundY = mtElevation(bx, bz, tz);
-          const bh = 4.6 + rnd() * 4.4;
-          const tilt = 0.10 + rnd() * 0.16;
+          const bh = 4.8 + rnd() * 4.6;
+          const tilt = 0.11 + rnd() * 0.18;
           const yaw = angC + (rnd() - 0.5) * 0.5;
 
           culmEuler.set(tilt, yaw, 0, 'YXZ');
@@ -5907,11 +5992,11 @@
           cIdx++;
 
           for (let k = 0; k < leavesPerCulm; k++) {
-            const frac = 0.38 + (k / (leavesPerCulm - 1)) * 0.60;
+            const frac = 0.36 + (k / (leavesPerCulm - 1)) * 0.62;
             const localY = (frac - 0.5) * bh;
-            const localZ = frac * frac * 0.22 * bh;
-            leafOffset.set((rnd() - 0.5) * 0.32, localY, localZ + (rnd() - 0.5) * 0.32).applyEuler(culmEuler);
-            const lSz = 1.55 + rnd() * 0.78;
+            const localZ = frac * frac * 0.24 * bh;
+            leafOffset.set((rnd() - 0.5) * 0.34, localY, localZ + (rnd() - 0.5) * 0.34).applyEuler(culmEuler);
+            const lSz = 1.58 + rnd() * 0.80;
             instDummy.position.set(bx + leafOffset.x, groundY + bh * 0.44 - 0.35 + leafOffset.y, bz + leafOffset.z);
             instDummy.rotation.set((rnd() - 0.5) * 0.55, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.45);
             instDummy.scale.set(lSz, lSz * 1.08, 1);
@@ -5926,59 +6011,150 @@
       if (bambooLeafInst.instanceColor) bambooLeafInst.instanceColor.needsUpdate = true;
       env.add(bambooCulmInst, bambooLeafInst);
 
-      // 5. CÂY XOÀI / NHÃN VƯỜN CỔ THỤ BÊN NGOÀI (100% TÁN LÁ HỮU CƠ PHÂN NHÁNH — 0% KHỐI CẦU!)
+      // 5. HỆ CÂY PHỐI CẢNH ĐA LOÀI & ĐA SẮC MÀU THỰC TẾ (XOÀI/NHÃN LỘC NON, XOAN/BÀNG TÁN XÒE, CAU/CỌ RỪNG, TÙNG ĐỒI)
       const gardenLeafCards = [];
+      const palmFrondCards = [];
+      const hillConiferCards = [];
       const treeTrunkGeo = new THREE.CylinderGeometry(0.11, 0.24, 2.1, 8);
       const treeBranchGeo = new THREE.CylinderGeometry(0.042, 0.095, 1.4, 6);
       const treeTwigGeo = new THREE.CylinderGeometry(0.018, 0.042, 0.9, 5);
+      const palmTrunkGeo = new THREE.CylinderGeometry(0.055, 0.095, 1.0, 7);
 
-      function addNaturalGardenTree(tx, tz, scale, groundBase = -0.17) {
-        const tr = addMesh(env, treeTrunkGeo, MAT.bark, tx, groundBase + 0.98 * scale, tz);
-        tr.scale.set(scale, scale, scale);
-        tr.rotation.set((rnd() - 0.5) * 0.08, rnd() * Math.PI, (rnd() - 0.5) * 0.08);
+      const TREE_PALETTES = {
+        mango:   { inner: 0x1d4219, mid: 0x3b6d28, top: 0x7da83c, shoot: 0xb0943c }, // Xoài/Nhãn cổ thụ + lộc non vàng ấm
+        xoan:    { inner: 0x355722, mid: 0x628532, top: 0x9ab348, shoot: 0xc8b6d6 }, // Cây Xoan tán xòe + hoa xoan tím nhạt
+        banyan:  { inner: 0x173615, mid: 0x2c5922, top: 0x4f7f34, shoot: 0x739c44 }, // Đa/Sấu tán dày xanh thẫm
+        autumn:  { inner: 0x4e421e, mid: 0x8a6c2d, top: 0xc2933a, shoot: 0xd8a84e }, // Cây lá vàng đồng chuyển mùa
+        blossom: { inner: 0x2d4e24, mid: 0x567838, top: 0xdcd2c2, shoot: 0xf0e4d6 }  // Cây hoa ban/sấu trắng kem
+      };
 
-        const limbs = [
-          [-0.38, 0.24], [0.36, -0.24], [0.16, 0.38], [-0.24, -0.36], [0.02, 0.04]
-        ];
+      function addNaturalGardenTree(tx, tz, scale, species = 'mango', groundBase = -0.17) {
+        const pal = TREE_PALETTES[species] || TREE_PALETTES.mango;
+        const isTallSpreading = species === 'xoan' || species === 'blossom';
+        const trunkHScale = isTallSpreading ? scale * 1.42 : scale;
+        const tr = addMesh(env, treeTrunkGeo, MAT.bark, tx, groundBase + 0.98 * trunkHScale, tz);
+        tr.scale.set(scale * (isTallSpreading ? 0.85 : 1.05), trunkHScale, scale * (isTallSpreading ? 0.85 : 1.05));
+        tr.rotation.set((rnd() - 0.5) * 0.09, rnd() * Math.PI, (rnd() - 0.5) * 0.09);
+
+        const limbs = isTallSpreading
+          ? [[-0.56, 0.30], [0.54, -0.28], [0.22, 0.54], [-0.32, -0.50], [0.04, 0.05]]
+          : [[-0.38, 0.24], [0.36, -0.24], [0.16, 0.38], [-0.24, -0.36], [0.02, 0.04]];
+        const baseYTop = groundBase + (isTallSpreading ? 2.75 : 2.02) * scale;
         limbs.forEach(([dx, dz], li) => {
           const br = addMesh(env, treeBranchGeo, MAT.bark,
-            tx + dx * 0.58 * scale, groundBase + (2.02 + li * 0.06) * scale, tz + dz * 0.58 * scale,
-            dz * 0.78, 0, -dx * 0.78);
-          br.scale.setScalar(scale);
+            tx + dx * 0.62 * scale, baseYTop + li * 0.06 * scale, tz + dz * 0.62 * scale,
+            dz * 0.85, 0, -dx * 0.85);
+          br.scale.setScalar(scale * (isTallSpreading ? 1.15 : 1.0));
 
           const tw = addMesh(env, treeTwigGeo, MAT.bark,
-            tx + dx * 1.12 * scale, groundBase + 2.54 * scale, tz + dz * 1.12 * scale,
-            dz * 0.95, rnd(), -dx * 0.95);
+            tx + dx * 1.20 * scale, baseYTop + 0.54 * scale, tz + dz * 1.20 * scale,
+            dz * 0.98, rnd(), -dx * 0.98);
           tw.scale.setScalar(scale);
 
-          const cx = tx + dx * 1.18 * scale;
-          const cy = groundBase + (2.78 + rnd() * 0.36) * scale;
-          const cz = tz + dz * 1.18 * scale;
-          for (let c = 0; c < 28; c++) {
-            const isInner = c < 7;
-            const spread = isInner ? 0.65 : 1.58;
-            const oy = (rnd() - 0.40) * (isInner ? 0.65 : 1.18) * scale;
-            const colHex = isInner ? 0x2d4c20 : (oy > 0.24 * scale ? 0x9ec479 : (oy < -0.18 * scale ? 0x53773c : 0x7ca25a));
+          const cx = tx + dx * (isTallSpreading ? 1.38 : 1.18) * scale;
+          const cy = baseYTop + (isTallSpreading ? 0.84 : 0.76) * scale + rnd() * 0.32 * scale;
+          const cz = tz + dz * (isTallSpreading ? 1.38 : 1.18) * scale;
+          const countC = isTallSpreading ? 22 : 26;
+          for (let c = 0; c < countC; c++) {
+            const isInner = c < 6;
+            const spread = isInner ? 0.65 : (isTallSpreading ? 1.85 : 1.58);
+            const oy = (rnd() - 0.40) * (isInner ? 0.62 : (isTallSpreading ? 0.95 : 1.18)) * scale;
+            const colHex = isInner ? pal.inner : (c > countC - 5 ? pal.shoot : (oy > 0.20 * scale ? pal.top : pal.mid));
             gardenLeafCards.push({
               x: cx + (rnd() - 0.5) * spread * scale,
               y: cy + oy,
               z: cz + (rnd() - 0.5) * spread * scale,
               rx: (rnd() - 0.5) * 1.15, ry: rnd() * Math.PI * 2, rz: (rnd() - 0.5) * 0.95,
-              w: (1.42 + rnd() * 0.56) * scale, h: (1.32 + rnd() * 0.48) * scale,
+              w: (1.36 + rnd() * 0.54) * scale, h: (1.26 + rnd() * 0.46) * scale,
               col: colHex
             });
           }
         });
       }
 
-      addNaturalGardenTree(-8.8, -8.2, 1.38);
-      addNaturalGardenTree(-10.2, 2.8, 1.18);
-      addNaturalGardenTree(9.8, -7.8, 1.42);
-      addNaturalGardenTree(11.0, 3.2, 1.24);
-      addNaturalGardenTree(-14.2, 13.5, 1.32);
-      addNaturalGardenTree(15.0, 14.5, 1.36);
+      // 5B. Cây Cau / Cọ Đồi Nhiệt Đới chuẩn ảnh thực địa #54264
+      function addTropicalPalm(px, pz, height, groundBase = -0.17) {
+        const leanX = (rnd() - 0.5) * 0.14;
+        const leanZ = (rnd() - 0.5) * 0.14;
+        const tr = addMesh(env, palmTrunkGeo, MAT.bark, px, groundBase + height * 0.5, pz, leanX, rnd() * Math.PI, leanZ);
+        tr.scale.set(1, height, 1);
+        const topX = px + Math.sin(leanZ) * height * 0.42;
+        const topY = groundBase + height;
+        const topZ = pz + Math.sin(leanX) * height * 0.42;
+        const palmCols = [0x3d6e26, 0x568a34, 0x6ea03f, 0x2f591d];
+        for (let f = 0; f < 9; f++) {
+          const ang = (f / 9) * Math.PI * 2 + rnd() * 0.22;
+          const droop = 0.52 + (f % 3) * 0.26;
+          const fLen = 1.45 + rnd() * 0.45;
+          palmFrondCards.push({
+            x: topX + Math.cos(ang) * fLen * 0.46,
+            y: topY + 0.18 - (f % 3) * 0.12,
+            z: topZ + Math.sin(ang) * fLen * 0.46,
+            rx: droop,
+            ry: -ang + Math.PI / 2,
+            rz: (rnd() - 0.5) * 0.18,
+            w: fLen * 0.62,
+            h: fLen,
+            col: palmCols[f % palmCols.length]
+          });
+        }
+      }
 
-      [[-5.25, -8.65], [5.25, -8.65]].forEach(([sx, sz]) => {
+      // 5C. Cây Tùng / Thông Đồi Thường Xanh dáng tháp tự nhiên ở 2 cánh ngoài
+      function addHillsideConifer(cx, cz, scale, groundBase = -0.17) {
+        const tr = addMesh(env, palmTrunkGeo, MAT.bark, cx, groundBase + 1.4 * scale, cz);
+        tr.scale.set(0.75 * scale, 2.8 * scale, 0.75 * scale);
+        const cCols = [0x1a3e1a, 0x265224, 0x35682c, 0x153315];
+        for (let t = 0; t < 12; t++) {
+          const hNorm = t / 11;
+          const y = groundBase + (0.75 + hNorm * 3.4) * scale;
+          const rad = (1 - hNorm * 0.84) * 0.85 * scale;
+          const sz = (0.72 + (1 - hNorm * 0.75) * 0.95) * scale;
+          const cnt = hNorm > 0.78 ? 3 : 4;
+          for (let sub = 0; sub < cnt; sub++) {
+            const ang = t * 1.3 + (sub / cnt) * Math.PI * 2;
+            hillConiferCards.push({
+              x: cx + Math.cos(ang) * rad * 0.55,
+              y,
+              z: cz + Math.sin(ang) * rad * 0.55,
+              rx: 0.28 - hNorm * 0.14,
+              ry: ang,
+              rz: (rnd() - 0.5) * 0.16,
+              w: sz,
+              h: sz * 1.22,
+              col: cCols[(t + sub) % cCols.length]
+            });
+          }
+        }
+      }
+
+      // Bố trí cây phối cảnh đa loài quanh thung lũng (chuẩn phối cảnh ảnh #52648, #54264, #55317)
+      addNaturalGardenTree(-9.2, -8.2, 1.44, 'banyan');
+      addNaturalGardenTree(-10.8, 2.6, 1.22, 'mango');
+      addNaturalGardenTree(-15.5, -2.5, 1.36, 'xoan');
+      addNaturalGardenTree(-13.8, 13.8, 1.34, 'autumn');
+      addNaturalGardenTree(9.8, -7.8, 1.46, 'mango');
+      addNaturalGardenTree(11.4, 3.0, 1.28, 'xoan');
+      addNaturalGardenTree(16.2, -2.2, 1.32, 'blossom');
+      addNaturalGardenTree(15.2, 14.5, 1.38, 'banyan');
+      addNaturalGardenTree(-20.5, 9.5, 1.48, 'mango');
+      addNaturalGardenTree(21.0, 10.2, 1.42, 'autumn');
+
+      // Các khóm Cau / Cọ rừng vùng đồi Minh Đường (#54264)
+      addTropicalPalm(-12.6, 8.8, 3.8);
+      addTropicalPalm(-14.2, 10.2, 3.1);
+      addTropicalPalm(12.8, 8.4, 4.1);
+      addTropicalPalm(14.5, 9.8, 3.3);
+      addTropicalPalm(18.5, 4.5, 4.4);
+
+      // Các cây Tùng / Thông thường xanh tạo nhịp cao thấp tự nhiên hai bên cánh đồi
+      addHillsideConifer(-13.2, -9.2, 1.25);
+      addHillsideConifer(13.6, -9.4, 1.32);
+      addHillsideConifer(-18.2, 1.2, 1.18);
+      addHillsideConifer(18.8, -0.5, 1.22);
+
+      // Bụi cây hoa & bụi lá non tự nhiên 2 góc sau lăng
+      [[-5.25, -8.65], [5.25, -8.65]].forEach(([sx, sz], bIdx) => {
         for (let b = 0; b < 3; b++) {
           const ang = (b / 3) * Math.PI * 2;
           addMesh(env, treeTwigGeo, MAT.bark, sx + Math.cos(ang) * 0.06, 0.26, sz + Math.sin(ang) * 0.06, Math.sin(ang) * 0.3, 0, -Math.cos(ang) * 0.3).scale.setScalar(0.52);
@@ -5989,7 +6165,7 @@
             y: 0.58 + (rnd() - 0.4) * 0.34,
             z: sz + (rnd() - 0.5) * 0.48,
             rx: (rnd() - 0.5) * 0.9, ry: rnd() * Math.PI * 2, rz: (rnd() - 0.5) * 0.8,
-            w: 0.72, h: 0.68, col: c % 2 ? 0x89b065 : 0x5c8040
+            w: 0.72, h: 0.68, col: c % 3 === 0 ? (bIdx === 0 ? 0xa3ba52 : 0xd6c4b0) : (c % 2 ? 0x6d9644 : 0x456b2e)
           });
         }
       });
@@ -6008,38 +6184,82 @@
       if (gardenLeafInst.instanceColor) gardenLeafInst.instanceColor.needsUpdate = true;
       env.add(gardenLeafInst);
 
-      // 6. DÃY NÚI ĐÁ VÔI KARST HÒA BÌNH 5 TẦNG HÙNG VĨ Ở MINH ĐƯỜNG 98° ĐN (CHUẨN ĐỊA HÌNH ẢNH THỰC ĐỊA #45)
-      const karstLayers = [
-        { dist: 46,  h: 7.8,  baseCol: [0.11, 0.19, 0.12], peakCol: [0.17, 0.26, 0.20], xOff: -6,  sharp: 1.50, towerX: -14, towerH: 5.5 },
-        { dist: 66,  h: 15.2, baseCol: [0.14, 0.22, 0.18], peakCol: [0.23, 0.31, 0.30], xOff: 14,  sharp: 1.72, towerX: -18, towerH: 11.5 },
-        { dist: 88,  h: 21.0, baseCol: [0.18, 0.25, 0.26], peakCol: [0.29, 0.36, 0.38], xOff: -20, sharp: 1.82, towerX: 24,  towerH: 8.0 },
-        { dist: 112, h: 26.5, baseCol: [0.23, 0.30, 0.33], peakCol: [0.35, 0.41, 0.45], xOff: 10,  sharp: 1.65, towerX: -8,  towerH: 9.5 },
-        { dist: 138, h: 31.0, baseCol: [0.28, 0.34, 0.39], peakCol: [0.40, 0.46, 0.50], xOff: -4,  sharp: 1.45, towerX: 32,  towerH: 7.0 }
-      ];
-      karstLayers.forEach((layer, lIdx) => {
+      const palmFrondInst = new THREE.InstancedMesh(unitPlane, palmLeafMat, palmFrondCards.length);
+      palmFrondInst.castShadow = !IS_MOBILE;
+      palmFrondInst.receiveShadow = true;
+      palmFrondCards.forEach((pc, idx) => {
+        instDummy.position.set(pc.x, pc.y, pc.z);
+        instDummy.rotation.set(pc.rx, pc.ry, pc.rz);
+        instDummy.scale.set(pc.w, pc.h, 1);
+        instDummy.updateMatrix();
+        palmFrondInst.setMatrixAt(idx, instDummy.matrix);
+        palmFrondInst.setColorAt(idx, instColor.setHex(pc.col).convertSRGBToLinear());
+      });
+      if (palmFrondInst.instanceColor) palmFrondInst.instanceColor.needsUpdate = true;
+      env.add(palmFrondInst);
+
+      const hillConiferInst = new THREE.InstancedMesh(unitPlane, thujaMat, hillConiferCards.length);
+      hillConiferInst.castShadow = !IS_MOBILE;
+      hillConiferInst.receiveShadow = true;
+      hillConiferCards.forEach((hc, idx) => {
+        instDummy.position.set(hc.x, hc.y, hc.z);
+        instDummy.rotation.set(hc.rx, hc.ry, hc.rz);
+        instDummy.scale.set(hc.w, hc.h, 1);
+        instDummy.updateMatrix();
+        hillConiferInst.setMatrixAt(idx, instDummy.matrix);
+        hillConiferInst.setColorAt(idx, instColor.setHex(hc.col).convertSRGBToLinear());
+      });
+      if (hillConiferInst.instanceColor) hillConiferInst.instanceColor.needsUpdate = true;
+      env.add(hillConiferInst);
+
+      // 6. DÃY NÚI ĐÁ VÔI KARST 3D CÓ KHỐI DÀY THẬT BAO QUANH THUNG LŨNG MINH ĐƯỜNG 98° ĐN & 2 CẠNH (CHUẨN ẢNH #54264 & #45)
+      // Dùng lưới địa hình 3D đa hàng (có sườn đón nắng, vách đá vôi xám vàng & thung lũng khuất bóng) thay cho dải phẳng 2D!
+      function buildVolumetricKarstRange(cfg) {
+        const segA = cfg.segA || 96;
+        const segD = 5; // 5 nấc chiều sâu tạo khối núi 3D thực thụ đón ánh nắng theo thời gian thực
         const kPos = [], kCol = [], kIdx = [];
-        const kSeg = 144, kW = 246;
-        for (let ix = 0; ix <= kSeg; ix++) {
-          const x = (ix / kSeg - 0.5) * kW + layer.xOff;
-          const w1 = Math.sin(ix * 0.14 + lIdx * 1.9);
-          const w2 = Math.cos(ix * 0.31 - lIdx * 1.3) * 0.58;
-          const w3 = Math.sin(ix * 0.67 + lIdx * 0.7) * 0.28;
-          const ridge = Math.max(0, (w1 + w2 + w3 + 1.45) / 3.31);
-          // Đỉnh núi đá vôi vòm dốc đứng đặc trưng Yên Thủy - Hòa Bình (ảnh #45)
-          const karstTower = Math.exp(-Math.pow((x - layer.towerX) / 10.5, 2)) * layer.towerH;
-          const peak = (0.16 + 0.84 * Math.pow(ridge, layer.sharp)) * layer.h + karstTower;
-          const zJitter = Math.sin(ix * 0.23 + lIdx) * 3.2;
+        for (let id = 0; id <= segD; id++) {
+          const td = id / segD;
+          // Mặt cắt khối núi: chân trước (0) -> sườn trước (0.35) -> sống đỉnh nhọn (0.55) -> sườn sau (1.0)
+          const profileH = td < 0.55 ? Math.pow(td / 0.55, 1.25) : Math.pow((1 - td) / 0.45, 1.15);
+          const rDist = cfg.dist + (td - 0.5) * cfg.depth;
+          for (let ia = 0; ia <= segA; ia++) {
+            const ta = ia / segA;
+            const ang = cfg.angStart + ta * (cfg.angEnd - cfg.angStart);
+            const w1 = Math.sin(ta * 13.5 + cfg.seed);
+            const w2 = Math.cos(ta * 29.0 - cfg.seed * 1.4) * 0.55;
+            const w3 = Math.sin(ta * 58.0 + cfg.seed * 0.7) * 0.24;
+            const ridge = Math.max(0, (w1 + w2 + w3 + 1.40) / 3.25);
+            // Đỉnh núi đá vôi chóp vòm dốc đứng Yên Thủy - Hòa Bình (#54264 góc phải trên)
+            const tower1 = Math.exp(-Math.pow((ta - cfg.towerT1) / 0.055, 2)) * cfg.towerH1;
+            const tower2 = Math.exp(-Math.pow((ta - cfg.towerT2) / 0.070, 2)) * cfg.towerH2;
+            const edgeFade = Math.sin(ta * Math.PI);
+            const ridgeH = ((0.14 + 0.86 * Math.pow(ridge, cfg.sharp)) * cfg.h + tower1 + tower2) * Math.pow(edgeFade, 0.35);
+            const y = -0.6 + ridgeH * profileH;
+            const jitterR = Math.sin(ta * 37.0 + cfg.seed) * (cfg.depth * 0.12) * profileH;
+            const x = Math.sin(ang) * (rDist + jitterR);
+            const z = Math.cos(ang) * (rDist + jitterR);
+            kPos.push(x, y, z);
 
-          kPos.push(x, -0.8, layer.dist);
-          kCol.push(layer.baseCol[0], layer.baseCol[1], layer.baseCol[2]);
-
-          kPos.push(x, peak, layer.dist + zJitter);
-          const peakShade = 0.92 + 0.10 * Math.cos(ix * 0.45 + lIdx);
-          kCol.push(layer.peakCol[0] * peakShade, layer.peakCol[1] * peakShade, layer.peakCol[2] * peakShade);
+            // Pha màu khoa học: chân núi xanh thẫm hòa thung lũng -> sườn đá vôi lộ thiên -> chóp đỉnh bắt nắng vàng xám nhẹ
+            const hNorm = Math.min(1, y / Math.max(1, cfg.h + cfg.towerH1 * 0.7));
+            const cliffRock = hNorm > 0.52 ? Math.min(1, (hNorm - 0.52) / 0.42) * (0.45 + 0.35 * Math.abs(w2)) : 0;
+            let r = cfg.baseCol[0] * (1 - hNorm) + cfg.peakCol[0] * hNorm;
+            let g = cfg.baseCol[1] * (1 - hNorm) + cfg.peakCol[1] * hNorm;
+            let b = cfg.baseCol[2] * (1 - hNorm) + cfg.peakCol[2] * hNorm;
+            if (cliffRock > 0) {
+              r = r * (1 - cliffRock) + cfg.rockCol[0] * cliffRock;
+              g = g * (1 - cliffRock) + cfg.rockCol[1] * cliffRock;
+              b = b * (1 - cliffRock) + cfg.rockCol[2] * cliffRock;
+            }
+            kCol.push(r, g, b);
+          }
         }
-        for (let ix = 0; ix < kSeg; ix++) {
-          const a = ix * 2, b = a + 1, c = a + 2, d = a + 3;
-          kIdx.push(a, c, b, b, c, d);
+        for (let id = 0; id < segD; id++) {
+          for (let ia = 0; ia < segA; ia++) {
+            const a = id * (segA + 1) + ia, b = a + 1, c = a + segA + 1, d = c + 1;
+            kIdx.push(a, c, b, b, c, d);
+          }
         }
         const kg = new THREE.BufferGeometry();
         kg.setAttribute('position', new THREE.Float32BufferAttribute(kPos, 3));
@@ -6047,10 +6267,19 @@
         kg.setIndex(kIdx);
         kg.computeVertexNormals();
         const km = new THREE.Mesh(kg, new THREE.MeshStandardMaterial({
-          vertexColors: true, roughness: 0.98, metalness: 0.0, side: THREE.DoubleSide
+          vertexColors: true, roughness: 0.96, metalness: 0.0, flatShading: false
         }));
         env.add(km);
-      });
+      }
+
+      // 4 tầng dãy núi Karst 3D ôm vòng cung từ Nam (-X) qua Minh Đường (+Z, 98° ĐN) sang Bắc (+X)
+      const karstRanges = [
+        { dist: 56,  depth: 18, h: 10.5, sharp: 1.55, seed: 1.1, angStart: -1.65, angEnd: 1.65, towerT1: 0.38, towerH1: 6.5,  towerT2: 0.72, towerH2: 5.0,  baseCol: [0.11, 0.21, 0.12], peakCol: [0.19, 0.30, 0.20], rockCol: [0.42, 0.44, 0.40] },
+        { dist: 80,  depth: 24, h: 17.5, sharp: 1.78, seed: 2.6, angStart: -1.80, angEnd: 1.80, towerT1: 0.34, towerH1: 12.5, towerT2: 0.64, towerH2: 8.5,  baseCol: [0.15, 0.24, 0.20], peakCol: [0.25, 0.34, 0.32], rockCol: [0.48, 0.49, 0.47] },
+        { dist: 108, depth: 30, h: 24.5, sharp: 1.88, seed: 4.3, angStart: -1.95, angEnd: 1.95, towerT1: 0.46, towerH1: 11.0, towerT2: 0.26, towerH2: 10.5, baseCol: [0.20, 0.28, 0.28], peakCol: [0.32, 0.39, 0.41], rockCol: [0.50, 0.52, 0.53] },
+        { dist: 142, depth: 34, h: 31.5, sharp: 1.62, seed: 6.1, angStart: -2.10, angEnd: 2.10, towerT1: 0.56, towerH1: 10.0, towerT2: 0.32, towerH2: 9.0,  baseCol: [0.26, 0.33, 0.37], peakCol: [0.39, 0.45, 0.50], rockCol: [0.54, 0.56, 0.59] }
+      ];
+      karstRanges.forEach(buildVolumetricKarstRange);
 
       scene.add(env);
     }
