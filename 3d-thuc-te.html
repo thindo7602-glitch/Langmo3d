@@ -9,16 +9,29 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
   <style>
     :root {
-      --glass-bg: rgba(9, 14, 24, 0.74);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-bg: linear-gradient(165deg, rgba(10, 16, 28, 0.78), rgba(7, 12, 22, 0.70));
+      --glass-border: rgba(253, 230, 138, 0.20);
+      --glass-border-soft: rgba(255, 255, 255, 0.13);
+      --glass-highlight: inset 0 1px 0 rgba(253, 230, 138, 0.22);
       --gold: #f59e0b;
       --gold-soft: #fde68a;
+      --jade: #34d399;
       --text: #f8fafc;
       --muted: #cbd5e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* VIỀN KHUNG ẢNH KIẾN TRÚC DỊU (Cinematic Subtle Vignette - không làm tối sai màu thực tế) */
+    .art-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 62%, rgba(6, 11, 20, 0.24) 100%);
+      transition: opacity 0.35s ease;
+    }
+    body.no-vignette .art-vignette { opacity: 0; }
 
     html, body {
       width: 100%;
@@ -538,10 +551,42 @@
     }
 
     .solar-slider {
-      width: 140px;
-      accent-color: #fbbf24;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 148px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a5f 18%, #f59e0b 27%, #fde68a 42%, #bae6fd 52%, #fcd34d 68%, #ea580c 76%, #1e293b 86%, #0f172a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       cursor: pointer;
-      height: 4px;
+      outline: none;
+    }
+
+    .solar-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #fbbf24 68%, #b45309 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .solar-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    .solar-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #fbbf24 68%, #b45309 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+      cursor: pointer;
     }
 
     .solar-meta {
@@ -710,6 +755,18 @@
 
     <div class="sci-card">
       <div class="sci-card-head">
+        <span>🌦️ Điều Kiện Tự Nhiên Yên Thủy</span>
+        <span id="valWeatherLabel" style="color:#fde68a;font-size:10px;">Nắng trong</span>
+      </div>
+      <div class="perf-seg" role="group" aria-label="Điều kiện thời tiết thực địa">
+        <button class="mini-chip active" data-weather="clear" title="Nắng trong thực địa Hòa Bình (Phím W)">☀️ Nắng trong</button>
+        <button class="mini-chip" data-weather="mist" title="Sương sớm thung lũng đá vôi Hòa Bình">🌫️ Sương sớm</button>
+        <button class="mini-chip" data-weather="overcast" title="Trời râm dịu khuếch tán mềm chuẩn nhiều ảnh chụp thực tế">☁️ Trời râm</button>
+      </div>
+    </div>
+
+    <div class="sci-card">
+      <div class="sci-card-head">
         <span>🔬 Công Cụ Trực Quan &amp; Hiệu Năng</span>
       </div>
       <label class="sci-toggle-row" title="Hiển thị vòng La bàn địa lý 98° ĐN và đường cong quỹ đạo Mặt Trời thực tế từ Bình minh tới Hoàng hôn (Phím C)">
@@ -724,18 +781,23 @@
         <span>💨 Khói hương linh thiêng (Tự nghỉ GPU)</span>
         <input type="checkbox" id="chkSmokeDrawer" checked />
       </label>
+      <label class="sci-toggle-row" title="Khung viền quang học nhẹ tạo chiều sâu ảnh chụp kiến trúc thực tế">
+        <span>🎞️ Khung ảnh kiến trúc dịu</span>
+        <input type="checkbox" id="chkArtVignette" checked />
+      </label>
       <div class="perf-seg" role="group" aria-label="Chế độ đồ họa">
         <button class="mini-chip" data-perf="eco" title="Siêu nhẹ, tiết kiệm pin tối đa cho điện thoại">⚡ Siêu Nhẹ</button>
         <button class="mini-chip active" data-perf="balanced" title="Cân bằng độ nét cao & tốc độ mượt 60 FPS">🚀 Mượt Cao</button>
         <button class="mini-chip" data-perf="ultra" title="Độ phân giải & bóng đổ siêu nét cho máy tính">💎 Siêu Nét</button>
       </div>
       <div class="sci-sub">
-        <strong>Thao tác nhanh:</strong> Kéo trái xoay • Kéo phải trượt • Con lăn thu phóng • Phím <strong>1–9</strong> góc nhìn • <strong>C</strong> La bàn • <strong>V</strong> Tia bóng • <strong>H</strong> Ẩn UI.
+        <strong>Thao tác nhanh:</strong> Kéo trái xoay • Kéo phải trượt • Phím <strong>1–9</strong> góc nhìn • <strong>W</strong> Thời tiết • <strong>C</strong> La bàn • <strong>V</strong> Tia bóng • <strong>H</strong> Ẩn UI.
       </div>
     </div>
   </aside>
 
   <div id="canvas-wrap"></div>
+  <div class="art-vignette" id="artVignette" aria-hidden="true"></div>
 
   <div class="hud-bottom-stack">
     <!-- SOLAR REAL-TIME & SHADOW CONTROLS -->
@@ -936,14 +998,17 @@
     pmrem.dispose();
     scene.environment = dayEnvTex;
 
-    // VÒM TRỜI VẬT LÝ GLSL REAL-TIME (tán xạ Rayleigh/Mie quanh Mặt Trời, mây cao & sao đêm)
+    // VÒM TRỜI VẬT LÝ GLSL REAL-TIME (tán xạ Rayleigh/Mie, Đai Kim Tinh đối ứng, mây tầng cao & sương thung lũng)
     const skyUniforms = {
       uSunDir: { value: new THREE.Vector3(0.4, 0.7, 0.5).normalize() },
       uZenithColor: { value: new THREE.Color(0x4b82c3) },
       uHorizonColor: { value: new THREE.Color(0xd5e5f2) },
       uSunGlowColor: { value: new THREE.Color(0xfff1cc) },
       uSunElevation: { value: 0.5 },
-      uNightFactor: { value: 0.0 }
+      uNightFactor: { value: 0.0 },
+      uCloudCover: { value: 0.48 },
+      uHaze: { value: 0.18 },
+      uTime: { value: 0.0 }
     };
     const skyDomeMat = new THREE.ShaderMaterial({
       uniforms: skyUniforms,
@@ -965,6 +1030,9 @@
         uniform vec3 uSunGlowColor;
         uniform float uSunElevation;
         uniform float uNightFactor;
+        uniform float uCloudCover;
+        uniform float uHaze;
+        uniform float uTime;
         varying vec3 vWorldDir;
 
         float hash21(vec2 p) {
@@ -995,31 +1063,45 @@
 
         void main() {
           vec3 dir = normalize(vWorldDir);
+          vec3 sunD = normalize(uSunDir);
           float h = clamp(dir.y, 0.0, 1.0);
-          float horizonPow = pow(1.0 - h, 2.25);
+          float horizonPow = pow(1.0 - h, 2.20 - uHaze * 0.45);
           vec3 col = mix(uZenithColor, uHorizonColor, horizonPow);
 
-          // Tán xạ Mie quanh Mặt Trời / Mặt Trăng
-          float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
-          float mieBroad = pow(sunDot, 5.0) * (0.36 + 0.34 * (1.0 - smoothstep(0.0, 0.6, uSunElevation)));
-          float mieTight = pow(sunDot, 48.0) * 0.55;
+          // Bất đối xứng khí quyển thực tế: chân trời phía Mặt Trời ấm sáng, phía đối diện mát dịu (Belt of Venus)
+          float horizAlign = dot(normalize(vec2(dir.x, dir.z) + vec2(1e-5)), normalize(vec2(sunD.x, sunD.z) + vec2(1e-5)));
+          float lowSun = (1.0 - smoothstep(0.02, 0.48, uSunElevation)) * (1.0 - uNightFactor * 0.85);
+          float antiSolarBand = max(0.0, -horizAlign) * exp(-abs(h - 0.09) * 14.0) * lowSun;
+          col = mix(col, mix(uZenithColor * 0.72, vec3(0.76, 0.56, 0.66), 0.42), antiSolarBand * 0.34);
+
+          // Tán xạ Mie quanh Mặt Trời / Mặt Trăng (giảm nhẹ khi trời nhiều mây/sương)
+          float sunDot = max(dot(dir, sunD), 0.0);
+          float clearWeight = clamp(1.18 - uCloudCover * 0.52, 0.32, 1.0);
+          float mieBroad = pow(sunDot, 5.0) * (0.34 + 0.36 * lowSun) * clearWeight;
+          float mieTight = pow(sunDot, 52.0) * 0.52 * clearWeight;
           float dayWeight = 1.0 - uNightFactor * 0.72;
           col += uSunGlowColor * (mieBroad + mieTight) * dayWeight;
 
-          // Mây ti & mây tầng cao ráng vàng nghệ thuật (chuẩn ảnh bầu trời Yên Thủy #52648, #53234)
-          if (dir.y > 0.015) {
-            vec2 cloudUv = dir.xz / (dir.y + 0.16) * 1.12;
+          // Mây ti & mây tầng cao trôi êm theo gió thung lũng Yên Thủy (đáp ứng thời tiết nắng/sương/râm)
+          if (dir.y > 0.012) {
+            vec2 drift = vec2(uTime * 0.0045, -uTime * 0.0018);
+            vec2 cloudUv = dir.xz / (dir.y + 0.16) * 1.12 + drift;
             float c1 = fbm(cloudUv + vec2(0.45, -0.22));
-            float c2 = fbm(cloudUv * 2.15 + vec2(-1.2, 0.85));
+            float c2 = fbm(cloudUv * 2.15 + vec2(-1.2, 0.85) - drift * 0.6);
             float cNoise = c1 * 0.72 + c2 * 0.28;
-            float cloudMask = smoothstep(0.45, 0.78, cNoise) * smoothstep(0.015, 0.15, dir.y) * (1.0 - uNightFactor * 0.78);
-            vec3 cloudHighlight = mix(vec3(0.98, 0.99, 1.0), uSunGlowColor * 1.08, 0.42 + 0.50 * pow(sunDot, 2.5));
-            vec3 cloudShadow = mix(uHorizonColor * 0.84, uZenithColor * 0.92, 0.45);
-            vec3 cloudCol = mix(cloudShadow, cloudHighlight, smoothstep(0.42, 0.76, c1));
-            col = mix(col, cloudCol, cloudMask * 0.48);
+            float cThresh = mix(0.56, 0.28, clamp(uCloudCover, 0.0, 1.0));
+            float cloudMask = smoothstep(cThresh, cThresh + 0.30, cNoise) * smoothstep(0.012, 0.15, dir.y) * (1.0 - uNightFactor * 0.78);
+            vec3 cloudHighlight = mix(vec3(0.96, 0.97, 0.99), uSunGlowColor * 1.06, (0.38 + 0.48 * pow(sunDot, 2.5)) * clearWeight);
+            vec3 cloudShadow = mix(uHorizonColor * 0.82, uZenithColor * 0.90, 0.46);
+            vec3 cloudCol = mix(cloudShadow, cloudHighlight, smoothstep(0.38, 0.76, c1));
+            col = mix(col, cloudCol, cloudMask * mix(0.36, 0.78, clamp(uCloudCover, 0.0, 1.0)));
           }
 
-          // Sao đêm nhỏ tròn sắc nét khi Mặt Trời lặn
+          // Sương mù chân trời thung lũng đá vôi Hòa Bình nối liền mạch với FogExp2
+          float valleyMist = pow(1.0 - h, 5.5) * clamp(uHaze, 0.0, 0.85);
+          col = mix(col, uHorizonColor, valleyMist);
+
+          // Sao đêm nhỏ tròn sắc nét khi Mặt Trời lặn & trời quang
           if (uNightFactor > 0.05 && dir.y > 0.04) {
             vec2 starUv = dir.xz / (dir.y + 0.38) * 230.0;
             vec2 starCell = floor(starUv);
@@ -1029,7 +1111,7 @@
               float dStar = length(starF);
               float pin = smoothstep(0.24, 0.03, dStar);
               float sBright = (starRnd - 0.990) / 0.010;
-              col += vec3(0.88, 0.94, 1.0) * pin * sBright * uNightFactor * smoothstep(0.04, 0.25, dir.y) * 0.95;
+              col += vec3(0.88, 0.94, 1.0) * pin * sBright * uNightFactor * clearWeight * smoothstep(0.04, 0.25, dir.y) * 0.95;
             }
           }
 
@@ -1053,13 +1135,13 @@
     sunLight.shadow.mapSize.width = IS_MOBILE ? 1024 : 2048;
     sunLight.shadow.mapSize.height = IS_MOBILE ? 1024 : 2048;
     sunLight.shadow.camera.near = 2;
-    sunLight.shadow.camera.far = 68;
-    sunLight.shadow.camera.left = -10.8;
-    sunLight.shadow.camera.right = 10.8;
-    sunLight.shadow.camera.top = 11.2;
-    sunLight.shadow.camera.bottom = -11.2;
-    sunLight.shadow.bias = -0.00018;
-    sunLight.shadow.normalBias = 0.015;
+    sunLight.shadow.camera.far = 76;
+    sunLight.shadow.camera.left = -12.8;
+    sunLight.shadow.camera.right = 12.8;
+    sunLight.shadow.camera.top = 13.2;
+    sunLight.shadow.camera.bottom = -13.2;
+    sunLight.shadow.bias = -0.00022;
+    sunLight.shadow.normalBias = 0.017;
     scene.add(sunLight);
     scene.add(sunLight.target);
 
@@ -1109,7 +1191,7 @@
 
     const celestialGroup = new THREE.Group();
     const sunOrbMat = new THREE.MeshBasicMaterial({ color: 0xfffde7, fog: false });
-    const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(3.2, 20, 16), sunOrbMat);
+    const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(2.15, 20, 16), sunOrbMat);
     const sunHaloMat = new THREE.SpriteMaterial({
       map: createSunGlowSpriteTex(),
       color: 0xffd57a,
@@ -1120,9 +1202,17 @@
       fog: false
     });
     const sunHalo = new THREE.Sprite(sunHaloMat);
-    sunHalo.scale.set(28, 28, 1);
+    sunHalo.scale.set(24, 24, 1);
     celestialGroup.add(sunOrb, sunHalo);
     scene.add(celestialGroup);
+
+    // Chế độ Điều kiện Tự nhiên / Khí quyển Thực địa Yên Thủy (Hòa Bình)
+    let currentWeatherMode = 'clear'; // 'clear' | 'mist' | 'overcast'
+    const WEATHER_PROFILES = {
+      clear:    { label: 'Nắng trong',      sunMul: 1.00, hemiMul: 1.00, fillMul: 1.00, fogMul: 1.00, cloud: 0.44, haze: 0.16, expDelta: 0.00, haloMul: 1.00 },
+      mist:     { label: 'Sương thung lũng', sunMul: 0.80, hemiMul: 1.16, fillMul: 1.20, fogMul: 2.35, cloud: 0.56, haze: 0.54, expDelta: 0.03, haloMul: 0.82 },
+      overcast: { label: 'Trời râm dịu',    sunMul: 0.44, hemiMul: 1.38, fillMul: 1.48, fogMul: 1.45, cloud: 0.88, haze: 0.30, expDelta: 0.04, haloMul: 0.26 }
+    };
 
     function getSolarTermAndSeason(date) {
       const m = date.getMonth() + 1, d = date.getDate();
@@ -1479,29 +1569,42 @@
 
       let azDeg = solar.azimuthModel;
       let elDeg = solar.elevation;
+      let orbElDeg = solar.elevation;
 
       if (!solar.isDay && !solar.isTwilight) {
         // Mặt Trăng ban đêm: đối diện hướng ngày ở góc cao 34° dịu mắt
         azDeg = (solar.azimuthModel + 180) % 360;
         elDeg = 34;
+        orbElDeg = 34;
       } else {
-        elDeg = Math.max(0.8, solar.elevation);
+        // Quả cầu Mặt Trời đi theo đúng cao độ thực (chìm xuống dưới chân trời khi el < 0°),
+        // còn đèn chiếu giữ góc tối thiểu 1.2° khi còn ánh dương để đổ bóng không suy biến
+        orbElDeg = Math.max(-3.5, solar.elevation);
+        elDeg = Math.max(1.2, solar.elevation);
       }
 
       const radAz = (azDeg * Math.PI) / 180;
       const radEl = (elDeg * Math.PI) / 180;
+      const radOrbEl = (orbElDeg * Math.PI) / 180;
       const dirX = -Math.cos(radEl) * Math.sin(radAz);
       const dirY = Math.sin(radEl);
       const dirZ = Math.cos(radEl) * Math.cos(radAz);
-      lastSolarVec.set(dirX, dirY, dirZ).normalize();
+      const orbX = -Math.cos(radOrbEl) * Math.sin(radAz);
+      const orbY = Math.sin(radOrbEl);
+      const orbZ = Math.cos(radOrbEl) * Math.cos(radAz);
+      lastSolarVec.set(orbX, orbY, orbZ).normalize();
 
-      celestialGroup.position.set(dirX * rOrb, dirY * rOrb, dirZ * rOrb);
+      celestialGroup.position.set(orbX * rOrb, orbY * rOrb, orbZ * rOrb);
+      sunOrb.visible = (!solar.isTwilight) || (solar.elevation > -0.55);
       skyUniforms.uSunDir.value.copy(lastSolarVec);
-      skyUniforms.uSunElevation.value = Math.max(0, Math.sin(radEl));
+      skyUniforms.uSunElevation.value = Math.max(0, Math.sin(Math.max(0, radOrbEl)));
 
-      sunLight.position.set(dirX * rLight, Math.max(2.2, dirY * rLight), dirZ * rLight);
+      sunLight.position.set(dirX * rLight, Math.max(1.8, dirY * rLight), dirZ * rLight);
       sunLight.target.position.set(0, 0, 0);
       sunLight.target.updateMatrixWorld();
+
+      // Ánh sáng bù từ vòm trời đối diện Mặt Trời (anti-solar sky bounce chuẩn vật lý ngoài trời)
+      fillLight.position.set(-dirX * 13.5, Math.max(5.5, 11.5 - dirY * 4.0), -dirZ * 13.5);
 
       const el = solar.elevation;
       let nightFactor = 0;
@@ -1598,10 +1701,33 @@
         lanternGlow = 1.0;
       }
 
-      // Viền sáng nghệ thuật (Rim Light) đặt đối xứng góc nắng tôn khối đá xanh Ninh Bình + ánh nến ấm trong Khám thờ
+      // Áp dụng hệ số Điều kiện Tự nhiên / Khí quyển Yên Thủy (Nắng trong / Sương thung lũng / Trời râm dịu)
+      const wp = WEATHER_PROFILES[currentWeatherMode] || WEATHER_PROFILES.clear;
+      if (solar.isDay || solar.isTwilight) {
+        sunLight.intensity *= wp.sunMul;
+        hemiLight.intensity *= wp.hemiMul;
+        fillLight.intensity *= wp.fillMul;
+        sunHaloMat.opacity *= wp.haloMul;
+        if (currentWeatherMode === 'overcast') {
+          skyUniforms.uZenithColor.value.lerp(new THREE.Color(0x9fb0bf), 0.56);
+          skyUniforms.uHorizonColor.value.lerp(new THREE.Color(0xd2dce4), 0.55);
+          scene.fog.color.lerp(new THREE.Color(0xcad5de), 0.52);
+          sunOrb.visible = false;
+        } else if (currentWeatherMode === 'mist') {
+          skyUniforms.uHorizonColor.value.lerp(new THREE.Color(0xdbe6ee), 0.40);
+          scene.fog.color.lerp(new THREE.Color(0xd4e1ea), 0.44);
+        }
+      }
+      scene.fog.density *= wp.fogMul;
+      renderer.toneMappingExposure += wp.expDelta;
+      skyUniforms.uCloudCover.value = wp.cloud;
+      skyUniforms.uHaze.value = wp.haze;
+
+      // Sắc nhiệt ánh sáng bù bầu trời đối diện & viền sáng nghệ thuật (Rim Light) tôn khối đá xanh Ninh Bình
+      fillLight.color.copy(nightFactor > 0.5 ? new THREE.Color(0x5b7aa8) : lerpColorHex(0x9eb8d6, 0xc9dff2, Math.min(1, Math.max(0, el / 32))));
       rimLight.position.set(-dirX * 14, Math.max(4.0, dirY * 9 + 2.5), -dirZ * 14);
       rimLight.color.copy(nightFactor > 0.5 ? new THREE.Color(0x93c5fd) : lerpColorHex(0xffd49e, 0xe2eef8, Math.min(1, Math.max(0, el / 38))));
-      rimLight.intensity = nightFactor > 0.5 ? 0.22 : (0.28 + 0.14 * Math.max(0, 1 - Math.abs(el - 18) / 26));
+      rimLight.intensity = (nightFactor > 0.5 ? 0.22 : (0.26 + 0.14 * Math.max(0, 1 - Math.abs(el - 18) / 26))) * (currentWeatherMode === 'overcast' ? 0.55 : 1.0);
       altarWarmLight.intensity = 0.16 + lanternGlow * 1.25;
 
       skyUniforms.uNightFactor.value = nightFactor;
@@ -1616,12 +1742,15 @@
       const badgeEl = document.getElementById('solarTimeBadge');
       const sliderEl = document.getElementById('solarSlider');
       const metaEl = document.getElementById('solarMetaText');
+      const weatherLabelEl = document.getElementById('valWeatherLabel');
+      const curWp = WEATHER_PROFILES[currentWeatherMode] || WEATHER_PROFILES.clear;
+      if (weatherLabelEl) weatherLabelEl.textContent = curWp.label;
       if (badgeEl) badgeEl.textContent = `${solar.periodIcon} ${hh}:${mm}`;
       if (sliderEl) sliderEl.value = date.getHours() * 60 + date.getMinutes();
       if (metaEl) {
         metaEl.textContent = solar.isDay
-          ? `${solar.periodLabel} • ${solar.solarTerm.icon} ${solar.solarTerm.name} • Hướng ${Math.round(solar.azimuthGeo)}° (${compassSectorVN(solar.azimuthGeo)}) • Cao ${solar.elevation.toFixed(1)}°`
-          : `${solar.periodLabel} (Không đổ bóng) • ${solar.solarTerm.icon} ${solar.solarTerm.name} • Yên Hòa`;
+          ? `${solar.periodLabel} • ${curWp.label} • ${solar.solarTerm.icon} ${solar.solarTerm.name} • ${Math.round(solar.azimuthGeo)}° (${compassSectorVN(solar.azimuthGeo)}) • Cao ${solar.elevation.toFixed(1)}°`
+          : `${solar.periodLabel} (Không đổ bóng) • ${curWp.label} • ${solar.solarTerm.icon} ${solar.solarTerm.name}`;
       }
 
       const dateInputEl = document.getElementById('solarDateInput');
@@ -4235,28 +4364,28 @@
 
     const MAT = {
       stoneDark: new THREE.MeshStandardMaterial({
-        map: darkStoneT.map, normalMap: darkStoneT.normalMap, normalScale: new THREE.Vector2(0.85, 0.85),
-        roughnessMap: darkStoneT.roughnessMap, roughness: 0.44, metalness: 0.07, envMapIntensity: 0.92
+        map: darkStoneT.map, normalMap: darkStoneT.normalMap, normalScale: new THREE.Vector2(0.88, 0.88),
+        roughnessMap: darkStoneT.roughnessMap, roughness: 0.50, metalness: 0.05, envMapIntensity: 0.84
       }),
       stoneRail: new THREE.MeshStandardMaterial({
-        map: railStoneT.map, normalMap: railStoneT.normalMap, normalScale: new THREE.Vector2(0.75, 0.75),
-        roughnessMap: railStoneT.roughnessMap, roughness: 0.38, metalness: 0.08, envMapIntensity: 0.98
+        map: railStoneT.map, normalMap: railStoneT.normalMap, normalScale: new THREE.Vector2(0.78, 0.78),
+        roughnessMap: railStoneT.roughnessMap, roughness: 0.45, metalness: 0.06, envMapIntensity: 0.88
       }),
       stoneBush: new THREE.MeshStandardMaterial({
         map: bushStoneT.map, normalMap: bushStoneT.normalMap, normalScale: new THREE.Vector2(1.25, 1.25),
-        roughnessMap: bushStoneT.roughnessMap, roughness: 0.92, metalness: 0.02, envMapIntensity: 0.56
+        roughnessMap: bushStoneT.roughnessMap, roughness: 0.92, metalness: 0.02, envMapIntensity: 0.54
       }),
       stoneRoof: new THREE.MeshStandardMaterial({
-        map: roofStoneT.map, normalMap: roofStoneT.normalMap, normalScale: new THREE.Vector2(0.95, 0.95),
-        roughnessMap: roofStoneT.roughnessMap, roughness: 0.44, metalness: 0.07, envMapIntensity: 0.90
+        map: roofStoneT.map, normalMap: roofStoneT.normalMap, normalScale: new THREE.Vector2(0.96, 0.96),
+        roughnessMap: roofStoneT.roughnessMap, roughness: 0.50, metalness: 0.05, envMapIntensity: 0.82
       }),
       tombTop: new THREE.MeshStandardMaterial({
         map: tombTopDeckT.map, normalMap: tombTopDeckT.normalMap, normalScale: new THREE.Vector2(1.55, 1.55),
-        roughnessMap: tombTopDeckT.roughnessMap, roughness: 0.86, metalness: 0.05, envMapIntensity: 0.72
+        roughnessMap: tombTopDeckT.roughnessMap, roughness: 0.86, metalness: 0.04, envMapIntensity: 0.70
       }),
       courtyard: new THREE.MeshStandardMaterial({
         map: paverT.map, normalMap: paverT.normalMap, normalScale: new THREE.Vector2(0.95, 0.95),
-        roughness: 0.76, metalness: 0.04, envMapIntensity: 0.68
+        roughness: 0.78, metalness: 0.03, envMapIntensity: 0.64
       }),
       plannedBorder: new THREE.MeshStandardMaterial({
         map: railStoneT.map, color: 0xc8d0d8, normalMap: railStoneT.normalMap, normalScale: new THREE.Vector2(0.5, 0.5),
@@ -5786,12 +5915,12 @@
       const grassTuftTex = makeFoliageSprigTexture('grass_tuft');
       const flowerBushTex = makeFoliageSprigTexture('flower_bush');
 
-      const thujaMat = new THREE.MeshStandardMaterial({ map: thujaTex, alphaTest: 0.34, side: THREE.DoubleSide, roughness: 0.86 });
-      const bambooLeafMat = new THREE.MeshStandardMaterial({ map: bambooTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.85 });
-      const mangoLeafMat = new THREE.MeshStandardMaterial({ map: mangoTex, alphaTest: 0.32, side: THREE.DoubleSide, roughness: 0.88 });
-      const palmLeafMat = new THREE.MeshStandardMaterial({ map: palmTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.82 });
-      const grassTuftMat = new THREE.MeshStandardMaterial({ map: grassTuftTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.90 });
-      const flowerBushMat = new THREE.MeshStandardMaterial({ map: flowerBushTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.82 });
+      const thujaMat = new THREE.MeshStandardMaterial({ map: thujaTex, alphaTest: 0.34, side: THREE.DoubleSide, roughness: 0.86, envMapIntensity: 0.52 });
+      const bambooLeafMat = new THREE.MeshStandardMaterial({ map: bambooTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.84, envMapIntensity: 0.56 });
+      const mangoLeafMat = new THREE.MeshStandardMaterial({ map: mangoTex, alphaTest: 0.32, side: THREE.DoubleSide, roughness: 0.86, envMapIntensity: 0.52 });
+      const palmLeafMat = new THREE.MeshStandardMaterial({ map: palmTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.80, envMapIntensity: 0.58 });
+      const grassTuftMat = new THREE.MeshStandardMaterial({ map: grassTuftTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.90, envMapIntensity: 0.48 });
+      const flowerBushMat = new THREE.MeshStandardMaterial({ map: flowerBushTex, alphaTest: 0.30, side: THREE.DoubleSide, roughness: 0.80, envMapIntensity: 0.56 });
 
       const instDummy = new THREE.Object3D();
       const instColor = new THREE.Color();
@@ -6363,6 +6492,8 @@
         const gx = Math.cos(ang) * rad;
         const gz = Math.sin(ang) * rad;
         if (Math.abs(gx) < 4.25 && Math.abs(gz) < 6.05) continue;
+        // Giữ hành lang lối đi thoáng tự nhiên ngay trước bậc tam cấp Cổng Tứ Trụ
+        if (Math.abs(gx) < 1.35 && gz > 5.4 && gz < 9.6) continue;
         let gy = -0.17;
         if (gz < mtStartZ) {
           const tz = Math.max(0.01, (mtStartZ - gz) / mtD);
@@ -6392,6 +6523,7 @@
           const ox = fx + (rnd() - 0.5) * 1.45;
           const oz = fz + (rnd() - 0.5) * 1.45;
           if (Math.abs(ox) < 4.35 && Math.abs(oz) < 6.15) continue;
+          if (Math.abs(ox) < 1.55 && oz > 5.4 && oz < 9.8) continue;
           let gy = -0.17;
           if (oz < mtStartZ) {
             const tz = Math.max(0.01, (mtStartZ - oz) / mtD);
@@ -6743,6 +6875,23 @@
     if (chkCompass3D) chkCompass3D.addEventListener('change', (e) => setCompass3DVisible(e.target.checked));
     if (chkShadowVector) chkShadowVector.addEventListener('change', (e) => setShadowVectorVisible(e.target.checked));
 
+    // Bộ chuyển Điều kiện Tự nhiên / Thời tiết Thực địa Yên Thủy & Khung ảnh kiến trúc dịu
+    function applyWeatherMode(mode) {
+      if (!WEATHER_PROFILES[mode]) return;
+      currentWeatherMode = mode;
+      document.querySelectorAll('[data-weather]').forEach(b => b.classList.toggle('active', b.dataset.weather === mode));
+      applySolarAtDate(lastSimDate);
+    }
+    document.querySelectorAll('[data-weather]').forEach(btn => {
+      btn.addEventListener('click', () => applyWeatherMode(btn.dataset.weather));
+    });
+    const chkArtVignette = document.getElementById('chkArtVignette');
+    if (chkArtVignette) {
+      chkArtVignette.addEventListener('change', (e) => {
+        document.body.classList.toggle('no-vignette', !e.target.checked);
+      });
+    }
+
     // Bộ chuyển 3 mức Hiệu Năng Đồ Họa linh hoạt (Siêu nhẹ / Mượt cao / Siêu nét HD)
     let currentPerfTier = IS_MOBILE ? 'eco' : 'balanced';
     const btnCyclePerf = document.getElementById('btnCyclePerf');
@@ -6913,6 +7062,9 @@
       } else if (e.code === 'Space') {
         e.preventDefault();
         toggleSolar24hPlay();
+      } else if (k === 'w') {
+        const wOrder = ['clear', 'mist', 'overcast'];
+        applyWeatherMode(wOrder[(wOrder.indexOf(currentWeatherMode) + 1) % wOrder.length]);
       } else if (k === 'c') {
         setCompass3DVisible(!(chkCompass3D && chkCompass3D.checked));
       } else if (k === 'v') {
@@ -6986,6 +7138,7 @@
       const shouldRender = isTour || solarPlaying24h || hasTween || dirtyFrames > 0 || !firstFrameDone || smokeFrameDue;
 
       if (shouldRender) {
+        skyUniforms.uTime.value = time * 0.001;
         updateSacredSmoke(time * 0.001);
         renderer.render(scene, camera);
         lastIdleRenderMs = time;
