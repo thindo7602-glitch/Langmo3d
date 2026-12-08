@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#6e97c2" />
   <title>Mô Phỏng 3D Thực Tế • Khu Lăng Mộ Gia Tộc Họ Đỗ (7.35m × 11.00m)</title>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -227,14 +227,23 @@
       }
     }
 
-    html, body {
-      position: fixed;
-      inset: 0;
+    html {
       width: 100%;
       height: 100%;
+      min-height: 100vh;
+      min-height: 100lvh;
+      overflow: hidden;
+      background: #486b30;
+    }
+
+    body {
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      min-height: 100lvh;
       overflow: hidden;
       overscroll-behavior: none;
-      background: #0b1220;
+      background: transparent;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--text);
       user-select: none;
@@ -246,14 +255,18 @@
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      width: 100lvw;
+      height: 100vh;
+      height: 100lvh;
+      min-height: calc(100vh + env(safe-area-inset-bottom, 0px));
       touch-action: none;
     }
 
     #canvas-wrap canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
       display: block;
       width: 100% !important;
       height: 100% !important;
@@ -1227,8 +1240,8 @@
     scene.fog = new THREE.FogExp2(0xc7d5df, 0.0038);
 
     const initRect = container.getBoundingClientRect();
-    const initW = Math.max(1, Math.round(initRect.width || window.innerWidth));
-    const initH = Math.max(1, Math.round(initRect.height || window.innerHeight));
+    const initW = Math.max(1, Math.round(Math.max(initRect.width || 0, window.innerWidth, document.documentElement.clientWidth || 0)));
+    const initH = Math.max(1, Math.round(Math.max(initRect.height || 0, window.innerHeight, document.documentElement.clientHeight || 0)));
     const camera = new THREE.PerspectiveCamera(IS_MOBILE && initW < initH ? 52 : 45, initW / initH, 0.12, 420);
     camera.position.set(5.8, 4.3, 9.4);
 
@@ -7412,7 +7425,9 @@
       }
       renderer.setPixelRatio(targetPR);
       const prRect = container.getBoundingClientRect();
-      renderer.setSize(Math.max(1, Math.round(prRect.width || window.innerWidth)), Math.max(1, Math.round(prRect.height || window.innerHeight)), false);
+      const prW = Math.max(1, Math.round(Math.max(prRect.width || 0, window.innerWidth, document.documentElement.clientWidth || 0)));
+      const prH = Math.max(1, Math.round(Math.max(prRect.height || 0, window.innerHeight, document.documentElement.clientHeight || 0)));
+      renderer.setSize(prW, prH, false);
       if (sunLight.shadow.mapSize.width !== shadowSz) {
         sunLight.shadow.mapSize.set(shadowSz, shadowSz);
         if (sunLight.shadow.map) {
@@ -7590,8 +7605,8 @@
 
     function resizeViewport() {
       const rect = container.getBoundingClientRect();
-      const w = Math.max(1, Math.round(rect.width || window.innerWidth));
-      const h = Math.max(1, Math.round(rect.height || window.innerHeight));
+      const w = Math.max(1, Math.round(Math.max(rect.width || 0, window.innerWidth, document.documentElement.clientWidth || 0)));
+      const h = Math.max(1, Math.round(Math.max(rect.height || 0, window.innerHeight, document.documentElement.clientHeight || 0)));
       const targetFov = (IS_MOBILE && w < h) ? 52 : 45;
       if (camera.fov !== targetFov) camera.fov = targetFov;
       camera.aspect = w / h;
