@@ -1021,13 +1021,14 @@
         <span>📍 Yên Hòa, Yên Thủy, Hòa Bình</span>
         <span style="color:#fcd34d;">Tọa 278° TB → 98° ĐN</span>
       </div>
-      <div class="sci-sub">Tọa độ: 20.4222°B, 105.6212°Đ (UTC+7) • Thuật toán NOAA &amp; Khí quyển Kasten–Young</div>
+      <div class="sci-sub">Tọa độ: 20.4222°B, 105.6212°Đ (UTC+7) • NOAA, Jean Meeus Mặt Trăng &amp; Khí quyển Kasten–Young</div>
       <div class="sci-date-row">
-        <input type="date" id="solarDateInput" class="sci-date-input" title="Chọn ngày bất kỳ trong năm để tính chính xác quỹ đạo Mặt Trời & tiết khí" />
+        <input type="date" id="solarDateInput" class="sci-date-input" title="Chọn ngày bất kỳ trong năm để tính chính xác quỹ đạo Mặt Trời, Mặt Trăng & tiết khí" />
         <button class="mini-chip active" data-season="today" title="Đồng bộ đúng ngày giờ hiện tại">Hôm nay</button>
         <button class="mini-chip" data-season="thanhminh" title="Tiết Thanh Minh (05/04)">Thanh Minh</button>
         <button class="mini-chip" data-season="hachi" title="Tiết Hạ Chí (21/06 - Mặt Trời cao nhất)">Hạ Chí</button>
         <button class="mini-chip" data-season="dongchi" title="Tiết Đông Chí (21/12 - Bóng dài nhất)">Đông Chí</button>
+        <button class="mini-chip" data-season="fullmoon" title="Đêm Trăng Rằm sáng trong ngắm Mặt Trăng 3D, Ngân Hà & hồ Minh Đường">🌕 Trăng Rằm</button>
       </div>
       <div class="sci-bento-grid">
         <div class="sci-metric">
@@ -1045,6 +1046,14 @@
         <div class="sci-metric">
           <div class="sci-metric-label">Khối khí &amp; Nhiệt màu</div>
           <div class="sci-metric-val" id="valAirMass">--</div>
+        </div>
+        <div class="sci-metric">
+          <div class="sci-metric-label">Mặt Trăng &amp; Tuần trăng</div>
+          <div class="sci-metric-val" id="valLunarPhase">--</div>
+        </div>
+        <div class="sci-metric">
+          <div class="sci-metric-label">Bức xạ thực địa (DNI)</div>
+          <div class="sci-metric-val" id="valIrradiance">--</div>
         </div>
         <div class="sci-metric">
           <div class="sci-metric-label">Bình minh / Chính ngọ</div>
@@ -1094,9 +1103,13 @@
         <span>📐 Tia chiếu nắng &amp; Thước Vector bóng đổ</span>
         <input type="checkbox" id="chkShadowVector" />
       </label>
-      <label class="sci-toggle-row" title="Bật/Tắt khói hương linh thiêng tự động nghỉ 0% GPU khi dừng thao tác">
-        <span>💨 Khói hương linh thiêng (Tự nghỉ GPU)</span>
+      <label class="sci-toggle-row" title="Bật/Tắt khói hương linh thiêng GPU siêu nhẹ tự động nghỉ 0% GPU khi dừng thao tác">
+        <span>💨 Khói hương linh thiêng (GPU Siêu nhẹ)</span>
         <input type="checkbox" id="chkSmokeDrawer" checked />
+      </label>
+      <label class="sci-toggle-row" title="Hiệu ứng tự nhiên động GPU: Sóng nước hồ Minh Đường, tia nắng xiên, sương thung lũng, chim bay & đom đóm đêm">
+        <span>🌊 Sinh khí thiên nhiên (Nước, Tia nắng, Chim, Đom đóm)</span>
+        <input type="checkbox" id="chkNatureFx" checked />
       </label>
       <label class="sci-toggle-row" title="Hiển thị 27 điểm sáng lục lăng xanh ngọc xem nhanh ảnh thực tế & thuyết minh (Phím A)">
         <span>✨ 27 Điểm ảnh thực tế cấu kiện</span>
@@ -1169,7 +1182,8 @@
       <button class="cam-btn" data-cam="small" title="Cận cảnh Mộ Nhỏ Đỗ Thị Tân (Phím 6)">🪦 Mộ Nhỏ</button>
       <button class="cam-btn" data-cam="fence" title="Tường rào đá 8 khuông sen (Phím 7)">🧱 Rào 8 Khuông</button>
       <button class="cam-btn" data-cam="rear" title="Góc nhìn Tọa Sơn sau lăng nhìn ra Minh Đường 98° ĐN (Phím 8)">🏞️ Sau Lăng</button>
-      <button class="cam-btn" data-cam="sky" title="Ngước nhìn bầu trời & Mặt Trời thực tế">☀️ Ngắm Trời</button>
+      <button class="cam-btn" data-cam="minhduong" title="Phối cảnh lối đá, Hồ Minh Đường phản chiếu thiên văn & dãy núi Karst (Phím 0)">🌊 Minh Đường</button>
+      <button class="cam-btn" data-cam="sky" title="Ngước nhìn bầu trời, Mặt Trời, Mặt Trăng & Dải Ngân Hà thực tế">🌌 Ngắm Trời</button>
       <button class="cam-btn" data-cam="top" title="Mặt bằng quy hoạch vuông góc từ trên cao (Phím 9)">📐 Mặt Bằng</button>
       <div class="dock-sep"></div>
       <button class="cam-btn" id="btnTour" title="Bay điện ảnh mượt mà qua toàn bộ công trình">🎬 Điện Ảnh</button>
@@ -1181,8 +1195,8 @@
 
   <div class="hud-note">
     <strong>Nghệ Thuật 3D Thực Tế • Đá Xanh Ninh Bình</strong><br />
-    • Phù điêu Sobel Normal Map 3D & 8 khuông sen chuẩn ảnh thật<br />
-    • Núi đồi tre nứa Hòa Bình, 31 ô khảm đá & ánh sáng thời gian thực
+    • Phối cảnh Tọa Sơn – Minh Đường: Hồ tụ thủy, lối đá & núi Karst sương sớm<br />
+    • Vật lý thiên văn thực: Mặt Trời NOAA, Pha Mặt Trăng 3D, Sao Bắc Đẩu & Ngân Hà
   </div>
 
   <button class="hud-toggle-btn" id="btnToggleHud" title="Ẩn/Hiện thanh điều khiển">👁️</button>
@@ -1280,17 +1294,34 @@
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.075;
+    controls.dampingFactor = 0.068;
+    controls.rotateSpeed = 0.78;
+    controls.zoomSpeed = 0.92;
+    controls.panSpeed = 0.82;
     controls.minPolarAngle = 0.04;
     controls.maxPolarAngle = Math.PI * 0.84;
     controls.screenSpacePanning = true;
     controls.minDistance = 0.85;
-    controls.maxDistance = 54;
+    controls.maxDistance = 64;
     controls.target.set(0, 0.95, -0.45);
     let baseTargetY = 0.95;
 
     let dirtyFrames = 10;
     let lastActiveTimeMs = performance.now();
+    let natureFxEnabled = true;
+    // Liên kết đồng bộ tức thời giữa vật lý thiên văn & các lớp phối cảnh động GPU
+    const astroEnvLinks = {
+      waterUniforms: null,
+      mistUniforms: null,
+      godRayUniforms: null,
+      motesUniforms: null,
+      birdsUniforms: null,
+      birdsMesh: null,
+      godRayMesh: null,
+      mistGroup: null,
+      motesPoints: null,
+      waterMesh: null
+    };
     function markDirty(frames = 8) {
       if (frames > dirtyFrames) dirtyFrames = frames;
       lastActiveTimeMs = performance.now();
@@ -1301,6 +1332,13 @@
     renderer.domElement.addEventListener('wheel', () => markDirty(14), { passive: true });
     renderer.domElement.addEventListener('touchstart', () => markDirty(14), { passive: true });
     window.addEventListener('keydown', () => { lastActiveTimeMs = performance.now(); }, { passive: true });
+
+    // Bộ đệm Color & Vector tái sử dụng 0 cấp phát (Zero-GC Allocation cho 60 FPS mượt mà)
+    const _colA = new THREE.Color();
+    const _colB = new THREE.Color();
+    const _colC = new THREE.Color();
+    const _vecTmpA = new THREE.Vector3();
+    const _vecTmpB = new THREE.Vector3();
 
     function createPhotorealisticSkyTex(mode = 'day') {
       const c = document.createElement('canvas');
@@ -1345,16 +1383,22 @@
     pmrem.dispose();
     scene.environment = dayEnvTex;
 
-    // VÒM TRỜI VẬT LÝ GLSL REAL-TIME (tán xạ Rayleigh/Mie, Đai Kim Tinh đối ứng, mây tầng cao & sương thung lũng)
+    // VÒM TRỜI VẬT LÝ THIÊN VĂN GLSL REAL-TIME (Tán xạ Rayleigh/Mie/Ozone Chappuis, Đai Kim Tinh,
+    // Mây đa tầng có viền ánh Trăng/Nắng, Dải Ngân Hà quay theo giờ sao LMST & Sương thung lũng)
     const skyUniforms = {
       uSunDir: { value: new THREE.Vector3(0.4, 0.7, 0.5).normalize() },
+      uMoonDir: { value: new THREE.Vector3(-0.4, 0.5, -0.5).normalize() },
+      uMoonIllum: { value: 0.5 },
       uZenithColor: { value: new THREE.Color(0x4b82c3) },
       uHorizonColor: { value: new THREE.Color(0xd5e5f2) },
       uSunGlowColor: { value: new THREE.Color(0xfff1cc) },
       uSunElevation: { value: 0.5 },
       uNightFactor: { value: 0.0 },
       uCloudCover: { value: 0.48 },
+      uCloudDetail: { value: IS_MOBILE ? 0.0 : 1.0 },
       uHaze: { value: 0.18 },
+      uGalacticPole: { value: new THREE.Vector3(0.2, 0.8, 0.55).normalize() },
+      uGalacticCenter: { value: new THREE.Vector3(-0.6, 0.4, 0.68).normalize() },
       uTime: { value: 0.0 }
     };
     const skyDomeMat = new THREE.ShaderMaterial({
@@ -1372,13 +1416,18 @@
       `,
       fragmentShader: `
         uniform vec3 uSunDir;
+        uniform vec3 uMoonDir;
+        uniform float uMoonIllum;
         uniform vec3 uZenithColor;
         uniform vec3 uHorizonColor;
         uniform vec3 uSunGlowColor;
         uniform float uSunElevation;
         uniform float uNightFactor;
         uniform float uCloudCover;
+        uniform float uCloudDetail;
         uniform float uHaze;
+        uniform vec3 uGalacticPole;
+        uniform vec3 uGalacticCenter;
         uniform float uTime;
         varying vec3 vWorldDir;
 
@@ -1397,13 +1446,15 @@
           float d = hash21(i + vec2(1.0, 1.0));
           return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
         }
-        float fbm(vec2 p) {
-          float v = 0.0;
-          float a = 0.5;
-          for (int i = 0; i < 4; i++) {
-            v += a * noise2(p);
-            p *= 2.04;
-            a *= 0.5;
+        float fbm3(vec2 p) {
+          float v = 0.52 * noise2(p);
+          p *= 2.07;
+          v += 0.28 * noise2(p);
+          p *= 2.03;
+          v += 0.14 * noise2(p);
+          if (uCloudDetail > 0.5) {
+            p *= 2.01;
+            v += 0.06 * noise2(p);
           }
           return v;
         }
@@ -1411,66 +1462,85 @@
         void main() {
           vec3 dir = normalize(vWorldDir);
           vec3 sunD = normalize(uSunDir);
+          vec3 moonD = normalize(uMoonDir);
           float h = clamp(dir.y, 0.0, 1.0);
-          float horizonPow = pow(1.0 - h, 2.20 - uHaze * 0.45);
+          float horizonPow = pow(1.0 - h, 2.25 - uHaze * 0.45);
           vec3 col = mix(uZenithColor, uHorizonColor, horizonPow);
 
-          // Bất đối xứng khí quyển thực tế: chân trời phía Mặt Trời ấm sáng, phía đối diện mát dịu (Belt of Venus)
+          // Bất đối xứng khí quyển thực tế: Đai Kim Tinh (Belt of Venus) & bóng Trái Đất đối ứng lúc Bình minh / Hoàng hôn
           float horizAlign = dot(normalize(vec2(dir.x, dir.z) + vec2(1e-5)), normalize(vec2(sunD.x, sunD.z) + vec2(1e-5)));
-          float lowSun = (1.0 - smoothstep(0.02, 0.48, uSunElevation)) * (1.0 - uNightFactor * 0.85);
-          float antiSolarBand = max(0.0, -horizAlign) * exp(-abs(h - 0.09) * 14.0) * lowSun;
-          col = mix(col, mix(uZenithColor * 0.72, vec3(0.76, 0.56, 0.66), 0.42), antiSolarBand * 0.34);
+          float lowSun = (1.0 - smoothstep(0.01, 0.46, uSunElevation)) * (1.0 - uNightFactor * 0.85);
+          float antiSolarBand = max(0.0, -horizAlign) * exp(-abs(h - 0.095) * 14.5) * lowSun;
+          float earthShadow = max(0.0, -horizAlign) * smoothstep(0.075, 0.0, h) * lowSun * 0.42;
+          col = mix(col, mix(uZenithColor * 0.72, vec3(0.78, 0.54, 0.66), 0.45), antiSolarBand * 0.38);
+          col = mix(col, vec3(0.11, 0.16, 0.28), earthShadow * 0.55);
 
-          // Tán xạ Mie quanh Mặt Trời / Mặt Trăng (giảm nhẹ khi trời nhiều mây/sương)
+          // Tán xạ Mie Mặt Trời (vầng hào quang khí quyển giảm dần khi nhiều mây)
           float sunDot = max(dot(dir, sunD), 0.0);
-          float clearWeight = clamp(1.18 - uCloudCover * 0.52, 0.32, 1.0);
-          float mieBroad = pow(sunDot, 5.0) * (0.34 + 0.36 * lowSun) * clearWeight;
-          float mieTight = pow(sunDot, 52.0) * 0.52 * clearWeight;
-          float dayWeight = 1.0 - uNightFactor * 0.72;
+          float clearWeight = clamp(1.18 - uCloudCover * 0.54, 0.30, 1.0);
+          float mieBroad = pow(sunDot, 5.0) * (0.34 + 0.40 * lowSun) * clearWeight;
+          float mieTight = pow(sunDot, 64.0) * 0.58 * clearWeight;
+          float dayWeight = 1.0 - uNightFactor * 0.94;
           col += uSunGlowColor * (mieBroad + mieTight) * dayWeight;
 
-          // Mây ti & mây tầng cao trôi êm theo gió thung lũng Yên Thủy (đáp ứng thời tiết nắng/sương/râm)
+          // Quầng tán xạ ánh Trăng thực tế trên bầu trời đêm (tỷ lệ thuận với độ sáng tuần trăng uMoonIllum)
+          float moonUp = smoothstep(-0.04, 0.10, moonD.y);
+          float moonDot = max(dot(dir, moonD), 0.0);
+          float moonHalo = (pow(moonDot, 12.0) * 0.16 + pow(moonDot, 90.0) * 0.34) * (0.15 + 0.85 * uMoonIllum) * moonUp * (0.35 + 0.65 * uNightFactor) * clearWeight;
+          col += vec3(0.68, 0.80, 0.98) * moonHalo;
+
+          // Dải Ngân Hà (Milky Way) & nền sao tinh vân quay thực theo giờ sao địa phương LMST
+          if (uNightFactor > 0.18 && dir.y > 0.03) {
+            float galLat = dot(dir, normalize(uGalacticPole));
+            float band = exp(-galLat * galLat * 26.0);
+            float coreAlign = 0.55 + 0.45 * max(0.0, dot(dir, normalize(uGalacticCenter)));
+            vec3 galRight = normalize(cross(normalize(uGalacticPole), normalize(uGalacticCenter)));
+            vec2 galUv = vec2(dot(dir, normalize(uGalacticCenter)), dot(dir, galRight)) * 3.8;
+            float dust = fbm3(galUv * 2.1 + vec2(1.4, -0.7));
+            float rift = smoothstep(0.36, 0.66, dust) * (1.0 - 0.55 * exp(-galLat * galLat * 140.0));
+            float airExtinct = smoothstep(0.03, 0.24, dir.y);
+            float moonWash = 1.0 - 0.58 * uMoonIllum * moonUp;
+            float mwVis = uNightFactor * clearWeight * airExtinct * moonWash;
+            vec3 mwCol = mix(vec3(0.24, 0.34, 0.54), vec3(0.58, 0.64, 0.78), coreAlign) * band * rift * 0.32 * mwVis;
+            col += mwCol;
+          }
+
+          // Mây ti & mây tích tầng cao trôi êm theo gió thung lũng Yên Thủy (đón sáng Mặt Trời ngày & viền bạc Mặt Trăng đêm)
           if (dir.y > 0.012) {
-            vec2 drift = vec2(uTime * 0.0045, -uTime * 0.0018);
-            vec2 cloudUv = dir.xz / (dir.y + 0.16) * 1.12 + drift;
-            float c1 = fbm(cloudUv + vec2(0.45, -0.22));
-            float c2 = fbm(cloudUv * 2.15 + vec2(-1.2, 0.85) - drift * 0.6);
-            float cNoise = c1 * 0.72 + c2 * 0.28;
-            float cThresh = mix(0.56, 0.28, clamp(uCloudCover, 0.0, 1.0));
-            float cloudMask = smoothstep(cThresh, cThresh + 0.30, cNoise) * smoothstep(0.012, 0.15, dir.y) * (1.0 - uNightFactor * 0.78);
-            vec3 cloudHighlight = mix(vec3(0.96, 0.97, 0.99), uSunGlowColor * 1.06, (0.38 + 0.48 * pow(sunDot, 2.5)) * clearWeight);
-            vec3 cloudShadow = mix(uHorizonColor * 0.82, uZenithColor * 0.90, 0.46);
-            vec3 cloudCol = mix(cloudShadow, cloudHighlight, smoothstep(0.38, 0.76, c1));
-            col = mix(col, cloudCol, cloudMask * mix(0.36, 0.78, clamp(uCloudCover, 0.0, 1.0)));
+            vec2 drift = vec2(uTime * 0.0042, -uTime * 0.0017);
+            vec2 cloudUv = dir.xz / (dir.y + 0.165) * 1.14 + drift;
+            float c1 = fbm3(cloudUv + vec2(0.45, -0.22));
+            float c2 = fbm3(cloudUv * 2.18 + vec2(-1.2, 0.85) - drift * 0.55);
+            float cNoise = c1 * 0.70 + c2 * 0.30;
+            float cThresh = mix(0.57, 0.27, clamp(uCloudCover, 0.0, 1.0));
+            float cloudMask = smoothstep(cThresh, cThresh + 0.30, cNoise) * smoothstep(0.012, 0.145, dir.y);
+
+            vec3 dayHi = mix(vec3(0.97, 0.98, 1.0), uSunGlowColor * 1.07, (0.38 + 0.48 * pow(sunDot, 2.5)) * clearWeight);
+            vec3 dayLo = mix(uHorizonColor * 0.82, uZenithColor * 0.90, 0.46);
+            vec3 dayCloud = mix(dayLo, dayHi, smoothstep(0.36, 0.76, c1));
+
+            // Mây đêm có viền bạc quanh Mặt Trăng
+            float moonSilver = pow(moonDot, 6.0) * (0.25 + 0.75 * uMoonIllum) * moonUp;
+            vec3 nightCloud = mix(vec3(0.04, 0.07, 0.13), vec3(0.26, 0.36, 0.52), smoothstep(0.40, 0.78, c1) * (0.22 + 0.78 * moonSilver));
+            vec3 cloudCol = mix(dayCloud, nightCloud, uNightFactor);
+            float nightCloudAlpha = mix(1.0, 0.46 + 0.32 * uMoonIllum * moonUp, uNightFactor);
+            col = mix(col, cloudCol, cloudMask * mix(0.38, 0.80, clamp(uCloudCover, 0.0, 1.0)) * nightCloudAlpha);
           }
 
           // Sương mù chân trời thung lũng đá vôi Hòa Bình nối liền mạch với FogExp2
-          float valleyMist = pow(1.0 - h, 5.5) * clamp(uHaze, 0.0, 0.85);
+          float valleyMist = pow(1.0 - h, 5.4) * clamp(uHaze, 0.0, 0.88);
           col = mix(col, uHorizonColor, valleyMist);
-
-          // Sao đêm nhỏ tròn sắc nét khi Mặt Trời lặn & trời quang
-          if (uNightFactor > 0.05 && dir.y > 0.04) {
-            vec2 starUv = dir.xz / (dir.y + 0.38) * 230.0;
-            vec2 starCell = floor(starUv);
-            vec2 starF = fract(starUv) - 0.5;
-            float starRnd = hash21(starCell);
-            if (starRnd > 0.990) {
-              float dStar = length(starF);
-              float pin = smoothstep(0.24, 0.03, dStar);
-              float sBright = (starRnd - 0.990) / 0.010;
-              col += vec3(0.88, 0.94, 1.0) * pin * sBright * uNightFactor * clearWeight * smoothstep(0.04, 0.25, dir.y) * 0.95;
-            }
-          }
 
           // Vùng dưới chân trời dịu hòa vào sương mù địa hình
           if (dir.y < 0.0) {
-            col = mix(uHorizonColor, uHorizonColor * 0.65, clamp(-dir.y * 4.0, 0.0, 1.0));
+            col = mix(uHorizonColor, uHorizonColor * 0.64, clamp(-dir.y * 4.2, 0.0, 1.0));
           }
           gl_FragColor = vec4(col, 1.0);
         }
       `
     });
-    const skyDomeMesh = new THREE.Mesh(new THREE.SphereGeometry(210, 36, 24), skyDomeMat);
+    const skyDomeMesh = new THREE.Mesh(new THREE.SphereGeometry(210, 32, 20), skyDomeMat);
+    skyDomeMesh.frustumCulled = false;
     scene.add(skyDomeMesh);
 
     const hemiLight = new THREE.HemisphereLight(0xeef6fc, 0x5c5b4f, 0.68);
@@ -1506,11 +1576,11 @@
     altarWarmLight.position.set(0, 1.25, -4.85);
     scene.add(altarWarmLight);
 
-    // ĐÈN LỒNG GÓC ĐÁ SÁNG ẤM KHI HOÀNG HÔN & BAN ĐÊM
+    // ĐÈN LỒNG GÓC ĐÁ & ĐÈN ĐÁ LỐI VÀO SÁNG ẤM KHI HOÀNG HÔN & BAN ĐÊM
     const lanternGlowMats = [];
     const lanternNightLights = [];
 
-    // QUẢ CẦU MẶT TRỜI / MẶT TRĂNG & HÀO QUANG KHÍ QUYỂN (Yên Hòa, Yên Thủy, Hòa Bình • 20.4222°N, 105.6212°E • 98° ĐN)
+    // HỆ THIÊN THỂ THỰC ĐỊA: MẶT TRỜI NOAA + MẶT TRĂNG 3D PHA THỰC JEAN MEEUS + THIÊN CẦU SAO QUAY THEO LMST
     const SOLAR_GEO = {
       name: 'Yên Hòa, Yên Thủy, Hòa Bình',
       lat: 20.4222,
@@ -1518,13 +1588,20 @@
       gateAzimuth: 98.0
     };
 
+    function geoAzElToWorldVec(azGeoDeg, elDeg, targetVec) {
+      const azModelRad = ((azGeoDeg - SOLAR_GEO.gateAzimuth + 360) % 360) * Math.PI / 180;
+      const elRad = elDeg * Math.PI / 180;
+      const cosEl = Math.cos(elRad);
+      return targetVec.set(-cosEl * Math.sin(azModelRad), Math.sin(elRad), cosEl * Math.cos(azModelRad));
+    }
+
     function createSunGlowSpriteTex() {
       const s = 256;
       const c = document.createElement('canvas');
       c.width = c.height = s;
       const ctx = c.getContext('2d');
       const g = ctx.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2);
-      g.addColorStop(0.00, 'rgba(255, 254, 240, 1.0)');
+      g.addColorStop(0.00, 'rgba(255, 254, 242, 1.0)');
       g.addColorStop(0.14, 'rgba(255, 236, 179, 0.88)');
       g.addColorStop(0.36, 'rgba(251, 191, 36, 0.34)');
       g.addColorStop(0.70, 'rgba(245, 158, 11, 0.08)');
@@ -1536,11 +1613,12 @@
       return tex;
     }
 
+    const sunGlowTex = createSunGlowSpriteTex();
     const celestialGroup = new THREE.Group();
     const sunOrbMat = new THREE.MeshBasicMaterial({ color: 0xfffde7, fog: false });
     const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(2.15, 20, 16), sunOrbMat);
     const sunHaloMat = new THREE.SpriteMaterial({
-      map: createSunGlowSpriteTex(),
+      map: sunGlowTex,
       color: 0xffd57a,
       transparent: true,
       opacity: 0.92,
@@ -1553,12 +1631,253 @@
     celestialGroup.add(sunOrb, sunHalo);
     scene.add(celestialGroup);
 
+    // MẶT TRĂNG 3D PHA THỰC GLSL (Lommel-Seeliger + Biển tối Maria + Earthshine + Ửng đỏ chân trời)
+    const moonGroup = new THREE.Group();
+    const moonUniforms = {
+      uSunDir: { value: new THREE.Vector3(0.4, 0.7, 0.5).normalize() },
+      uDayBlend: { value: 0.0 },
+      uHorizonTint: { value: new THREE.Color(0xf6f8fc) },
+      uOpacity: { value: 1.0 }
+    };
+    const moonOrbMat = new THREE.ShaderMaterial({
+      uniforms: moonUniforms,
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+      vertexShader: `
+        varying vec3 vNormalWorld;
+        varying vec3 vLocalPos;
+        void main() {
+          vLocalPos = normalize(position);
+          vNormalWorld = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uSunDir;
+        uniform float uDayBlend;
+        uniform vec3 uHorizonTint;
+        uniform float uOpacity;
+        varying vec3 vNormalWorld;
+        varying vec3 vLocalPos;
+
+        float h31(vec3 p) {
+          p = fract(p * 0.3183099 + 0.1);
+          p *= 17.0;
+          return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+        }
+        float vnoise3(vec3 x) {
+          vec3 i = floor(x);
+          vec3 f = fract(x);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(mix(h31(i + vec3(0,0,0)), h31(i + vec3(1,0,0)), f.x),
+                mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y),
+            mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x),
+                mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y),
+            f.z
+          );
+        }
+        void main() {
+          vec3 n = normalize(vNormalWorld);
+          vec3 p = normalize(vLocalPos);
+          // Bề mặt biển tối (Lunar Maria) & cao nguyên hố thiên thạch
+          float maria = vnoise3(p * 3.1 + vec3(1.2, -0.5, 0.8)) * 0.68 + vnoise3(p * 6.8) * 0.32;
+          float crater = vnoise3(p * 16.0);
+          float albedo = mix(0.58, 0.96, smoothstep(0.36, 0.66, maria)) * (0.90 + 0.14 * crater);
+          vec3 rockCol = mix(vec3(0.68, 0.72, 0.78), vec3(0.95, 0.94, 0.90), smoothstep(0.35, 0.72, maria)) * albedo;
+
+          // Pha chiếu sáng thực từ hướng Mặt Trời uSunDir + phản xạ Lommel-Seeliger mềm
+          float ndl = dot(n, normalize(uSunDir));
+          float lit = smoothstep(-0.04, 0.18, ndl) * (0.42 + 0.58 * pow(max(ndl, 0.0), 0.55));
+          float earthshine = (1.0 - uDayBlend) * 0.042;
+          vec3 col = rockCol * (lit + earthshine) * uHorizonTint * 1.18;
+
+          // Ban ngày chỉ phần được nắng chiếu mới hiện rõ trên nền trời xanh
+          float alpha = mix(1.0, smoothstep(0.06, 0.32, lit) * 0.72, uDayBlend) * uOpacity;
+          if (alpha < 0.01) discard;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+    const moonOrb = new THREE.Mesh(new THREE.SphereGeometry(2.35, 22, 16), moonOrbMat);
+    const moonHaloMat = new THREE.SpriteMaterial({
+      map: sunGlowTex,
+      color: 0xa5c8f8,
+      transparent: true,
+      opacity: 0.42,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false
+    });
+    const moonHalo = new THREE.Sprite(moonHaloMat);
+    moonHalo.scale.set(19, 19, 1);
+    moonGroup.add(moonOrb, moonHalo);
+    scene.add(moonGroup);
+
+    // THIÊN CẦU SAO THỰC ĐỊA QUAY THEO GIỜ SAO ĐỊA PHƯƠNG LMST (Tâm quay = Sao Bắc Đẩu Polaris 0°B, Cao 20.4222°)
+    const starUniforms = {
+      uOpacity: { value: 0.0 },
+      uTime: { value: 0.0 },
+      uPixelRatio: { value: renderer.getPixelRatio() }
+    };
+    const celestialPoleRig = new THREE.Group();
+    {
+      const uNcp = geoAzElToWorldVec(0, SOLAR_GEO.lat, new THREE.Vector3()).normalize();
+      const uMerid = geoAzElToWorldVec(180, 90 - SOLAR_GEO.lat, new THREE.Vector3()).normalize();
+      const uEast = geoAzElToWorldVec(90, 0, new THREE.Vector3()).normalize();
+      const basis = new THREE.Matrix4().makeBasis(uMerid, uNcp, uEast);
+      celestialPoleRig.quaternion.setFromRotationMatrix(basis);
+    }
+    const starFieldPoints = (() => {
+      // Danh mục các sao sáng & chòm sao tiêu biểu (RA giờ, Dec độ, độ sáng 0.6..1.5, màu B-V hex)
+      const brightCatalog = [
+        // Sao Bắc Đẩu (Polaris) & Bắc Đẩu Thất Tinh (Big Dipper)
+        [2.53,  89.26, 1.38, 0xfff6dc], // Polaris
+        [11.06, 61.75, 1.18, 0xffd2a1], // Dubhe
+        [11.03, 56.38, 1.05, 0xe8f2ff], // Merak
+        [11.90, 53.69, 1.02, 0xe6f0ff], // Phecda
+        [12.26, 57.03, 0.92, 0xe6f0ff], // Megrez
+        [12.90, 55.96, 1.18, 0xebf3ff], // Alioth
+        [13.40, 54.93, 1.08, 0xeef5ff], // Mizar
+        [13.79, 49.31, 1.15, 0xd4e6ff], // Alkaid
+        // Chòm Lạp Hộ (Orion)
+        [5.92,   7.41, 1.48, 0xffad6b], // Betelgeuse (siêu khổng lồ đỏ)
+        [5.24,  -8.20, 1.46, 0xc7e0ff], // Rigel (xanh sáng)
+        [5.42,   6.35, 1.15, 0xd6e8ff], // Bellatrix
+        [5.53,  -0.30, 1.12, 0xd8ebff], // Mintaka
+        [5.60,  -1.20, 1.20, 0xd6e9ff], // Alnilam
+        [5.68,  -1.94, 1.18, 0xd4e7ff], // Alnitak
+        [5.80,  -9.67, 1.08, 0xdcecff], // Saiph
+        // Các sao hạng nhất sáng nhất bầu trời Việt Nam
+        [6.75, -16.72, 1.65, 0xe2f1ff], // Sirius (Thiên Lang)
+        [6.40, -52.70, 1.42, 0xf6f8ff], // Canopus
+        [14.26, 19.18, 1.44, 0xffc684], // Arcturus (Đại Giác)
+        [18.62, 38.78, 1.46, 0xdcebff], // Vega (Chức Nữ)
+        [19.85,  8.87, 1.32, 0xf2f6ff], // Altair (Ngưu Lang)
+        [20.69, 45.28, 1.28, 0xeef5ff], // Deneb (Thiên Tân)
+        [5.28,  45.99, 1.40, 0xfff0c4], // Capella
+        [7.66,   5.22, 1.34, 0xfff6df], // Procyon
+        [4.60,  16.51, 1.30, 0xffba78], // Aldebaran
+        [16.49,-26.43, 1.36, 0xff9b62], // Antares (Tâm Túc)
+        [13.42,-11.16, 1.28, 0xcce2ff], // Spica
+        [10.14, 11.97, 1.22, 0xd6e9ff], // Regulus
+        [7.76,  28.03, 1.22, 0xffd59c], // Pollux
+        [7.58,  31.89, 1.14, 0xeef4ff], // Castor
+        [22.96,-29.62, 1.22, 0xebf3ff], // Fomalhaut
+        // Chòm Thiên Hậu (Cassiopeia - hình chữ W đối diện Bắc Đẩu)
+        [0.15,  59.15, 1.08, 0xfff4da],
+        [0.67,  56.54, 1.12, 0xffd7a3],
+        [0.95,  60.72, 1.12, 0xd2e6ff],
+        [1.43,  60.24, 1.04, 0xebf4ff],
+        [1.91,  63.67, 0.98, 0xd8eaff]
+      ];
+      const numRnd = IS_MOBILE ? 360 : 620;
+      const total = brightCatalog.length + numRnd;
+      const pos = new Float32Array(total * 3);
+      const col = new Float32Array(total * 3);
+      const sz = new Float32Array(total);
+      const phase = new Float32Array(total);
+      const R = 192;
+      const cTmp = new THREE.Color();
+      const spectralHex = [0xcadfff, 0xe2eeff, 0xf8fbff, 0xfff4dd, 0xffdfb3, 0xffbe88];
+
+      // Hàm deterministic LCG nhẹ độc lập cho thiên cầu sao
+      let sSeed = 982026;
+      const sRnd = () => { sSeed = (sSeed * 16807) % 2147483647; return (sSeed - 1) / 2147483646; };
+
+      let idx = 0;
+      brightCatalog.forEach(([raH, decD, sizeVal, hexCol]) => {
+        const ra = raH * 15 * Math.PI / 180;
+        const dec = decD * Math.PI / 180;
+        const cd = Math.cos(dec);
+        pos[idx * 3]     = cd * Math.cos(ra) * R;
+        pos[idx * 3 + 1] = Math.sin(dec) * R;
+        pos[idx * 3 + 2] = cd * Math.sin(ra) * R;
+        cTmp.setHex(hexCol);
+        col[idx * 3] = cTmp.r; col[idx * 3 + 1] = cTmp.g; col[idx * 3 + 2] = cTmp.b;
+        sz[idx] = sizeVal * 3.1;
+        phase[idx] = sRnd() * 6.283;
+        idx++;
+      });
+
+      for (let i = 0; i < numRnd; i++) {
+        const ra = sRnd() * Math.PI * 2;
+        const sinDec = -0.78 + sRnd() * 1.78; // Phủ toàn bộ bầu trời nhìn thấy tại 20.42°B
+        const dec = Math.asin(Math.max(-1, Math.min(1, sinDec)));
+        const cd = Math.cos(dec);
+        pos[idx * 3]     = cd * Math.cos(ra) * R;
+        pos[idx * 3 + 1] = Math.sin(dec) * R;
+        pos[idx * 3 + 2] = cd * Math.sin(ra) * R;
+        cTmp.setHex(spectralHex[Math.floor(sRnd() * spectralHex.length)]);
+        const lum = 0.55 + 0.45 * Math.pow(sRnd(), 1.6);
+        col[idx * 3] = cTmp.r * lum; col[idx * 3 + 1] = cTmp.g * lum; col[idx * 3 + 2] = cTmp.b * lum;
+        sz[idx] = 1.05 + Math.pow(sRnd(), 2.8) * 2.2;
+        phase[idx] = sRnd() * 6.283;
+        idx++;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+      geo.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
+      geo.setAttribute('aPhase', new THREE.BufferAttribute(phase, 1));
+
+      const mat = new THREE.ShaderMaterial({
+        uniforms: starUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        fog: false,
+        vertexShader: `
+          attribute vec3 aColor;
+          attribute float aSize;
+          attribute float aPhase;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vec3 wDir = normalize(wp.xyz);
+            // Tắt dần sao dưới chân trời & tắt nhẹ do khối khí quyển gần chân trời (Atmospheric Extinction)
+            float altFade = smoothstep(0.015, 0.18, wDir.y);
+            // Nhấp nháy khí quyển (Scintillation) mạnh hơn nhẹ ở gần chân trời
+            float twinkle = 0.84 + 0.16 * sin(uTime * (1.8 + fract(aPhase) * 2.2) + aPhase * 7.0);
+            vColor = aColor;
+            vAlpha = altFade * twinkle;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+            gl_PointSize = aSize * uPixelRatio * (0.88 + 0.12 * twinkle);
+          }
+        `,
+        fragmentShader: `
+          uniform float uOpacity;
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5));
+            if (d > 0.5) discard;
+            float core = exp(-d * d * 24.0);
+            float halo = smoothstep(0.5, 0.05, d) * 0.32;
+            float a = (core + halo) * vAlpha * uOpacity;
+            if (a < 0.01) discard;
+            gl_FragColor = vec4(vColor, a);
+          }
+        `
+      });
+      const pts = new THREE.Points(geo, mat);
+      pts.frustumCulled = false;
+      return pts;
+    })();
+    celestialPoleRig.add(starFieldPoints);
+    scene.add(celestialPoleRig);
+
     // Chế độ Điều kiện Tự nhiên / Khí quyển Thực địa Yên Thủy (Hòa Bình)
     let currentWeatherMode = 'clear'; // 'clear' | 'mist' | 'overcast'
     const WEATHER_PROFILES = {
-      clear:    { label: 'Nắng trong',      sunMul: 1.00, hemiMul: 1.00, fillMul: 1.00, fogMul: 1.00, cloud: 0.44, haze: 0.16, expDelta: 0.00, haloMul: 1.00 },
-      mist:     { label: 'Sương thung lũng', sunMul: 0.80, hemiMul: 1.16, fillMul: 1.20, fogMul: 2.35, cloud: 0.56, haze: 0.54, expDelta: 0.03, haloMul: 0.82 },
-      overcast: { label: 'Trời râm dịu',    sunMul: 0.44, hemiMul: 1.38, fillMul: 1.48, fogMul: 1.45, cloud: 0.88, haze: 0.30, expDelta: 0.04, haloMul: 0.26 }
+      clear:    { label: 'Nắng trong',      sunMul: 1.00, hemiMul: 1.00, fillMul: 1.00, fogMul: 1.00, cloud: 0.42, haze: 0.16, expDelta: 0.00, haloMul: 1.00, mistAlpha: 0.24 },
+      mist:     { label: 'Sương thung lũng', sunMul: 0.80, hemiMul: 1.16, fillMul: 1.20, fogMul: 2.30, cloud: 0.56, haze: 0.54, expDelta: 0.03, haloMul: 0.82, mistAlpha: 0.68 },
+      overcast: { label: 'Trời râm dịu',    sunMul: 0.46, hemiMul: 1.38, fillMul: 1.48, fogMul: 1.42, cloud: 0.86, haze: 0.30, expDelta: 0.04, haloMul: 0.26, mistAlpha: 0.36 }
     };
 
     function getSolarTermAndSeason(date) {
@@ -1578,10 +1897,10 @@
       return { name: cur[2], icon: cur[3] };
     }
 
-    function lerpColorHex(hexA, hexB, t) {
-      const cA = new THREE.Color(hexA);
-      const cB = new THREE.Color(hexB);
-      return cA.lerp(cB, Math.max(0, Math.min(1, t)));
+    function lerpColorInto(outColor, hexA, hexB, t) {
+      _colA.setHex(hexA);
+      _colB.setHex(hexB);
+      return outColor.copy(_colA).lerp(_colB, Math.max(0, Math.min(1, t)));
     }
 
     function formatClockMinutes(totalMins) {
@@ -1603,7 +1922,7 @@
       return 'TB';
     }
 
-    // Thuật toán Thiên văn chuẩn NOAA + Khối khí quyển Kasten–Young (1989) tại Yên Hòa, Yên Thủy, Hòa Bình (20.4222°B, 105.6212°Đ)
+    // Thuật toán Thiên văn chuẩn NOAA + Khối khí quyển Kasten–Young (1989) + Bức xạ Meinel tại Yên Hòa, Yên Thủy (20.4222°B, 105.6212°Đ)
     function calculateRealSolarPosition(date) {
       const rad = Math.PI / 180;
       const deg = 180 / Math.PI;
@@ -1662,14 +1981,19 @@
       const azimuthModel = (azimuthGeo - SOLAR_GEO.gateAzimuth + 360) % 360;
       const shadowRatio = elevation > 0.5 ? (1.0 / Math.tan(elevation * rad)) : 999;
 
-      // Vật lý quang học khí quyển Kasten–Young (1989): Khối khí AM & Nhiệt độ màu Planckian (Kelvin)
+      // Vật lý quang học khí quyển Kasten–Young (1989) & Bức xạ trực tiếp Meinel (W/m²)
       let airMass = 0;
       let beamTransmittance = 0;
       let colorTempK = 4100;
+      let dniWm2 = 0;
+      let uvIndex = 0;
       if (elevation > 0.2) {
         airMass = 1.0 / (Math.sin(Math.max(0.2, elevation) * rad) + 0.50572 * Math.pow(Math.max(0.2, elevation) + 6.07995, -1.6364));
         beamTransmittance = Math.pow(0.72, Math.pow(airMass, 0.678));
         colorTempK = Math.round(2050 + 3600 * Math.pow(Math.min(1, beamTransmittance / 0.72), 0.85));
+        const solarConst = 1361 * (1 + 0.033 * Math.cos(g * rad));
+        dniWm2 = Math.round(solarConst * 0.78 * beamTransmittance);
+        uvIndex = Math.max(0, Math.round(12.2 * Math.pow(Math.max(0, Math.sin(elevation * rad)), 1.32) * (beamTransmittance / 0.70)));
       } else if (elevation >= -5.5) {
         colorTempK = Math.round(2200 + ((elevation + 5.5) / 5.7) * 350);
       }
@@ -1691,8 +2015,13 @@
       }
 
       return {
-        elevation,
+        n,
+        lmstDeg: LMST,
+        lambdaSun: lambda,
+        alphaSunDeg: alphaDeg,
         declination,
+        epsilon,
+        elevation,
         azimuthGeo,
         azimuthModel,
         hourAngle: H,
@@ -1700,6 +2029,8 @@
         airMass,
         beamTransmittance,
         colorTempK,
+        dniWm2,
+        uvIndex,
         sunriseMin,
         solarNoonMin,
         sunsetMin,
@@ -1711,17 +2042,136 @@
       };
     }
 
+    // Thuật toán Thiên văn Mặt Trăng Jean Meeus (Quỹ đạo thực, Góc cao/Phương vị địa tâm -> địa phương, Tuần trăng & % chiếu sáng)
+    function calculateRealLunarPosition(date, solar) {
+      const rad = Math.PI / 180;
+      const deg = 180 / Math.PI;
+      const d = solar.n;
+      const norm360 = (a) => ((a % 360) + 360) % 360;
+
+      const Lp = norm360(218.316 + 13.176396 * d);
+      const Mp = norm360(134.963 + 13.064993 * d);
+      const F  = norm360(93.272  + 13.229350 * d);
+      const Ms = norm360(357.529 + 0.985600 * d);
+      const D  = norm360(Lp - solar.lambdaSun);
+
+      const lonM = norm360(
+        Lp
+        + 6.289 * Math.sin(Mp * rad)
+        + 1.274 * Math.sin((2 * D - Mp) * rad)
+        + 0.658 * Math.sin(2 * D * rad)
+        + 0.214 * Math.sin(2 * Mp * rad)
+        - 0.186 * Math.sin(Ms * rad)
+      );
+      const latM = 5.128 * Math.sin(F * rad)
+        + 0.281 * Math.sin((Mp + F) * rad)
+        + 0.278 * Math.sin((Mp - F) * rad);
+
+      const epsR = solar.epsilon * rad;
+      const lonR = lonM * rad;
+      const latR = latM * rad;
+      const sinDec = Math.sin(latR) * Math.cos(epsR) + Math.cos(latR) * Math.sin(epsR) * Math.sin(lonR);
+      const decM = Math.asin(Math.max(-1, Math.min(1, sinDec)));
+      const raM = Math.atan2(Math.sin(lonR) * Math.cos(epsR) - Math.tan(latR) * Math.sin(epsR), Math.cos(lonR));
+      const raMDeg = norm360(raM * deg);
+
+      let Hm = norm360(solar.lmstDeg - raMDeg);
+      if (Hm > 180) Hm -= 360;
+      const HmR = Hm * rad;
+      const phiR = SOLAR_GEO.lat * rad;
+
+      const sinAlt = Math.sin(phiR) * Math.sin(decM) + Math.cos(phiR) * Math.cos(decM) * Math.cos(HmR);
+      const altR = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+      let elDeg = altR * deg;
+      // Thị sai chân trời Mặt Trăng (~0.95° * cos(alt)) + khúc xạ khí quyển
+      elDeg -= 0.9507 * Math.cos(altR);
+      if (elDeg > -0.85) {
+        elDeg += (1.02 / Math.tan((elDeg + 10.3 / (elDeg + 5.11)) * rad)) / 60.0;
+      }
+
+      const cosAlt = Math.cos(altR);
+      let azGeo = 0;
+      if (Math.abs(cosAlt) > 0.0001) {
+        const sinAz = -Math.cos(decM) * Math.sin(HmR) / cosAlt;
+        const cosAz = (Math.sin(decM) - Math.sin(phiR) * sinAlt) / (Math.cos(phiR) * cosAlt);
+        azGeo = norm360(Math.atan2(sinAz, cosAz) * deg);
+      }
+      const azModel = norm360(azGeo - SOLAR_GEO.gateAzimuth);
+
+      // Góc ly giác & Độ sáng tuần trăng k = (1 - cos(psi)) / 2
+      const decSR = solar.declination * rad;
+      const cosPsi = Math.max(-1, Math.min(1,
+        Math.sin(decSR) * Math.sin(decM) + Math.cos(decSR) * Math.cos(decM) * Math.cos((raMDeg - solar.alphaSunDeg) * rad)
+      ));
+      const illumination = (1 - cosPsi) * 0.5;
+      const synodicDeg = norm360(lonM - solar.lambdaSun);
+      const lunarAgeDays = (synodicDeg / 360) * 29.53059;
+      const isWaxing = synodicDeg < 180;
+
+      let phaseName = 'Trăng tròn';
+      let phaseIcon = '🌕';
+      if (synodicDeg < 14 || synodicDeg >= 346) { phaseName = 'Trăng non'; phaseIcon = '🌑'; }
+      else if (synodicDeg < 76)  { phaseName = 'Lưỡi liềm đầu'; phaseIcon = '🌒'; }
+      else if (synodicDeg < 104) { phaseName = 'Thượng huyền'; phaseIcon = '🌓'; }
+      else if (synodicDeg < 166) { phaseName = 'Trăng khuyết đầu'; phaseIcon = '🌔'; }
+      else if (synodicDeg < 194) { phaseName = 'Trăng tròn'; phaseIcon = '🌕'; }
+      else if (synodicDeg < 256) { phaseName = 'Trăng khuyết cuối'; phaseIcon = '🌖'; }
+      else if (synodicDeg < 284) { phaseName = 'Hạ huyền'; phaseIcon = '🌗'; }
+      else                       { phaseName = 'Lưỡi liềm cuối'; phaseIcon = '🌘'; }
+
+      return {
+        elevation: elDeg,
+        azimuthGeo: azGeo,
+        azimuthModel: azModel,
+        illumination,
+        lunarAgeDays,
+        isWaxing,
+        phaseName,
+        phaseIcon,
+        isUp: elDeg > -1.0
+      };
+    }
+
     let lastSolarVec = new THREE.Vector3(0.4, 0.7, 0.5).normalize();
+    let lastMoonVec = new THREE.Vector3(-0.4, 0.5, -0.5).normalize();
     let lastSolarData = null;
+    let lastLunarData = null;
     let lastSimDate = new Date();
+    let lastHudDomUpdateMs = 0;
+    let lastShadowSunEl = -999;
+    let lastShadowSunAz = -999;
+
+    // Cache DOM refs 1 lần duy nhất (tránh getElementById lặp lại 16 lần mỗi frame!)
+    const HUD_REFS = {
+      solarTimeBadge: document.getElementById('solarTimeBadge'),
+      solarSlider: document.getElementById('solarSlider'),
+      solarMetaText: document.getElementById('solarMetaText'),
+      valWeatherLabel: document.getElementById('valWeatherLabel'),
+      solarDateInput: document.getElementById('solarDateInput'),
+      valGeoAz: document.getElementById('valGeoAz'),
+      valSolarEl: document.getElementById('valSolarEl'),
+      valSolarTerm: document.getElementById('valSolarTerm'),
+      valAirMass: document.getElementById('valAirMass'),
+      valLunarPhase: document.getElementById('valLunarPhase'),
+      valIrradiance: document.getElementById('valIrradiance'),
+      valRiseNoon: document.getElementById('valRiseNoon'),
+      valSunsetMode: document.getElementById('valSunsetMode'),
+      valShadowSummary: document.getElementById('valShadowSummary'),
+      shLangTho: document.getElementById('shLangTho'),
+      shGate: document.getElementById('shGate'),
+      shCuonThu: document.getElementById('shCuonThu'),
+      shTombs: document.getElementById('shTombs')
+    };
 
     // =========================================================================
-    // LỚP TRỰC QUAN KHOA HỌC 3D (LA BÀN ĐỊA LÝ 98° ĐN + QUỸ ĐẠO MẶT TRỜI + VECTOR BÓNG ĐỔ)
+    // LỚP TRỰC QUAN KHOA HỌC 3D (LA BÀN ĐỊA LÝ 98° ĐN + QUỸ ĐẠO MẶT TRỜI & MẶT TRĂNG + VECTOR BÓNG ĐỔ)
     // Khởi tạo lười (Lazy Init) & Mặc định TẮT để giữ thảm cỏ xanh thuần khiết 100%
     // =========================================================================
     let sciCompassGroup = null;
     let sciSolarArcLine = null;
     let sciSunArcMarker = null;
+    let sciLunarArcLine = null;
+    let sciMoonArcMarker = null;
     let lastArcDayKey = '';
     let sciShadowGroup = null;
     let sciIncidentLine = null;
@@ -1754,11 +2204,9 @@
         g.stroke();
       });
 
-      // Vạch chia độ 360° chuẩn địa lý (trong PlaneGeometry xoay -PI/2: +X là phải, +Z là dưới màn hình = góc +PI/2)
       for (let degGeo = 0; degGeo < 360; degGeo += 5) {
         const modelDeg = (degGeo - SOLAR_GEO.gateAzimuth + 360) % 360;
         const radA = (modelDeg * Math.PI) / 180;
-        // World (x, z) = (-sin(radA), cos(radA)) -> Canvas (u, v): u = cx - R*sin(radA), v = cy + R*cos(radA)
         const sx = -Math.sin(radA), sy = Math.cos(radA);
         const isMajor = degGeo % 30 === 0;
         const isMid = degGeo % 15 === 0;
@@ -1772,21 +2220,18 @@
       }
 
       const labels = [
-        { deg: 0,   text: 'BẮC 0°',            col: '#38bdf8', szF: 24 },
+        { deg: 0,   text: 'BẮC 0° (POLARIS)',  col: '#38bdf8', szF: 21 },
         { deg: 45,  text: 'ĐB 45°',            col: '#cbd5e1', szF: 18 },
-        { deg: 90,  text: 'ĐÔNG 90°',          col: '#fde68a', szF: 21 },
         { deg: 98,  text: '⬆ HƯỚNG CỔNG 98°ĐN', col: '#fbbf24', szF: 23 },
         { deg: 135, text: 'ĐN 135°',           col: '#cbd5e1', szF: 18 },
         { deg: 180, text: 'NAM 180°',          col: '#f87171', szF: 24 },
         { deg: 225, text: 'TN 225°',           col: '#cbd5e1', szF: 18 },
-        { deg: 270, text: 'TÂY 270°',          col: '#fde68a', szF: 21 },
         { deg: 278, text: '⬇ TỌA LĂNG 278°TB',  col: '#34d399', szF: 22 },
         { deg: 315, text: 'TB 315°',           col: '#cbd5e1', szF: 18 }
       ];
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       labels.forEach(lb => {
-        if (lb.deg === 90 || lb.deg === 270) return; // Tránh đè sát nhãn 98° & 278°
         const modelDeg = (lb.deg - SOLAR_GEO.gateAzimuth + 360) % 360;
         const radA = (modelDeg * Math.PI) / 180;
         const rTxt = lb.deg === 98 || lb.deg === 278 ? 406 : 412;
@@ -1814,29 +2259,41 @@
       compRing.position.set(0, -0.145, 0);
       sciCompassGroup.add(compRing);
 
-      // Cung quỹ đạo Mặt Trời trong ngày (từ Bình minh -> Chính ngọ -> Hoàng hôn) ở bán kính 9.2m
-      const arcGeo = new THREE.BufferGeometry();
+      // Cung quỹ đạo Mặt Trời (vàng) & Mặt Trăng (bạc xanh) trong ngày ở bán kính 9.2m
       sciSolarArcLine = new THREE.Line(
-        arcGeo,
+        new THREE.BufferGeometry(),
         new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.90 })
       );
-      sciCompassGroup.add(sciSolarArcLine);
-
       sciSunArcMarker = new THREE.Mesh(
         new THREE.SphereGeometry(0.24, 16, 12),
         new THREE.MeshBasicMaterial({ color: 0xfef08a })
       );
-      sciCompassGroup.add(sciSunArcMarker);
+      sciLunarArcLine = new THREE.Line(
+        new THREE.BufferGeometry(),
+        new THREE.LineBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.65 })
+      );
+      sciMoonArcMarker = new THREE.Mesh(
+        new THREE.SphereGeometry(0.19, 14, 10),
+        new THREE.MeshBasicMaterial({ color: 0xdbeafe })
+      );
+      // Tia chỉ hướng Cực Bắc Thiên Cầu (Sao Bắc Đẩu Polaris 0°B, cao 20.4222°)
+      const polarisVec = geoAzElToWorldVec(0, SOLAR_GEO.lat, new THREE.Vector3()).multiplyScalar(9.6);
+      const polarisLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.05, 0), polarisVec]),
+        new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.50 })
+      );
+      sciCompassGroup.add(sciSolarArcLine, sciSunArcMarker, sciLunarArcLine, sciMoonArcMarker, polarisLine);
       scene.add(sciCompassGroup);
     }
 
-    function updateScientificCompassArc(date, solar) {
+    function updateScientificCompassArc(date, solar, lunar) {
       if (!sciCompassGroup || !sciCompassGroup.visible) return;
       const dayKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
       const rArc = 9.2;
       if (dayKey !== lastArcDayKey) {
         lastArcDayKey = dayKey;
-        const pts = [];
+        const ptsSun = [];
+        const ptsMoon = [];
         const startM = Math.max(0, Math.floor(solar.sunriseMin));
         const endM = Math.min(1439, Math.ceil(solar.sunsetMin));
         for (let m = startM; m <= endM; m += 12) {
@@ -1845,11 +2302,23 @@
           if (s.elevation >= 0) {
             const rAz = (s.azimuthModel * Math.PI) / 180;
             const rEl = (s.elevation * Math.PI) / 180;
-            pts.push(new THREE.Vector3(-Math.cos(rEl) * Math.sin(rAz) * rArc, Math.sin(rEl) * rArc, Math.cos(rEl) * Math.cos(rAz) * rArc));
+            ptsSun.push(new THREE.Vector3(-Math.cos(rEl) * Math.sin(rAz) * rArc, Math.sin(rEl) * rArc, Math.cos(rEl) * Math.cos(rAz) * rArc));
+          }
+        }
+        for (let m = 0; m < 1440; m += 20) {
+          const dSample = new Date(date.getFullYear(), date.getMonth(), date.getDate(), Math.floor(m / 60), m % 60, 0);
+          const s = calculateRealSolarPosition(dSample);
+          const l = calculateRealLunarPosition(dSample, s);
+          if (l.elevation >= 0) {
+            const rAz = (l.azimuthModel * Math.PI) / 180;
+            const rEl = (l.elevation * Math.PI) / 180;
+            ptsMoon.push(new THREE.Vector3(-Math.cos(rEl) * Math.sin(rAz) * (rArc * 0.94), Math.sin(rEl) * (rArc * 0.94), Math.cos(rEl) * Math.cos(rAz) * (rArc * 0.94)));
           }
         }
         sciSolarArcLine.geometry.dispose();
-        sciSolarArcLine.geometry = new THREE.BufferGeometry().setFromPoints(pts);
+        sciSolarArcLine.geometry = new THREE.BufferGeometry().setFromPoints(ptsSun);
+        sciLunarArcLine.geometry.dispose();
+        sciLunarArcLine.geometry = new THREE.BufferGeometry().setFromPoints(ptsMoon);
       }
       if (solar.isDay) {
         sciSunArcMarker.visible = true;
@@ -1858,6 +2327,14 @@
         sciSunArcMarker.position.set(-Math.cos(rEl) * Math.sin(rAz) * rArc, Math.sin(rEl) * rArc, Math.cos(rEl) * Math.cos(rAz) * rArc);
       } else {
         sciSunArcMarker.visible = false;
+      }
+      if (lunar && lunar.elevation >= 0) {
+        sciMoonArcMarker.visible = true;
+        const rAz = (lunar.azimuthModel * Math.PI) / 180;
+        const rEl = (lunar.elevation * Math.PI) / 180;
+        sciMoonArcMarker.position.set(-Math.cos(rEl) * Math.sin(rAz) * (rArc * 0.94), Math.sin(rEl) * (rArc * 0.94), Math.cos(rEl) * Math.cos(rAz) * (rArc * 0.94));
+      } else {
+        sciMoonArcMarker.visible = false;
       }
     }
 
@@ -1890,10 +2367,9 @@
       sciShadowGroup.visible = !!wantVisible;
       if (!wantVisible) return;
 
-      // Đỉnh Đại Lăng Thờ (cao H = 3.35m tại x = 0, z = -5.05m)
       const apex = new THREE.Vector3(0, 3.35, -5.05);
       const base = new THREE.Vector3(0, 0.015, -5.05);
-      const sunSource = apex.clone().add(new THREE.Vector3(dirX, dirY, dirZ).multiplyScalar(7.5));
+      const sunSource = apex.clone().add(_vecTmpA.set(dirX, dirY, dirZ).multiplyScalar(7.5));
       const horizLen = Math.hypot(dirX, dirZ) || 1e-4;
       const shLen = Math.min(22.0, 3.35 * solar.shadowRatio);
       const shDirX = -dirX / horizLen;
@@ -1905,52 +2381,90 @@
       sciShadowEndMarker.position.copy(shadowTip);
     }
 
-    function applySolarAtDate(date) {
+    // Vector hướng Cực Bắc Ngân Hà (RA=12.85h, Dec=+27.13°) & Tâm Ngân Hà (RA=17.76h, Dec=-29.0°) trong hệ Xích Đạo
+    const GAL_POLE_EQ = (() => {
+      const ra = 12.857 * 15 * Math.PI / 180, dec = 27.128 * Math.PI / 180;
+      return new THREE.Vector3(Math.cos(dec) * Math.cos(ra), Math.sin(dec), Math.cos(dec) * Math.sin(ra));
+    })();
+    const GAL_CENTER_EQ = (() => {
+      const ra = 17.761 * 15 * Math.PI / 180, dec = -29.008 * Math.PI / 180;
+      return new THREE.Vector3(Math.cos(dec) * Math.cos(ra), Math.sin(dec), Math.cos(dec) * Math.sin(ra));
+    })();
+    const _galQuat = new THREE.Quaternion();
+    const _galAxisY = new THREE.Vector3(0, 1, 0);
+
+    function applySolarAtDate(date, opts = {}) {
       lastSimDate = date;
       const solar = calculateRealSolarPosition(date);
+      const lunar = calculateRealLunarPosition(date, solar);
       lastSolarData = solar;
+      lastLunarData = lunar;
       const rOrb = 158;
+      const rMoonOrb = 152;
       const rLight = 30;
       const hh = String(date.getHours()).padStart(2, '0');
       const mm = String(date.getMinutes()).padStart(2, '0');
 
-      let azDeg = solar.azimuthModel;
-      let elDeg = solar.elevation;
-      let orbElDeg = solar.elevation;
+      // 1. VỊ TRÍ THỰC MẶT TRỜI (cả khi lặn xuống dưới chân trời để chiếu đúng pha Mặt Trăng 3D!)
+      const radSunAz = (solar.azimuthModel * Math.PI) / 180;
+      const radSunRealEl = (solar.elevation * Math.PI) / 180;
+      const trueSunX = -Math.cos(radSunRealEl) * Math.sin(radSunAz);
+      const trueSunY = Math.sin(radSunRealEl);
+      const trueSunZ = Math.cos(radSunRealEl) * Math.cos(radSunAz);
+      lastSolarVec.set(trueSunX, trueSunY, trueSunZ).normalize();
 
-      if (!solar.isDay && !solar.isTwilight) {
-        // Mặt Trăng ban đêm: đối diện hướng ngày ở góc cao 34° dịu mắt
-        azDeg = (solar.azimuthModel + 180) % 360;
-        elDeg = 34;
-        orbElDeg = 34;
-      } else {
-        // Quả cầu Mặt Trời đi theo đúng cao độ thực (chìm xuống dưới chân trời khi el < 0°),
-        // còn đèn chiếu giữ góc tối thiểu 1.2° khi còn ánh dương để đổ bóng không suy biến
-        orbElDeg = Math.max(-3.5, solar.elevation);
-        elDeg = Math.max(1.2, solar.elevation);
-      }
+      // 2. VỊ TRÍ THỰC MẶT TRĂNG (JEAN MEEUS)
+      const radMoonAz = (lunar.azimuthModel * Math.PI) / 180;
+      const radMoonEl = (lunar.elevation * Math.PI) / 180;
+      const moonX = -Math.cos(radMoonEl) * Math.sin(radMoonAz);
+      const moonY = Math.sin(radMoonEl);
+      const moonZ = Math.cos(radMoonEl) * Math.cos(radMoonAz);
+      lastMoonVec.set(moonX, moonY, moonZ).normalize();
 
-      const radAz = (azDeg * Math.PI) / 180;
-      const radEl = (elDeg * Math.PI) / 180;
-      const radOrbEl = (orbElDeg * Math.PI) / 180;
-      const dirX = -Math.cos(radEl) * Math.sin(radAz);
-      const dirY = Math.sin(radEl);
-      const dirZ = Math.cos(radEl) * Math.cos(radAz);
-      const orbX = -Math.cos(radOrbEl) * Math.sin(radAz);
-      const orbY = Math.sin(radOrbEl);
-      const orbZ = Math.cos(radOrbEl) * Math.cos(radAz);
-      lastSolarVec.set(orbX, orbY, orbZ).normalize();
+      // 3. QUAY THIÊN CẦU SAO & DẢI NGÂN HÀ THEO ĐÚNG GIỜ SAO ĐỊA PHƯƠNG LMST
+      const lmstRad = (solar.lmstDeg * Math.PI) / 180;
+      starFieldPoints.rotation.y = lmstRad;
+      _galQuat.setFromAxisAngle(_galAxisY, lmstRad);
+      skyUniforms.uGalacticPole.value.copy(GAL_POLE_EQ).applyQuaternion(_galQuat).applyQuaternion(celestialPoleRig.quaternion).normalize();
+      skyUniforms.uGalacticCenter.value.copy(GAL_CENTER_EQ).applyQuaternion(_galQuat).applyQuaternion(celestialPoleRig.quaternion).normalize();
 
-      celestialGroup.position.set(orbX * rOrb, orbY * rOrb, orbZ * rOrb);
-      sunOrb.visible = (!solar.isTwilight) || (solar.elevation > -0.55);
+      // Đặt Quả cầu Mặt Trời & Quả cầu Mặt Trăng 3D độc lập
+      const orbSunEl = Math.max(-4.0, solar.elevation) * Math.PI / 180;
+      celestialGroup.position.set(
+        -Math.cos(orbSunEl) * Math.sin(radSunAz) * rOrb,
+        Math.sin(orbSunEl) * rOrb,
+        Math.cos(orbSunEl) * Math.cos(radSunAz) * rOrb
+      );
+      sunOrb.visible = solar.elevation > -0.75;
+      sunHalo.visible = solar.elevation > -5.5;
+
+      moonGroup.position.set(moonX * rMoonOrb, moonY * rMoonOrb, moonZ * rMoonOrb);
+      moonUniforms.uSunDir.value.copy(lastSolarVec);
+      // Ửng vàng cam thực tế khi Mặt Trăng vừa nhô lên sát chân trời (Rayleigh lunar reddening)
+      const moonLowT = Math.min(1, Math.max(0, (lunar.elevation + 1) / 16));
+      lerpColorInto(moonUniforms.uHorizonTint.value, 0xffc688, 0xf6f9ff, moonLowT);
+
       skyUniforms.uSunDir.value.copy(lastSolarVec);
-      skyUniforms.uSunElevation.value = Math.max(0, Math.sin(Math.max(0, radOrbEl)));
+      skyUniforms.uMoonDir.value.copy(lastMoonVec);
+      skyUniforms.uMoonIllum.value = lunar.illumination;
+      skyUniforms.uSunElevation.value = Math.max(0, Math.sin(Math.max(0, orbSunEl)));
+
+      // Hướng đèn chiếu chính: ban ngày bám Mặt Trời, ban đêm bám Mặt Trăng thực (hoặc ánh sao thiên đỉnh khi trăng lặn)
+      let dirX, dirY, dirZ;
+      if (solar.isDay || solar.isTwilight) {
+        const clampedEl = Math.max(1.2, solar.elevation) * Math.PI / 180;
+        dirX = -Math.cos(clampedEl) * Math.sin(radSunAz);
+        dirY = Math.sin(clampedEl);
+        dirZ = Math.cos(clampedEl) * Math.cos(radSunAz);
+      } else if (lunar.elevation > 4.0) {
+        dirX = moonX; dirY = moonY; dirZ = moonZ;
+      } else {
+        dirX = 0.25; dirY = 0.88; dirZ = 0.40;
+      }
 
       sunLight.position.set(dirX * rLight, Math.max(1.8, dirY * rLight), dirZ * rLight);
       sunLight.target.position.set(0, 0, 0);
       sunLight.target.updateMatrixWorld();
-
-      // Ánh sáng bù từ vòm trời đối diện Mặt Trời (anti-solar sky bounce chuẩn vật lý ngoài trời)
       fillLight.position.set(-dirX * 13.5, Math.max(5.5, 11.5 - dirY * 4.0), -dirZ * 13.5);
 
       const el = solar.elevation;
@@ -1958,51 +2472,49 @@
       let lanternGlow = 0;
 
       if (el >= 0.2) {
-        // BAN NGÀY: Cường độ bức xạ chuẩn Kasten–Young & màu quang phổ theo cao độ Mặt Trời
         sunLight.castShadow = true;
         const beamNorm = Math.min(1, solar.beamTransmittance / 0.72);
         if (el < 16) {
           const t = (el - 0.2) / 15.8;
-          sunOrbMat.color.copy(lerpColorHex(0xff8c42, 0xfff3b8, t));
-          sunHaloMat.color.copy(lerpColorHex(0xf97316, 0xfbbf24, t));
+          lerpColorInto(sunOrbMat.color, 0xff8c42, 0xfff3b8, t);
+          lerpColorInto(sunHaloMat.color, 0xf97316, 0xfbbf24, t);
           sunHaloMat.opacity = 0.96 - t * 0.12;
           sunHalo.scale.setScalar(34 - t * 6);
-          sunLight.color.copy(lerpColorHex(0xff8e47, 0xfff3d4, t));
+          lerpColorInto(sunLight.color, 0xff8e47, 0xfff3d4, t);
           sunLight.intensity = 0.86 + beamNorm * 0.88;
-          hemiLight.color.copy(lerpColorHex(0xf4b692, 0xdbeafe, t));
-          hemiLight.groundColor.copy(lerpColorHex(0x4b443c, 0x62685b, t));
+          lerpColorInto(hemiLight.color, 0xf4b692, 0xdbeafe, t);
+          lerpColorInto(hemiLight.groundColor, 0x4b443c, 0x62685b, t);
           hemiLight.intensity = 0.44 + t * 0.18;
           fillLight.intensity = 0.20 + t * 0.06;
-          skyUniforms.uZenithColor.value.copy(lerpColorHex(0x2c436b, 0x4f84c4, t));
-          skyUniforms.uHorizonColor.value.copy(lerpColorHex(0xf2a66d, 0xd6e6f2, t));
-          skyUniforms.uSunGlowColor.value.copy(lerpColorHex(0xff9b54, 0xffe8b0, t));
-          scene.fog.color.copy(lerpColorHex(0xd4a483, 0xc9d8e4, t));
-          scene.fog.density = 0.0045 - t * 0.0008;
+          lerpColorInto(skyUniforms.uZenithColor.value, 0x2c436b, 0x4f84c4, t);
+          lerpColorInto(skyUniforms.uHorizonColor.value, 0xf2a66d, 0xd6e6f2, t);
+          lerpColorInto(skyUniforms.uSunGlowColor.value, 0xff9b54, 0xffe8b0, t);
+          lerpColorInto(scene.fog.color, 0xd4a483, 0xc9d8e4, t);
+          scene.fog.density = 0.0044 - t * 0.0008;
           scene.environment = t < 0.5 ? sunsetEnvTex : dayEnvTex;
           renderer.toneMappingExposure = 0.97 - t * 0.02;
           lanternGlow = Math.max(0, 1 - t * 2.2) * 0.45;
         } else {
           const t = Math.min(1, (el - 16) / 42);
-          sunOrbMat.color.copy(lerpColorHex(0xfff5c8, 0xffffff, t));
-          sunHaloMat.color.copy(lerpColorHex(0xfcd34d, 0xfff7d6, t));
+          lerpColorInto(sunOrbMat.color, 0xfff5c8, 0xffffff, t);
+          lerpColorInto(sunHaloMat.color, 0xfcd34d, 0xfff7d6, t);
           sunHaloMat.opacity = 0.84 - t * 0.10;
           sunHalo.scale.setScalar(28 - t * 4);
-          sunLight.color.copy(lerpColorHex(0xfff4d8, 0xfffdf5, t));
+          lerpColorInto(sunLight.color, 0xfff4d8, 0xfffdf5, t);
           sunLight.intensity = 1.48 + beamNorm * 0.44;
-          hemiLight.color.copy(lerpColorHex(0xdbeafe, 0xe8f3fc, t));
+          lerpColorInto(hemiLight.color, 0xdbeafe, 0xe8f3fc, t);
           hemiLight.groundColor.setHex(0x646b5c);
           hemiLight.intensity = 0.62 + t * 0.10;
           fillLight.intensity = 0.26;
-          skyUniforms.uZenithColor.value.copy(lerpColorHex(0x4f84c4, 0x3b76bd, t));
-          skyUniforms.uHorizonColor.value.copy(lerpColorHex(0xd6e6f2, 0xdfedf6, t));
-          skyUniforms.uSunGlowColor.value.copy(lerpColorHex(0xffe8b0, 0xfff6dc, t));
-          scene.fog.color.copy(lerpColorHex(0xc9d8e4, 0xd1e2ee, t));
-          scene.fog.density = 0.0037 - t * 0.0005;
+          lerpColorInto(skyUniforms.uZenithColor.value, 0x4f84c4, 0x3b76bd, t);
+          lerpColorInto(skyUniforms.uHorizonColor.value, 0xd6e6f2, 0xdfedf6, t);
+          lerpColorInto(skyUniforms.uSunGlowColor.value, 0xffe8b0, 0xfff6dc, t);
+          lerpColorInto(scene.fog.color, 0xc9d8e4, 0xd1e2ee, t);
+          scene.fog.density = 0.0036 - t * 0.0005;
           scene.environment = dayEnvTex;
           renderer.toneMappingExposure = 1.01;
         }
       } else if (el >= -5.5) {
-        // CHẠNG VẠNG / BÌNH MINH SỚM (-5.5° .. 0.2°)
         const t = (el + 5.5) / 5.7;
         nightFactor = (1 - t) * 0.72;
         sunLight.castShadow = false;
@@ -2010,59 +2522,76 @@
         sunHaloMat.color.setHex(0xfb7185);
         sunHaloMat.opacity = 0.35 + t * 0.50;
         sunHalo.scale.setScalar(30);
-        sunLight.color.copy(lerpColorHex(0x7c93b8, 0xf69a62, t));
-        sunLight.intensity = 0.58 + t * 0.44;
-        hemiLight.color.copy(lerpColorHex(0x3a5278, 0xc79282, t));
+        lerpColorInto(sunLight.color, 0x7c93b8, 0xf69a62, t);
+        sunLight.intensity = 0.56 + t * 0.44;
+        lerpColorInto(hemiLight.color, 0x3a5278, 0xc79282, t);
         hemiLight.groundColor.setHex(0x373c42);
         hemiLight.intensity = 0.48 + t * 0.10;
         fillLight.intensity = 0.34;
-        skyUniforms.uZenithColor.value.copy(lerpColorHex(0x111f3b, 0x2c436b, t));
-        skyUniforms.uHorizonColor.value.copy(lerpColorHex(0x3a4966, 0xd9875f, t));
-        skyUniforms.uSunGlowColor.value.copy(lerpColorHex(0x94a3b8, 0xff8c52, t));
-        scene.fog.color.copy(lerpColorHex(0x28354b, 0x9b796f, t));
+        lerpColorInto(skyUniforms.uZenithColor.value, 0x111f3b, 0x2c436b, t);
+        lerpColorInto(skyUniforms.uHorizonColor.value, 0x3a4966, 0xd9875f, t);
+        lerpColorInto(skyUniforms.uSunGlowColor.value, 0x94a3b8, 0xff8c52, t);
+        lerpColorInto(scene.fog.color, 0x28354b, 0x9b796f, t);
         scene.fog.density = 0.0038;
         scene.environment = t < 0.4 ? nightEnvTex : sunsetEnvTex;
-        renderer.toneMappingExposure = 1.05;
+        renderer.toneMappingExposure = 1.04;
         lanternGlow = 0.85 - t * 0.35;
       } else {
-        // BAN ĐÊM (< -5.5°): TUYỆT ĐỐI KHÔNG ĐỔ BÓNG, ánh trăng xanh bạc dịu + đèn lồng góc & khám thờ ấm áp
+        // BAN ĐÊM (< -5.5°): Không đổ bóng gắt; cường độ ánh trăng tỷ lệ thực theo tuần trăng & độ cao Mặt Trăng
         nightFactor = 1.0;
         sunLight.castShadow = false;
-        sunOrbMat.color.setHex(0xf1f5f9);
-        sunHaloMat.color.setHex(0x93c5fd);
-        sunHaloMat.opacity = 0.42;
-        sunHalo.scale.setScalar(22);
-        sunLight.color.setHex(0x9ec0eb);
-        sunLight.intensity = 0.48;
-        hemiLight.color.setHex(0x3f5d8a);
-        hemiLight.groundColor.setHex(0x182028);
-        hemiLight.intensity = 0.34;
-        fillLight.intensity = 0.24;
-        skyUniforms.uZenithColor.value.setHex(0x060d1c);
-        skyUniforms.uHorizonColor.value.setHex(0x142238);
+        const moonElevGain = lunar.isUp ? Math.min(1, Math.max(0, (lunar.elevation + 1) / 28)) : 0;
+        const moonBoost = lunar.illumination * moonElevGain;
+        sunLight.color.setHex(moonBoost > 0.15 ? 0xa9c8f0 : 0x6c87b0);
+        sunLight.intensity = 0.24 + moonBoost * 0.38;
+        hemiLight.color.setHex(0x3b5882);
+        hemiLight.groundColor.setHex(0x161e26);
+        hemiLight.intensity = 0.26 + moonBoost * 0.14;
+        fillLight.intensity = 0.20 + moonBoost * 0.08;
+        skyUniforms.uZenithColor.value.setHex(0x050b18);
+        skyUniforms.uHorizonColor.value.setHex(0x111e33);
         skyUniforms.uSunGlowColor.value.setHex(0x93c5fd);
-        scene.fog.color.setHex(0x121d2d);
-        scene.fog.density = 0.0038;
+        scene.fog.color.setHex(0x101a2a);
+        scene.fog.density = 0.0036;
         scene.environment = nightEnvTex;
-        renderer.toneMappingExposure = 0.94;
+        renderer.toneMappingExposure = 0.94 + moonBoost * 0.05;
         lanternGlow = 1.0;
       }
 
-      // Áp dụng hệ số Điều kiện Tự nhiên / Khí quyển Yên Thủy (Nắng trong / Sương thung lũng / Trời râm dịu)
+      // Hiển thị Mặt Trăng 3D chân thực (sáng rực ban đêm, mờ thanh thoát ban ngày nếu trên chân trời & không bị trời râm che)
       const wp = WEATHER_PROFILES[currentWeatherMode] || WEATHER_PROFILES.clear;
+      const weatherClearMul = currentWeatherMode === 'overcast' ? 0.15 : (currentWeatherMode === 'mist' ? 0.72 : 1.0);
+      const moonVisibleNow = lunar.elevation > -1.8 && (currentWeatherMode !== 'overcast' || nightFactor > 0.5);
+      moonGroup.visible = moonVisibleNow;
+      if (moonVisibleNow) {
+        const dayVis = 1.0 - nightFactor;
+        moonUniforms.uDayBlend.value = dayVis;
+        moonUniforms.uOpacity.value = Math.min(1, Math.max(0, (lunar.elevation + 1.8) / 4.0)) * weatherClearMul;
+        const haloStrength = (0.14 + 0.56 * lunar.illumination) * (0.12 + 0.88 * nightFactor) * weatherClearMul;
+        moonHaloMat.opacity = haloStrength;
+        moonHalo.scale.setScalar(16 + lunar.illumination * 12);
+        lerpColorInto(moonHaloMat.color, 0xffc88a, 0x9ec5fb, moonLowT);
+      }
+
+      // Độ sáng sao thiên cầu (rõ nhất đêm trăng non trời quang, mờ dần khi trăng rằm hoặc nhiều mây)
+      const moonStarDim = 1.0 - 0.32 * lunar.illumination * (lunar.isUp ? 1 : 0);
+      starUniforms.uOpacity.value = Math.max(0, (nightFactor - 0.12) / 0.88) * weatherClearMul * moonStarDim;
+      starFieldPoints.visible = starUniforms.uOpacity.value > 0.015;
+
+      // Áp dụng hệ số Điều kiện Tự nhiên / Khí quyển Yên Thủy
       if (solar.isDay || solar.isTwilight) {
         sunLight.intensity *= wp.sunMul;
         hemiLight.intensity *= wp.hemiMul;
         fillLight.intensity *= wp.fillMul;
         sunHaloMat.opacity *= wp.haloMul;
         if (currentWeatherMode === 'overcast') {
-          skyUniforms.uZenithColor.value.lerp(new THREE.Color(0x9fb0bf), 0.56);
-          skyUniforms.uHorizonColor.value.lerp(new THREE.Color(0xd2dce4), 0.55);
-          scene.fog.color.lerp(new THREE.Color(0xcad5de), 0.52);
+          skyUniforms.uZenithColor.value.lerp(_colC.setHex(0x9fb0bf), 0.56);
+          skyUniforms.uHorizonColor.value.lerp(_colC.setHex(0xd2dce4), 0.55);
+          scene.fog.color.lerp(_colC.setHex(0xcad5de), 0.52);
           sunOrb.visible = false;
         } else if (currentWeatherMode === 'mist') {
-          skyUniforms.uHorizonColor.value.lerp(new THREE.Color(0xdbe6ee), 0.40);
-          scene.fog.color.lerp(new THREE.Color(0xd4e1ea), 0.44);
+          skyUniforms.uHorizonColor.value.lerp(_colC.setHex(0xdbe6ee), 0.40);
+          scene.fog.color.lerp(_colC.setHex(0xd4e1ea), 0.44);
         }
       }
       scene.fog.density *= wp.fogMul;
@@ -2070,79 +2599,135 @@
       skyUniforms.uCloudCover.value = wp.cloud;
       skyUniforms.uHaze.value = wp.haze;
 
-      // Sắc nhiệt ánh sáng bù bầu trời đối diện & viền sáng nghệ thuật (Rim Light) tôn khối đá xanh Ninh Bình
-      fillLight.color.copy(nightFactor > 0.5 ? new THREE.Color(0x5b7aa8) : lerpColorHex(0x9eb8d6, 0xc9dff2, Math.min(1, Math.max(0, el / 32))));
+      // Sắc nhiệt ánh sáng bù & viền sáng nghệ thuật tôn khối đá xanh Ninh Bình
+      if (nightFactor > 0.5) {
+        fillLight.color.setHex(0x5b7aa8);
+        rimLight.color.setHex(0x93c5fd);
+      } else {
+        lerpColorInto(fillLight.color, 0x9eb8d6, 0xc9dff2, Math.min(1, Math.max(0, el / 32)));
+        lerpColorInto(rimLight.color, 0xffd49e, 0xe2eef8, Math.min(1, Math.max(0, el / 38)));
+      }
       rimLight.position.set(-dirX * 14, Math.max(4.0, dirY * 9 + 2.5), -dirZ * 14);
-      rimLight.color.copy(nightFactor > 0.5 ? new THREE.Color(0x93c5fd) : lerpColorHex(0xffd49e, 0xe2eef8, Math.min(1, Math.max(0, el / 38))));
       rimLight.intensity = (nightFactor > 0.5 ? 0.22 : (0.26 + 0.14 * Math.max(0, 1 - Math.abs(el - 18) / 26))) * (currentWeatherMode === 'overcast' ? 0.55 : 1.0);
       altarWarmLight.intensity = 0.16 + lanternGlow * 1.25;
 
       skyUniforms.uNightFactor.value = nightFactor;
-      lanternGlowMats.forEach(m => { m.emissiveIntensity = lanternGlow * 2.6; m.opacity = lanternGlow > 0.05 ? 0.90 : 0.0; });
-      lanternNightLights.forEach(l => { l.intensity = lanternGlow * 1.45; });
+      for (let i = 0; i < lanternGlowMats.length; i++) {
+        lanternGlowMats[i].emissiveIntensity = lanternGlow * 2.6;
+        lanternGlowMats[i].opacity = lanternGlow > 0.05 ? 0.92 : 0.0;
+      }
+      for (let i = 0; i < lanternNightLights.length; i++) {
+        lanternNightLights[i].intensity = lanternGlow * 1.45;
+      }
+
+      // ĐỒNG BỘ HÓA TỨC THỜI CÁC LỚP PHỐI CẢNH ĐỘNG GPU (Hồ Minh Đường, Sương thung lũng, Tia nắng xiên, Đom đóm, Chim bay)
+      if (astroEnvLinks.waterUniforms) {
+        const wu = astroEnvLinks.waterUniforms;
+        wu.uSunDir.value.copy(solar.isDay || solar.isTwilight ? lastSolarVec : lastMoonVec);
+        wu.uSkyZenith.value.copy(skyUniforms.uZenithColor.value);
+        wu.uSkyHorizon.value.copy(skyUniforms.uHorizonColor.value);
+        wu.uSunColor.value.copy(solar.isDay || solar.isTwilight ? skyUniforms.uSunGlowColor.value : _colC.setHex(0xbcd8ff));
+        wu.uSpecStrength.value = (solar.isDay || solar.isTwilight)
+          ? (0.95 * wp.haloMul * Math.min(1, Math.max(0.15, (el + 2) / 20)))
+          : (0.22 + 0.72 * lunar.illumination * (lunar.isUp ? 1 : 0)) * weatherClearMul;
+        wu.uNightFactor.value = nightFactor;
+      }
+      if (astroEnvLinks.mistUniforms) {
+        const mu = astroEnvLinks.mistUniforms;
+        mu.uColor.value.copy(skyUniforms.uHorizonColor.value);
+        const morningBoost = (el > -2 && el < 18) ? 1.28 : 1.0;
+        mu.uOpacity.value = wp.mistAlpha * morningBoost * (1.0 - nightFactor * 0.42) * (natureFxEnabled ? 1.0 : 0.0);
+        if (astroEnvLinks.mistGroup) astroEnvLinks.mistGroup.visible = natureFxEnabled && mu.uOpacity.value > 0.02;
+      }
+      if (astroEnvLinks.godRayUniforms && astroEnvLinks.godRayMesh) {
+        const goldenAmt = (el > 1.5 && el < 30.0 && currentWeatherMode !== 'overcast')
+          ? Math.sin(((el - 1.5) / 28.5) * Math.PI) * (currentWeatherMode === 'mist' ? 1.25 : 0.78)
+          : 0.0;
+        astroEnvLinks.godRayUniforms.uOpacity.value = goldenAmt * (natureFxEnabled ? 0.24 : 0.0);
+        astroEnvLinks.godRayUniforms.uColor.value.copy(skyUniforms.uSunGlowColor.value);
+        astroEnvLinks.godRayMesh.visible = natureFxEnabled && goldenAmt > 0.02;
+        if (astroEnvLinks.godRayMesh.visible) {
+          astroEnvLinks.godRayMesh.position.set(dirX * 14, 7.5 + dirY * 8, dirZ * 14);
+          astroEnvLinks.godRayMesh.lookAt(0, 1.0, -1.5);
+        }
+      }
+      if (astroEnvLinks.motesUniforms && astroEnvLinks.motesPoints) {
+        astroEnvLinks.motesUniforms.uNightFactor.value = nightFactor;
+        astroEnvLinks.motesUniforms.uOpacity.value = natureFxEnabled ? (0.38 + 0.62 * nightFactor) : 0.0;
+        astroEnvLinks.motesPoints.visible = natureFxEnabled;
+      }
+      if (astroEnvLinks.birdsMesh) {
+        astroEnvLinks.birdsMesh.visible = natureFxEnabled && solar.isDay && el > 2.5;
+      }
 
       // Cập nhật các lớp đo đạc khoa học 3D (nếu đang bật)
-      updateScientificCompassArc(date, solar);
+      updateScientificCompassArc(date, solar, lunar);
       updateScientificShadowVector(solar, dirX, dirY, dirZ);
 
-      // Cập nhật Thanh Mặt Trời & Bảng Địa Vật Lý Thực Địa
-      const badgeEl = document.getElementById('solarTimeBadge');
-      const sliderEl = document.getElementById('solarSlider');
-      const metaEl = document.getElementById('solarMetaText');
-      const weatherLabelEl = document.getElementById('valWeatherLabel');
-      const curWp = WEATHER_PROFILES[currentWeatherMode] || WEATHER_PROFILES.clear;
-      if (weatherLabelEl) weatherLabelEl.textContent = curWp.label;
-      if (badgeEl) badgeEl.textContent = `${solar.periodIcon} ${hh}:${mm}`;
-      if (sliderEl) sliderEl.value = date.getHours() * 60 + date.getMinutes();
-      if (metaEl) {
-        metaEl.textContent = solar.isDay
-          ? `${solar.periodLabel} • ${curWp.label} • ${solar.solarTerm.icon} ${solar.solarTerm.name} • ${Math.round(solar.azimuthGeo)}° (${compassSectorVN(solar.azimuthGeo)}) • Cao ${solar.elevation.toFixed(1)}°`
-          : `${solar.periodLabel} (Không đổ bóng) • ${curWp.label} • ${solar.solarTerm.icon} ${solar.solarTerm.name}`;
+      // Cập nhật bóng đổ thông minh: khi tua 24H chỉ re-bake shadow map khi góc nắng đổi >= 0.38° (giảm 50% tải GPU!)
+      const angleDelta = Math.abs(solar.elevation - lastShadowSunEl) + Math.abs(solar.azimuthModel - lastShadowSunAz);
+      if (opts.forceShadow || !solarPlaying24h || angleDelta >= 0.38) {
+        renderer.shadowMap.needsUpdate = true;
+        lastShadowSunEl = solar.elevation;
+        lastShadowSunAz = solar.azimuthModel;
       }
 
-      const dateInputEl = document.getElementById('solarDateInput');
-      if (dateInputEl) {
-        const yStr = date.getFullYear();
-        const mStr = String(date.getMonth() + 1).padStart(2, '0');
-        const dStr = String(date.getDate()).padStart(2, '0');
-        const iso = `${yStr}-${mStr}-${dStr}`;
-        if (dateInputEl.value !== iso) dateInputEl.value = iso;
+      // Cập nhật DOM Bảng Địa Vật Lý (Throttle 90ms khi đang tua 24H để tránh layout thrashing 60Hz!)
+      const nowMs = performance.now();
+      const shouldUpdateHud = opts.forceHud !== false && (!solarPlaying24h || (nowMs - lastHudDomUpdateMs >= 90));
+      if (shouldUpdateHud) {
+        lastHudDomUpdateMs = nowMs;
+        const curWp = WEATHER_PROFILES[currentWeatherMode] || WEATHER_PROFILES.clear;
+        if (HUD_REFS.valWeatherLabel) HUD_REFS.valWeatherLabel.textContent = curWp.label;
+        if (HUD_REFS.solarTimeBadge) HUD_REFS.solarTimeBadge.textContent = `${solar.isDay ? solar.periodIcon : lunar.phaseIcon} ${hh}:${mm}`;
+        if (HUD_REFS.solarSlider) HUD_REFS.solarSlider.value = Math.floor(date.getHours() * 60 + date.getMinutes());
+        if (HUD_REFS.solarMetaText) {
+          HUD_REFS.solarMetaText.textContent = solar.isDay
+            ? `${solar.periodLabel} • ${curWp.label} • ${solar.solarTerm.icon} ${solar.solarTerm.name} • ${Math.round(solar.azimuthGeo)}° (${compassSectorVN(solar.azimuthGeo)}) • Cao ${solar.elevation.toFixed(1)}°`
+            : `${lunar.phaseIcon} ${lunar.phaseName} (${Math.round(lunar.illumination * 100)}%) • ${lunar.isUp ? `Trăng cao ${lunar.elevation.toFixed(0)}°` : 'Trăng lặn'} • ${solar.solarTerm.icon} ${solar.solarTerm.name}`;
+        }
+
+        if (HUD_REFS.solarDateInput) {
+          const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+          if (HUD_REFS.solarDateInput.value !== iso) HUD_REFS.solarDateInput.value = iso;
+        }
+
+        if (HUD_REFS.valGeoAz) HUD_REFS.valGeoAz.textContent = `${solar.azimuthGeo.toFixed(1)}° (${compassSectorVN(solar.azimuthGeo)})`;
+        if (HUD_REFS.valSolarEl) HUD_REFS.valSolarEl.textContent = `${solar.elevation.toFixed(1)}°`;
+        if (HUD_REFS.valSolarTerm) HUD_REFS.valSolarTerm.textContent = `${solar.solarTerm.icon} ${solar.solarTerm.name} (${solar.declination >= 0 ? '+' : ''}${solar.declination.toFixed(1)}°)`;
+        if (HUD_REFS.valAirMass) HUD_REFS.valAirMass.textContent = solar.isDay ? `AM ${solar.airMass.toFixed(2)} • ${solar.colorTempK}K` : `Đêm • ${solar.colorTempK}K`;
+        if (HUD_REFS.valLunarPhase) {
+          const pct = Math.round(lunar.illumination * 100);
+          HUD_REFS.valLunarPhase.textContent = `${lunar.phaseIcon} ${pct}% • ${lunar.isUp ? `Cao ${lunar.elevation.toFixed(0)}°` : 'Lặn'}`;
+        }
+        if (HUD_REFS.valIrradiance) {
+          if (solar.isDay) {
+            const effDni = Math.round(solar.dniWm2 * wp.sunMul);
+            HUD_REFS.valIrradiance.textContent = `${effDni} W/m² • UV ${Math.round(solar.uvIndex * wp.sunMul)}`;
+          } else {
+            const moonLux = (lunar.isUp ? (0.28 * lunar.illumination * Math.max(0.1, Math.sin(Math.max(0, radMoonEl)))) : 0.002).toFixed(2);
+            HUD_REFS.valIrradiance.textContent = `Trăng ${moonLux} lx • LMST ${Math.round(solar.lmstDeg)}°`;
+          }
+        }
+        if (HUD_REFS.valRiseNoon) HUD_REFS.valRiseNoon.textContent = `${formatClockMinutes(solar.sunriseMin)} / ${formatClockMinutes(solar.solarNoonMin)}`;
+        if (HUD_REFS.valSunsetMode) HUD_REFS.valSunsetMode.textContent = `${formatClockMinutes(solar.sunsetMin)} • ${solar.periodLabel}`;
+
+        if (solar.isDay && solar.elevation > 0.5) {
+          const shBearing = (solar.azimuthGeo + 180) % 360;
+          if (HUD_REFS.valShadowSummary) HUD_REFS.valShadowSummary.textContent = `Hướng bóng ${Math.round(shBearing)}° (${compassSectorVN(shBearing)}) • ${solar.shadowRatio.toFixed(2)}×H`;
+          if (HUD_REFS.shLangTho) HUD_REFS.shLangTho.textContent = `${(3.35 * solar.shadowRatio).toFixed(2)} m`;
+          if (HUD_REFS.shGate) HUD_REFS.shGate.textContent = `${(2.57 * solar.shadowRatio).toFixed(2)} m`;
+          if (HUD_REFS.shCuonThu) HUD_REFS.shCuonThu.textContent = `${(1.36 * solar.shadowRatio).toFixed(2)} m`;
+          if (HUD_REFS.shTombs) HUD_REFS.shTombs.textContent = `${(1.25 * solar.shadowRatio).toFixed(2)} m`;
+        } else {
+          if (HUD_REFS.valShadowSummary) HUD_REFS.valShadowSummary.textContent = '🌙 Ban đêm: Không đổ bóng';
+          if (HUD_REFS.shLangTho) HUD_REFS.shLangTho.textContent = '0.00 m (Tắt bóng)';
+          if (HUD_REFS.shGate) HUD_REFS.shGate.textContent = '0.00 m (Tắt bóng)';
+          if (HUD_REFS.shCuonThu) HUD_REFS.shCuonThu.textContent = '0.00 m (Tắt bóng)';
+          if (HUD_REFS.shTombs) HUD_REFS.shTombs.textContent = '0.00 m (Tắt bóng)';
+        }
       }
 
-      const elGeoAz = document.getElementById('valGeoAz');
-      const elSolarEl = document.getElementById('valSolarEl');
-      const elTerm = document.getElementById('valSolarTerm');
-      const elAM = document.getElementById('valAirMass');
-      const elRiseNoon = document.getElementById('valRiseNoon');
-      const elSunset = document.getElementById('valSunsetMode');
-      if (elGeoAz) elGeoAz.textContent = `${solar.azimuthGeo.toFixed(1)}° (${compassSectorVN(solar.azimuthGeo)})`;
-      if (elSolarEl) elSolarEl.textContent = `${solar.elevation.toFixed(1)}°`;
-      if (elTerm) elTerm.textContent = `${solar.solarTerm.icon} ${solar.solarTerm.name} (${solar.declination >= 0 ? '+' : ''}${solar.declination.toFixed(1)}°)`;
-      if (elAM) elAM.textContent = solar.isDay ? `AM ${solar.airMass.toFixed(2)} • ${solar.colorTempK}K` : `Đêm • ${solar.colorTempK}K`;
-      if (elRiseNoon) elRiseNoon.textContent = `${formatClockMinutes(solar.sunriseMin)} / ${formatClockMinutes(solar.solarNoonMin)}`;
-      if (elSunset) elSunset.textContent = `${formatClockMinutes(solar.sunsetMin)} • ${solar.periodLabel}`;
-
-      const elShSum = document.getElementById('valShadowSummary');
-      const shLang = document.getElementById('shLangTho');
-      const shGate = document.getElementById('shGate');
-      const shCuon = document.getElementById('shCuonThu');
-      const shTomb = document.getElementById('shTombs');
-      if (solar.isDay && solar.elevation > 0.5) {
-        const shBearing = (solar.azimuthGeo + 180) % 360;
-        if (elShSum) elShSum.textContent = `Hướng bóng ${Math.round(shBearing)}° (${compassSectorVN(shBearing)}) • ${solar.shadowRatio.toFixed(2)}×H`;
-        if (shLang) shLang.textContent = `${(3.35 * solar.shadowRatio).toFixed(2)} m`;
-        if (shGate) shGate.textContent = `${(2.57 * solar.shadowRatio).toFixed(2)} m`;
-        if (shCuon) shCuon.textContent = `${(1.36 * solar.shadowRatio).toFixed(2)} m`;
-        if (shTomb) shTomb.textContent = `${(1.25 * solar.shadowRatio).toFixed(2)} m`;
-      } else {
-        if (elShSum) elShSum.textContent = '🌙 Ban đêm: Không đổ bóng';
-        if (shLang) shLang.textContent = '0.00 m (Tắt bóng)';
-        if (shGate) shGate.textContent = '0.00 m (Tắt bóng)';
-        if (shCuon) shCuon.textContent = '0.00 m (Tắt bóng)';
-        if (shTomb) shTomb.textContent = '0.00 m (Tắt bóng)';
-      }
-
-      renderer.shadowMap.needsUpdate = true;
       markDirty(4);
     }
 
@@ -6614,46 +7199,54 @@
       if (bambooLeafInst.instanceColor) bambooLeafInst.instanceColor.needsUpdate = true;
       env.add(bambooCulmInst, bambooLeafInst);
 
-      // 5. HỆ CÂY PHỐI CẢNH ĐA LOÀI & ĐA SẮC MÀU THỰC TẾ (XOÀI/NHÃN LỘC NON, XOAN/BÀNG TÁN XÒE, CAU/CỌ RỪNG, TÙNG ĐỒI)
+      // 5. HỆ CÂY PHỐI CẢNH ĐA LOÀI & ĐA SẮC MÀU THỰC TẾ — TỐI ƯU 100% INSTANCED MESH (TIẾT KIỆM ~176 DRAW CALLS!)
       const gardenLeafCards = [];
       const palmFrondCards = [];
       const hillConiferCards = [];
+      const trunkInstances = [];
+      const branchInstances = [];
+      const twigInstances = [];
+      const palmTrunkInstances = [];
       const treeTrunkGeo = new THREE.CylinderGeometry(0.11, 0.24, 2.1, 8);
       const treeBranchGeo = new THREE.CylinderGeometry(0.042, 0.095, 1.4, 6);
       const treeTwigGeo = new THREE.CylinderGeometry(0.018, 0.042, 0.9, 5);
       const palmTrunkGeo = new THREE.CylinderGeometry(0.055, 0.095, 1.0, 7);
 
       const TREE_PALETTES = {
-        mango:      { inner: 0x1d4219, mid: 0x3b6d28, top: 0x7da83c, shoot: 0xb0943c }, // Xoài/Nhãn cổ thụ + lộc non vàng ấm
-        xoan:       { inner: 0x355722, mid: 0x628532, top: 0x9ab348, shoot: 0xc8b6d6 }, // Cây Xoan tán xòe + hoa xoan tím nhạt
-        banyan:     { inner: 0x173615, mid: 0x2c5922, top: 0x4f7f34, shoot: 0x739c44 }, // Đa/Sấu tán dày xanh thẫm
-        autumn:     { inner: 0x4e421e, mid: 0x8a6c2d, top: 0xc2933a, shoot: 0xd8a84e }, // Cây lá vàng đồng chuyển mùa
-        blossom:    { inner: 0x2d4e24, mid: 0x567838, top: 0xe6dcc8, shoot: 0xf7efe0 }, // Cây Hoa Đại / Sứ trắng nhụy vàng
-        pinkBlossom:{ inner: 0x294b22, mid: 0x4d7334, top: 0xe8a8bc, shoot: 0xf6cad8 }  // Cây Hoa Ban / Tường Vi hồng dịu
+        mango:      { inner: 0x1d4219, mid: 0x3b6d28, top: 0x7da83c, shoot: 0xb0943c },
+        xoan:       { inner: 0x355722, mid: 0x628532, top: 0x9ab348, shoot: 0xc8b6d6 },
+        banyan:     { inner: 0x173615, mid: 0x2c5922, top: 0x4f7f34, shoot: 0x739c44 },
+        autumn:     { inner: 0x4e421e, mid: 0x8a6c2d, top: 0xc2933a, shoot: 0xd8a84e },
+        blossom:    { inner: 0x2d4e24, mid: 0x567838, top: 0xe6dcc8, shoot: 0xf7efe0 },
+        pinkBlossom:{ inner: 0x294b22, mid: 0x4d7334, top: 0xe8a8bc, shoot: 0xf6cad8 }
       };
 
       function addNaturalGardenTree(tx, tz, scale, species = 'mango', groundBase = -0.17) {
         const pal = TREE_PALETTES[species] || TREE_PALETTES.mango;
         const isTallSpreading = species === 'xoan' || species === 'blossom';
         const trunkHScale = isTallSpreading ? scale * 1.42 : scale;
-        const tr = addMesh(env, treeTrunkGeo, MAT.bark, tx, groundBase + 0.98 * trunkHScale, tz);
-        tr.scale.set(scale * (isTallSpreading ? 0.85 : 1.05), trunkHScale, scale * (isTallSpreading ? 0.85 : 1.05));
-        tr.rotation.set((rnd() - 0.5) * 0.09, rnd() * Math.PI, (rnd() - 0.5) * 0.09);
+        trunkInstances.push({
+          x: tx, y: groundBase + 0.98 * trunkHScale, z: tz,
+          rx: (rnd() - 0.5) * 0.09, ry: rnd() * Math.PI, rz: (rnd() - 0.5) * 0.09,
+          sx: scale * (isTallSpreading ? 0.85 : 1.05), sy: trunkHScale, sz: scale * (isTallSpreading ? 0.85 : 1.05)
+        });
 
         const limbs = isTallSpreading
           ? [[-0.56, 0.30], [0.54, -0.28], [0.22, 0.54], [-0.32, -0.50], [0.04, 0.05]]
           : [[-0.38, 0.24], [0.36, -0.24], [0.16, 0.38], [-0.24, -0.36], [0.02, 0.04]];
         const baseYTop = groundBase + (isTallSpreading ? 2.75 : 2.02) * scale;
+        const brSc = scale * (isTallSpreading ? 1.15 : 1.0);
         limbs.forEach(([dx, dz], li) => {
-          const br = addMesh(env, treeBranchGeo, MAT.bark,
-            tx + dx * 0.62 * scale, baseYTop + li * 0.06 * scale, tz + dz * 0.62 * scale,
-            dz * 0.85, 0, -dx * 0.85);
-          br.scale.setScalar(scale * (isTallSpreading ? 1.15 : 1.0));
-
-          const tw = addMesh(env, treeTwigGeo, MAT.bark,
-            tx + dx * 1.20 * scale, baseYTop + 0.54 * scale, tz + dz * 1.20 * scale,
-            dz * 0.98, rnd(), -dx * 0.98);
-          tw.scale.setScalar(scale);
+          branchInstances.push({
+            x: tx + dx * 0.62 * scale, y: baseYTop + li * 0.06 * scale, z: tz + dz * 0.62 * scale,
+            rx: dz * 0.85, ry: 0, rz: -dx * 0.85,
+            sx: brSc, sy: brSc, sz: brSc
+          });
+          twigInstances.push({
+            x: tx + dx * 1.20 * scale, y: baseYTop + 0.54 * scale, z: tz + dz * 1.20 * scale,
+            rx: dz * 0.98, ry: rnd(), rz: -dx * 0.98,
+            sx: scale, sy: scale, sz: scale
+          });
 
           const cx = tx + dx * (isTallSpreading ? 1.38 : 1.18) * scale;
           const cy = baseYTop + (isTallSpreading ? 0.84 : 0.76) * scale + rnd() * 0.32 * scale;
@@ -6680,8 +7273,11 @@
       function addTropicalPalm(px, pz, height, groundBase = -0.17) {
         const leanX = (rnd() - 0.5) * 0.14;
         const leanZ = (rnd() - 0.5) * 0.14;
-        const tr = addMesh(env, palmTrunkGeo, MAT.bark, px, groundBase + height * 0.5, pz, leanX, rnd() * Math.PI, leanZ);
-        tr.scale.set(1, height, 1);
+        palmTrunkInstances.push({
+          x: px, y: groundBase + height * 0.5, z: pz,
+          rx: leanX, ry: rnd() * Math.PI, rz: leanZ,
+          sx: 1, sy: height, sz: 1
+        });
         const topX = px + Math.sin(leanZ) * height * 0.42;
         const topY = groundBase + height;
         const topZ = pz + Math.sin(leanX) * height * 0.42;
@@ -6706,8 +7302,11 @@
 
       // 5C. Cây Tùng / Thông Đồi Thường Xanh dáng tháp tự nhiên ở 2 cánh ngoài
       function addHillsideConifer(cx, cz, scale, groundBase = -0.17) {
-        const tr = addMesh(env, palmTrunkGeo, MAT.bark, cx, groundBase + 1.4 * scale, cz);
-        tr.scale.set(0.75 * scale, 2.8 * scale, 0.75 * scale);
+        palmTrunkInstances.push({
+          x: cx, y: groundBase + 1.4 * scale, z: cz,
+          rx: 0, ry: 0, rz: 0,
+          sx: 0.75 * scale, sy: 2.8 * scale, sz: 0.75 * scale
+        });
         const cCols = [0x1a3e1a, 0x265224, 0x35682c, 0x153315];
         for (let t = 0; t < 12; t++) {
           const hNorm = t / 11;
@@ -6748,6 +7347,9 @@
       addNaturalGardenTree(8.6, 9.2, 0.98, 'pinkBlossom');
       addNaturalGardenTree(-17.8, 16.5, 1.24, 'pinkBlossom');
       addNaturalGardenTree(18.4, 17.2, 1.26, 'blossom');
+      // Cây liễu/xoài ven hồ Minh Đường tạo chiều sâu cảnh quan tiền án
+      addNaturalGardenTree(-13.2, 24.5, 1.28, 'banyan');
+      addNaturalGardenTree(15.4, 25.8, 1.22, 'blossom');
 
       // Các khóm Cau / Cọ rừng vùng đồi Minh Đường (#54264)
       addTropicalPalm(-12.6, 8.8, 3.8);
@@ -6755,6 +7357,8 @@
       addTropicalPalm(12.8, 8.4, 4.1);
       addTropicalPalm(14.5, 9.8, 3.3);
       addTropicalPalm(18.5, 4.5, 4.4);
+      addTropicalPalm(-11.4, 28.2, 3.9);
+      addTropicalPalm(14.2, 29.0, 4.2);
 
       // Các cây Tùng / Thông thường xanh tạo nhịp cao thấp tự nhiên hai bên cánh đồi
       addHillsideConifer(-13.2, -9.2, 1.25);
@@ -6766,7 +7370,11 @@
       [[-5.25, -8.65], [5.25, -8.65]].forEach(([sx, sz], bIdx) => {
         for (let b = 0; b < 3; b++) {
           const ang = (b / 3) * Math.PI * 2;
-          addMesh(env, treeTwigGeo, MAT.bark, sx + Math.cos(ang) * 0.06, 0.26, sz + Math.sin(ang) * 0.06, Math.sin(ang) * 0.3, 0, -Math.cos(ang) * 0.3).scale.setScalar(0.52);
+          twigInstances.push({
+            x: sx + Math.cos(ang) * 0.06, y: 0.26, z: sz + Math.sin(ang) * 0.06,
+            rx: Math.sin(ang) * 0.3, ry: 0, rz: -Math.cos(ang) * 0.3,
+            sx: 0.52, sy: 0.52, sz: 0.52
+          });
         }
         for (let c = 0; c < 12; c++) {
           gardenLeafCards.push({
@@ -6778,6 +7386,28 @@
           });
         }
       });
+
+      // Dựng 4 InstancedMesh cho toàn bộ thân, cành, nhánh cây, thân cau & tùng (4 draw calls thay cho ~185!)
+      function buildWoodInstanced(geo, list, castSh) {
+        if (!list.length) return;
+        const inst = new THREE.InstancedMesh(geo, MAT.bark, list.length);
+        inst.castShadow = castSh && !IS_MOBILE;
+        inst.receiveShadow = true;
+        for (let i = 0; i < list.length; i++) {
+          const it = list[i];
+          instDummy.position.set(it.x, it.y, it.z);
+          instDummy.rotation.set(it.rx, it.ry, it.rz);
+          instDummy.scale.set(it.sx, it.sy, it.sz);
+          instDummy.updateMatrix();
+          inst.setMatrixAt(i, instDummy.matrix);
+        }
+        inst.instanceMatrix.needsUpdate = true;
+        env.add(inst);
+      }
+      buildWoodInstanced(treeTrunkGeo, trunkInstances, true);
+      buildWoodInstanced(treeBranchGeo, branchInstances, true);
+      buildWoodInstanced(treeTwigGeo, twigInstances, false);
+      buildWoodInstanced(palmTrunkGeo, palmTrunkInstances, true);
 
       const gardenLeafInst = new THREE.InstancedMesh(unitPlane, mangoLeafMat, gardenLeafCards.length);
       gardenLeafInst.castShadow = !IS_MOBILE;
@@ -6983,6 +7613,512 @@
       ];
       karstRanges.forEach(buildVolumetricKarstRange);
 
+      // =========================================================================
+      // 7. LỐI ĐI ĐÁ PHIẾN TỰ NHIÊN & ĐÈN ĐÁ SÂN VƯỜN DẪN TỪ CỔNG TỨ TRỤ RA MINH ĐƯỜNG
+      //    (Giữ nguyên 100% khuôn viên 7.35m × 11.00m — chỉ tô điểm thảm cỏ lối vào ngoài cổng)
+      // =========================================================================
+      {
+        const slabGeo = new THREE.BoxGeometry(1, 0.055, 1);
+        const slabData = [];
+        // Các phiến đá bước dạo lát xen cỏ từ chân tam cấp (z = 6.35) ra đến bờ hồ Minh Đường (z = 16.8)
+        for (let row = 0; row < 14; row++) {
+          const z = 6.38 + row * 0.76 + (rnd() - 0.5) * 0.05;
+          const swayX = Math.sin(row * 0.32) * 0.14;
+          const mainW = row < 3 ? 1.85 : (1.52 - row * 0.015 + (rnd() - 0.5) * 0.18);
+          const mainD = 0.54 + (rnd() - 0.5) * 0.08;
+          slabData.push({ x: swayX, y: -0.162, z, sx: mainW, sy: 1, sz: mainD, ry: (rnd() - 0.5) * 0.05, col: 0x7d8790 });
+          // Phiến đá nhỏ lát viền tự nhiên 2 bên lối đi
+          if (row % 2 === 0 && row > 1) {
+            const side = (row % 4 === 0) ? 1 : -1;
+            slabData.push({
+              x: swayX + side * (mainW * 0.52 + 0.24), y: -0.165, z: z + 0.12,
+              sx: 0.34 + rnd() * 0.14, sy: 0.8, sz: 0.32 + rnd() * 0.14,
+              ry: (rnd() - 0.5) * 0.35, col: 0x6f797e
+            });
+          }
+        }
+        const slabInst = new THREE.InstancedMesh(slabGeo, MAT.stoneMid, slabData.length);
+        slabInst.receiveShadow = true;
+        slabData.forEach((sl, idx) => {
+          instDummy.position.set(sl.x, sl.y, sl.z);
+          instDummy.rotation.set(0, sl.ry, 0);
+          instDummy.scale.set(sl.sx, sl.sy, sl.sz);
+          instDummy.updateMatrix();
+          slabInst.setMatrixAt(idx, instDummy.matrix);
+          slabInst.setColorAt(idx, instColor.setHex(sl.col).convertSRGBToLinear());
+        });
+        if (slabInst.instanceColor) slabInst.instanceColor.needsUpdate = true;
+        env.add(slabInst);
+
+        // 2 Đèn đá thấp cổ truyền 2 bên lối vào cổng (tự sáng ấm áp khi hoàng hôn & ban đêm)
+        const glBaseGeo = new THREE.BoxGeometry(0.32, 0.12, 0.32);
+        const glShaftGeo = new THREE.CylinderGeometry(0.068, 0.085, 0.44, 6);
+        const glRoofGeo = new THREE.ConeGeometry(0.24, 0.14, 6);
+        const glCoreGeo = new THREE.CylinderGeometry(0.072, 0.072, 0.15, 6);
+        [-2.25, 2.25].forEach(lx => {
+          const lz = 8.45;
+          addMesh(env, glBaseGeo, MAT.stoneDark, lx, -0.11, lz);
+          addMesh(env, glShaftGeo, MAT.stoneMid, lx, 0.16, lz);
+          addMesh(env, glRoofGeo, MAT.stoneDark, lx, 0.56, lz, 0, Math.PI / 6, 0);
+          const gMat = new THREE.MeshStandardMaterial({
+            color: 0xfff3d4, emissive: 0xffa838, emissiveIntensity: 0.0,
+            transparent: true, opacity: 0.0, roughness: 0.25
+          });
+          lanternGlowMats.push(gMat);
+          const gCore = new THREE.Mesh(glCoreGeo, gMat);
+          gCore.position.set(lx, 0.44, lz);
+          env.add(gCore);
+        });
+      }
+
+      // =========================================================================
+      // 8. HỒ TỤ THỦY MINH ĐƯỜNG PHẢN CHIẾU THIÊN VĂN (TỌA SƠN 278°TB – HƯỚNG THỦY 98°ĐN)
+      //    GLSL Water Shader (1 draw call): Sóng gió lăn tăn, Fresnel bầu trời, dải sáng Mặt Trời/Trăng!
+      // =========================================================================
+      {
+        const pondCenterX = 1.0, pondCenterZ = 25.8;
+        const pondRx = 11.4, pondRz = 6.9;
+
+        // Lòng hồ tối tự nhiên & viền bờ kè đá cuội rêu phong (khớp chính xác trục Z sau rotateX(-PI/2))
+        const pondShape = new THREE.Shape();
+        const segP = 48;
+        for (let i = 0; i <= segP; i++) {
+          const a = (i / segP) * Math.PI * 2;
+          const wave = 1.0 + 0.11 * Math.sin(a * 2.0 + 0.6) + 0.07 * Math.cos(a * 3.0 - 0.8) + 0.04 * Math.sin(a * 5.0);
+          const px = Math.cos(a) * pondRx * wave;
+          const pz = -Math.sin(a) * pondRz * wave;
+          if (i === 0) pondShape.moveTo(px, pz);
+          else pondShape.lineTo(px, pz);
+        }
+        const pondWaterGeo = new THREE.ShapeGeometry(pondShape, 24);
+        pondWaterGeo.rotateX(-Math.PI / 2);
+
+        const waterUniforms = {
+          uTime: { value: 0.0 },
+          uSunDir: { value: lastSolarVec.clone() },
+          uSkyZenith: { value: skyUniforms.uZenithColor.value.clone() },
+          uSkyHorizon: { value: skyUniforms.uHorizonColor.value.clone() },
+          uSunColor: { value: skyUniforms.uSunGlowColor.value.clone() },
+          uSpecStrength: { value: 0.9 },
+          uNightFactor: { value: 0.0 },
+          uPondCenter: { value: new THREE.Vector2(pondCenterX, pondCenterZ) },
+          uPondRadius: { value: new THREE.Vector2(pondRx, pondRz) }
+        };
+        const pondWaterMat = new THREE.ShaderMaterial({
+          uniforms: waterUniforms,
+          transparent: true,
+          depthWrite: true,
+          vertexShader: `
+            varying vec3 vWorldPos;
+            void main() {
+              vec4 wp = modelMatrix * vec4(position, 1.0);
+              vWorldPos = wp.xyz;
+              gl_Position = projectionMatrix * viewMatrix * wp;
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uSunDir;
+            uniform vec3 uSkyZenith;
+            uniform vec3 uSkyHorizon;
+            uniform vec3 uSunColor;
+            uniform float uSpecStrength;
+            uniform float uNightFactor;
+            uniform vec2 uPondCenter;
+            uniform vec2 uPondRadius;
+            varying vec3 vWorldPos;
+
+            void main() {
+              vec2 p = vWorldPos.xz;
+              float t = uTime * 1.15;
+              // Sóng nước 3 tần số giao thoa nhẹ theo gió thung lũng Yên Thủy
+              float w1 = sin(p.x * 1.45 + p.y * 0.95 + t * 1.35) * 0.018;
+              float w2 = cos(p.x * 2.65 - p.y * 2.15 - t * 1.85) * 0.012;
+              float w3 = sin(p.x * 5.20 + p.y * 4.40 + t * 2.40) * 0.006;
+              vec3 N = normalize(vec3(w1 + w2 + w3, 1.0, (w1 - w2) * 0.85 + w3));
+
+              vec3 V = normalize(cameraPosition - vWorldPos);
+              float ndv = max(dot(N, V), 0.02);
+              // Phản xạ Fresnel Schlick thực tế (góc nhìn là là mặt hồ phản chiếu rõ trời & mây)
+              float fresnel = 0.04 + 0.92 * pow(1.0 - ndv, 3.6);
+
+              vec3 R = reflect(-V, N);
+              float rUp = clamp(R.y, 0.0, 1.0);
+              vec3 skyRefl = mix(uSkyHorizon, uSkyZenith, pow(rUp, 0.58));
+
+              // Độ sâu ước tính từ bờ vào tâm hồ (nước ven bờ xanh rêu trong, giữa hồ trầm sâu)
+              vec2 rel = (p - uPondCenter) / uPondRadius;
+              float edgeDist = clamp(1.0 - length(rel), 0.0, 1.0);
+              vec3 shallowCol = mix(vec3(0.11, 0.24, 0.21), vec3(0.03, 0.06, 0.09), uNightFactor);
+              vec3 deepCol = mix(vec3(0.05, 0.14, 0.16), vec3(0.02, 0.04, 0.08), uNightFactor);
+              vec3 waterBody = mix(shallowCol, deepCol, smoothstep(0.0, 0.45, edgeDist));
+
+              // Dải ánh nắng / ánh trăng lấp lánh trên mặt nước theo đúng phương vị thiên văn thực
+              vec3 L = normalize(vec3(uSunDir.x, max(0.08, uSunDir.y), uSunDir.z));
+              vec3 H = normalize(L + V);
+              float specBroad = pow(max(dot(N, H), 0.0), 48.0) * 0.42;
+              float specSharp = pow(max(dot(N, H), 0.0), 320.0) * 1.85;
+              vec3 glitter = uSunColor * (specBroad + specSharp) * uSpecStrength * smoothstep(-0.02, 0.08, uSunDir.y);
+
+              vec3 col = mix(waterBody, skyRefl, clamp(fresnel * 0.88 + 0.10, 0.0, 0.94)) + glitter;
+              // Viền bọt gợn mờ sát bờ đá
+              float shoreAlpha = smoothstep(0.0, 0.12, edgeDist);
+              col = mix(col, mix(uSkyHorizon * 0.75, vec3(0.24, 0.34, 0.26), 0.5), (1.0 - shoreAlpha) * 0.35);
+              gl_FragColor = vec4(col, 0.92 * smoothstep(0.0, 0.04, edgeDist) + 0.08);
+            }
+          `
+        });
+        const pondWaterMesh = new THREE.Mesh(pondWaterGeo, pondWaterMat);
+        pondWaterMesh.position.set(pondCenterX, -0.142, pondCenterZ);
+        env.add(pondWaterMesh);
+        astroEnvLinks.waterUniforms = waterUniforms;
+        astroEnvLinks.waterMesh = pondWaterMesh;
+
+        // Tảng đá vôi ven bờ hồ Minh Đường (1 InstancedMesh) + Lá sen nổi & Hoa sen hồng/trắng (2 InstancedMeshes)
+        const pondBankRocks = [];
+        const pondReedCards = [];
+        for (let i = 0; i < 34; i++) {
+          const a = (i / 34) * Math.PI * 2 + (rnd() - 0.5) * 0.12;
+          const wave = 1.0 + 0.11 * Math.sin(a * 2.0 + 0.6) + 0.07 * Math.cos(a * 3.0 - 0.8) + 0.04 * Math.sin(a * 5.0);
+          const rx = pondCenterX + Math.cos(a) * pondRx * wave * (0.98 + rnd() * 0.09);
+          const rz = pondCenterZ + Math.sin(a) * pondRz * wave * (0.98 + rnd() * 0.09);
+          // Chừa mặt thoáng phía lối đi đá nhìn thẳng xuống mặt hồ
+          if (Math.abs(rx) < 2.2 && rz < pondCenterZ) continue;
+          const sc = 0.34 + rnd() * 0.44;
+          pondBankRocks.push({
+            x: rx, y: -0.17 - sc * 0.12, z: rz,
+            rx: (rnd() - 0.5) * 0.2, ry: rnd() * Math.PI * 2, rz: (rnd() - 0.5) * 0.2,
+            sx: sc * 1.4, sy: sc * 0.52, sz: sc * 1.15,
+            col: rockPalette[i % rockPalette.length]
+          });
+          if (i % 2 === 0) {
+            const reedH = 0.55 + rnd() * 0.45;
+            for (let cr = 0; cr < 2; cr++) {
+              pondReedCards.push({
+                x: rx + (rnd() - 0.5) * 0.55, y: -0.17 + reedH * 0.48, z: rz + (rnd() - 0.5) * 0.55,
+                rx: (rnd() - 0.5) * 0.15, ry: rnd() * Math.PI + cr * 1.57, rz: (rnd() - 0.5) * 0.15,
+                w: reedH * 1.15, h: reedH, col: tuftGreens[i % tuftGreens.length]
+              });
+            }
+          }
+        }
+        const pondRockInst = new THREE.InstancedMesh(rockGeos[0], MAT.mountainRock, pondBankRocks.length);
+        pondRockInst.receiveShadow = true;
+        pondBankRocks.forEach((it, idx) => {
+          instDummy.position.set(it.x, it.y, it.z);
+          instDummy.rotation.set(it.rx, it.ry, it.rz);
+          instDummy.scale.set(it.sx, it.sy, it.sz);
+          instDummy.updateMatrix();
+          pondRockInst.setMatrixAt(idx, instDummy.matrix);
+          pondRockInst.setColorAt(idx, instColor.setHex(it.col).convertSRGBToLinear());
+        });
+        if (pondRockInst.instanceColor) pondRockInst.instanceColor.needsUpdate = true;
+        env.add(pondRockInst);
+
+        const pondReedInst = new THREE.InstancedMesh(unitPlane, grassTuftMat, pondReedCards.length);
+        pondReedCards.forEach((rc, idx) => {
+          instDummy.position.set(rc.x, rc.y, rc.z);
+          instDummy.rotation.set(rc.rx, rc.ry, rc.rz);
+          instDummy.scale.set(rc.w, rc.h, 1);
+          instDummy.updateMatrix();
+          pondReedInst.setMatrixAt(idx, instDummy.matrix);
+          pondReedInst.setColorAt(idx, instColor.setHex(rc.col).convertSRGBToLinear());
+        });
+        if (pondReedInst.instanceColor) pondReedInst.instanceColor.needsUpdate = true;
+        env.add(pondReedInst);
+
+        // Lá sen nổi & nụ hoa sen hồng phấn trên hồ Minh Đường (2 draw calls)
+        const lotusPadGeo = new THREE.CircleGeometry(0.28, 12, 0.25, Math.PI * 1.85);
+        lotusPadGeo.rotateX(-Math.PI / 2);
+        const lotusPadMat = new THREE.MeshStandardMaterial({ color: 0x3b6e2f, roughness: 0.78, metalness: 0.0, side: THREE.DoubleSide });
+        const lotusPads = [];
+        const lotusFlowers = [];
+        const lotusClusters = [[-4.8, 24.4], [-3.2, 27.6], [5.8, 23.8], [6.6, 27.4], [1.2, 29.5]];
+        lotusClusters.forEach(([cx, cz]) => {
+          for (let k = 0; k < 7; k++) {
+            const px = cx + (rnd() - 0.5) * 2.4;
+            const pz = cz + (rnd() - 0.5) * 2.0;
+            const sc = 0.72 + rnd() * 0.58;
+            lotusPads.push({ x: px, z: pz, sc, ry: rnd() * Math.PI * 2, col: k % 2 ? 0x3a6d2e : 0x4c8439 });
+            if (k < 2) lotusFlowers.push({ x: px, z: pz, sc: 0.65 + rnd() * 0.35, col: k === 0 ? 0xf4a8c0 : 0xfce7f3 });
+          }
+        });
+        const padInst = new THREE.InstancedMesh(lotusPadGeo, lotusPadMat, lotusPads.length);
+        lotusPads.forEach((lp, idx) => {
+          instDummy.position.set(lp.x, -0.132, lp.z);
+          instDummy.rotation.set(0, lp.ry, 0);
+          instDummy.scale.set(lp.sc, 1, lp.sc);
+          instDummy.updateMatrix();
+          padInst.setMatrixAt(idx, instDummy.matrix);
+          padInst.setColorAt(idx, instColor.setHex(lp.col).convertSRGBToLinear());
+        });
+        if (padInst.instanceColor) padInst.instanceColor.needsUpdate = true;
+        env.add(padInst);
+
+        const lotusFlowerGeo = new THREE.ConeGeometry(0.11, 0.16, 6);
+        lotusFlowerGeo.rotateX(Math.PI);
+        const lotusFlowerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 });
+        const flwInst = new THREE.InstancedMesh(lotusFlowerGeo, lotusFlowerMat, lotusFlowers.length);
+        lotusFlowers.forEach((lf, idx) => {
+          instDummy.position.set(lf.x, -0.04, lf.z);
+          instDummy.rotation.set(0, idx * 1.1, 0);
+          instDummy.scale.setScalar(lf.sc);
+          instDummy.updateMatrix();
+          flwInst.setMatrixAt(idx, instDummy.matrix);
+          flwInst.setColorAt(idx, instColor.setHex(lf.col).convertSRGBToLinear());
+        });
+        if (flwInst.instanceColor) flwInst.instanceColor.needsUpdate = true;
+        env.add(flwInst);
+      }
+
+      // =========================================================================
+      // 9. DẢI SƯƠNG MÙ THUNG LŨNG ĐÁ VÔI + TIA NẮNG XIÊN HOÀNG HÔN + ĐOM ĐÓM / BỤI NẮNG + CHIM BAY
+      //    (Tổng cộng chỉ 4 draw calls GPU Shader — 0% CPU overhead!)
+      // =========================================================================
+      // 9A. Sương mù lững lờ chân núi Karst Hòa Bình
+      {
+        const mistUniforms = {
+          uTime: { value: 0.0 },
+          uColor: { value: new THREE.Color(0xdbe8f2) },
+          uOpacity: { value: 0.24 }
+        };
+        const mistMat = new THREE.ShaderMaterial({
+          uniforms: mistUniforms,
+          transparent: true,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uColor;
+            uniform float uOpacity;
+            varying vec2 vUv;
+            void main() {
+              float xFade = sin(vUv.x * 3.14159);
+              float yFade = sin(vUv.y * 3.14159);
+              float drift = 0.52 + 0.28 * sin(vUv.x * 11.0 + uTime * 0.14) + 0.20 * cos(vUv.x * 21.0 - uTime * 0.09 + vUv.y * 3.0);
+              float a = xFade * xFade * yFade * yFade * drift * uOpacity;
+              if (a < 0.008) discard;
+              gl_FragColor = vec4(uColor, a);
+            }
+          `
+        });
+        const mistGroup = new THREE.Group();
+        const mistLayers = [
+          { x: 0,   y: 5.5,  z: -34, w: 96,  h: 11, ry: 0.0 },
+          { x: -16, y: 8.2,  z: -56, w: 120, h: 15, ry: 0.12 },
+          { x: 4,   y: 4.8,  z: 44,  w: 112, h: 10, ry: Math.PI },
+          { x: 0,   y: 8.5,  z: 70,  w: 155, h: 16, ry: Math.PI + 0.06 },
+          { x: -48, y: 6.2,  z: 10,  w: 84,  h: 11, ry: Math.PI * 0.48 },
+          { x: 50,  y: 6.5,  z: 14,  w: 88,  h: 12, ry: -Math.PI * 0.48 }
+        ];
+        const mistPlane = new THREE.PlaneGeometry(1, 1);
+        mistLayers.forEach(ml => {
+          const m = new THREE.Mesh(mistPlane, mistMat);
+          m.position.set(ml.x, ml.y, ml.z);
+          m.rotation.y = ml.ry;
+          m.scale.set(ml.w, ml.h, 1);
+          mistGroup.add(m);
+        });
+        env.add(mistGroup);
+        astroEnvLinks.mistUniforms = mistUniforms;
+        astroEnvLinks.mistGroup = mistGroup;
+      }
+
+      // 9B. Tia nắng xiên khí quyển (Volumetric Crepuscular God Rays lúc Bình minh & Hoàng hôn)
+      {
+        const godRayUniforms = {
+          uTime: { value: 0.0 },
+          uColor: { value: new THREE.Color(0xffe4a8) },
+          uOpacity: { value: 0.0 }
+        };
+        const godRayMat = new THREE.ShaderMaterial({
+          uniforms: godRayUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide,
+          fog: false,
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uColor;
+            uniform float uOpacity;
+            varying vec2 vUv;
+            void main() {
+              vec2 d = vUv - vec2(0.5, 0.92);
+              float ang = atan(d.x, -d.y);
+              float dist = length(d);
+              float rays = pow(0.5 + 0.5 * sin(ang * 14.0 + uTime * 0.12), 2.5) * 0.65
+                         + pow(0.5 + 0.5 * cos(ang * 23.0 - uTime * 0.08), 3.0) * 0.35;
+              float cone = smoothstep(0.65, 0.08, abs(ang));
+              float falloff = smoothstep(0.95, 0.05, dist) * smoothstep(0.0, 0.14, dist);
+              float a = rays * cone * falloff * uOpacity;
+              if (a < 0.004) discard;
+              gl_FragColor = vec4(uColor, a);
+            }
+          `
+        });
+        const godRayMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 24), godRayMat);
+        godRayMesh.visible = false;
+        scene.add(godRayMesh);
+        astroEnvLinks.godRayUniforms = godRayUniforms;
+        astroEnvLinks.godRayMesh = godRayMesh;
+      }
+
+      // 9C. Bụi nắng vàng ban ngày & Đom đóm lấp lánh quanh hồ/tán cây lúc hoàng hôn & ban đêm (1 draw call)
+      {
+        const moteCount = IS_MOBILE ? 64 : 110;
+        const mPos = new Float32Array(moteCount * 3);
+        const mPhase = new Float32Array(moteCount);
+        const mSize = new Float32Array(moteCount);
+        for (let i = 0; i < moteCount; i++) {
+          const isPond = i < moteCount * 0.45;
+          if (isPond) {
+            const ang = rnd() * Math.PI * 2;
+            const r = 3.5 + rnd() * 11.0;
+            mPos[i * 3]     = 1.0 + Math.cos(ang) * r;
+            mPos[i * 3 + 1] = 0.22 + rnd() * 2.4;
+            mPos[i * 3 + 2] = 25.5 + Math.sin(ang) * r * 0.68;
+          } else {
+            const ang = rnd() * Math.PI * 2;
+            const r = 5.4 + rnd() * 14.5;
+            mPos[i * 3]     = Math.cos(ang) * r;
+            mPos[i * 3 + 1] = 0.45 + rnd() * 3.8;
+            mPos[i * 3 + 2] = Math.sin(ang) * r;
+          }
+          mPhase[i] = rnd() * 6.283;
+          mSize[i] = 2.4 + rnd() * 2.8;
+        }
+        const mGeo = new THREE.BufferGeometry();
+        mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
+        mGeo.setAttribute('aPhase', new THREE.BufferAttribute(mPhase, 1));
+        mGeo.setAttribute('aSize', new THREE.BufferAttribute(mSize, 1));
+        const motesUniforms = {
+          uTime: { value: 0.0 },
+          uNightFactor: { value: 0.0 },
+          uOpacity: { value: 0.45 },
+          uPixelRatio: { value: renderer.getPixelRatio() }
+        };
+        const mMat = new THREE.ShaderMaterial({
+          uniforms: motesUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: `
+            attribute float aPhase;
+            attribute float aSize;
+            uniform float uTime;
+            uniform float uNightFactor;
+            uniform float uPixelRatio;
+            varying float vPulse;
+            void main() {
+              vec3 pos = position;
+              pos.x += sin(uTime * 0.45 + aPhase * 3.1) * 0.55;
+              pos.y += sin(uTime * 0.65 + aPhase * 2.3) * 0.32;
+              pos.z += cos(uTime * 0.38 + aPhase * 2.7) * 0.55;
+              // Ban đêm đom đóm nhấp nháy sinh học rõ nét; ban ngày hạt bụi nắng dịu êm
+              float fireflyBlink = pow(0.5 + 0.5 * sin(uTime * (1.4 + fract(aPhase) * 1.6) + aPhase * 9.0), 3.0);
+              vPulse = mix(0.45 + 0.25 * sin(uTime * 0.9 + aPhase), 0.15 + 0.95 * fireflyBlink, uNightFactor);
+              vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+              gl_Position = projectionMatrix * mvPos;
+              gl_PointSize = aSize * uPixelRatio * (18.0 / max(4.0, -mvPos.z)) * (0.85 + 0.35 * uNightFactor);
+            }
+          `,
+          fragmentShader: `
+            uniform float uNightFactor;
+            uniform float uOpacity;
+            varying float vPulse;
+            void main() {
+              float d = length(gl_PointCoord - vec2(0.5));
+              if (d > 0.5) discard;
+              float glow = exp(-d * d * 18.0);
+              vec3 dayCol = vec3(1.0, 0.93, 0.72);
+              vec3 nightCol = vec3(0.78, 1.0, 0.46);
+              vec3 col = mix(dayCol, nightCol, uNightFactor);
+              float a = glow * vPulse * uOpacity * mix(0.52, 0.95, uNightFactor);
+              if (a < 0.01) discard;
+              gl_FragColor = vec4(col, a);
+            }
+          `
+        });
+        const motesPoints = new THREE.Points(mGeo, mMat);
+        env.add(motesPoints);
+        astroEnvLinks.motesUniforms = motesUniforms;
+        astroEnvLinks.motesPoints = motesPoints;
+      }
+
+      // 9D. Đàn chim bay lượn êm trên thung lũng núi đá vôi ban ngày (1 draw call GPU Shader)
+      {
+        const birdCount = IS_MOBILE ? 6 : 9;
+        // Hình cánh chim V thanh thoát gồm 2 tam giác
+        const bPos = new Float32Array([
+          0.0, 0.0, -0.22,   -0.46, 0.02, 0.12,   0.0, 0.0, 0.14,
+          0.0, 0.0, -0.22,    0.0, 0.0, 0.14,     0.46, 0.02, 0.12
+        ]);
+        const bGeo = new THREE.BufferGeometry();
+        bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+        const aOrbit = new Float32Array(birdCount * 4); // radius, speed, phase, height
+        for (let i = 0; i < birdCount; i++) {
+          aOrbit[i * 4]     = 26.0 + (i % 4) * 4.5 + rnd() * 3.0;
+          aOrbit[i * 4 + 1] = 0.055 + (i % 3) * 0.012;
+          aOrbit[i * 4 + 2] = (i / birdCount) * Math.PI * 2 + rnd() * 0.6;
+          aOrbit[i * 4 + 3] = 12.0 + (i % 4) * 2.2 + rnd() * 2.0;
+        }
+        bGeo.setAttribute('aOrbit', new THREE.InstancedBufferAttribute(aOrbit, 4));
+        const birdsUniforms = { uTime: { value: 0.0 } };
+        const birdsMat = new THREE.ShaderMaterial({
+          uniforms: birdsUniforms,
+          side: THREE.DoubleSide,
+          vertexShader: `
+            attribute vec4 aOrbit;
+            uniform float uTime;
+            void main() {
+              float R = aOrbit.x;
+              float spd = aOrbit.y;
+              float ph = aOrbit.z;
+              float hBase = aOrbit.w;
+              float ang = ph + uTime * spd;
+              vec3 pos = position;
+              // Nhịp vỗ cánh tự nhiên & lướt nhiệt
+              float flap = sin(uTime * (5.2 + spd * 18.0) + ph * 5.0) * 0.18;
+              pos.y += abs(pos.x) * flap;
+              // Xoay hướng thân chim tiếp tuyến với vòng bay
+              float yaw = -ang;
+              float cy = cos(yaw), sy = sin(yaw);
+              vec3 rotP = vec3(pos.x * cy - pos.z * sy, pos.y, pos.x * sy + pos.z * cy);
+              vec3 center = vec3(cos(ang) * R, hBase + sin(ang * 2.0 + ph) * 1.4, 14.0 + sin(ang) * R * 0.78);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(center + rotP, 1.0);
+            }
+          `,
+          fragmentShader: `
+            void main() {
+              gl_FragColor = vec4(0.14, 0.18, 0.22, 0.88);
+            }
+          `
+        });
+        const birdsMesh = new THREE.InstancedMesh(bGeo, birdsMat, birdCount);
+        const identMat = new THREE.Matrix4();
+        for (let bi = 0; bi < birdCount; bi++) birdsMesh.setMatrixAt(bi, identMat);
+        birdsMesh.instanceMatrix.needsUpdate = true;
+        birdsMesh.frustumCulled = false;
+        env.add(birdsMesh);
+        astroEnvLinks.birdsUniforms = birdsUniforms;
+        astroEnvLinks.birdsMesh = birdsMesh;
+      }
+
       scene.add(env);
     }
 
@@ -7046,93 +8182,152 @@
     const smokeWispTex = createSoftWispTex();
     const smokeGroup = new THREE.Group();
     const smokeSources = [
-      { x: 0.0, y: 1.04, z: -4.885, count: 14, maxH: 1.05, scale: 0.24 },       // Lư hương Đại Lăng Thờ
-      { x: -0.525, y: 0.85, z: -3.285, count: 9, maxH: 0.72, scale: 0.16 },     // Bát hương Mộ Cụ Bà
-      { x: 0.525, y: 0.85, z: -3.285, count: 9, maxH: 0.72, scale: 0.16 },      // Bát hương Mộ Cụ Ông
-      { x: -3.115, y: 0.44, z: 4.585, count: 6, maxH: 0.52, scale: 0.13 }       // Bát hương Mộ Nhỏ
+      { x: 0.0, y: 1.04, z: -4.885, count: 16, maxH: 1.08, scale: 0.24 },       // Lư hương Đại Lăng Thờ
+      { x: -0.525, y: 0.85, z: -3.285, count: 10, maxH: 0.74, scale: 0.16 },    // Bát hương Mộ Cụ Bà
+      { x: 0.525, y: 0.85, z: -3.285, count: 10, maxH: 0.74, scale: 0.16 },     // Bát hương Mộ Cụ Ông
+      { x: -3.115, y: 0.44, z: 4.585, count: 8, maxH: 0.54, scale: 0.13 }       // Bát hương Mộ Nhỏ
     ];
-    const smokeWisps = [];
-    smokeSources.forEach((src, sIdx) => {
-      for (let i = 0; i < src.count; i++) {
-        const mat = new THREE.SpriteMaterial({
-          map: smokeWispTex,
-          color: 0xeaf1f8,
-          transparent: true,
-          opacity: 0.22,
-          depthWrite: false
-        });
-        const sp = new THREE.Sprite(mat);
-        smokeGroup.add(sp);
-        smokeWisps.push({
-          sp, mat, src,
-          phase: (i / src.count) + sIdx * 0.17,
-          speed: 0.11 + (i % 3) * 0.018,
-          swaySeed: i * 1.9 + sIdx * 3.1
-        });
-      }
-    });
+    const smokeUniforms = {
+      uTime: { value: 0.0 },
+      uMap: { value: smokeWispTex },
+      uPixelRatio: { value: renderer.getPixelRatio() }
+    };
+    {
+      const totalSmoke = smokeSources.reduce((acc, s) => acc + s.count, 0);
+      const sPos = new Float32Array(totalSmoke * 3);
+      const sParams = new Float32Array(totalSmoke * 4); // phase, speed, maxH, scale
+      const sSeed = new Float32Array(totalSmoke);
+      let idx = 0;
+      smokeSources.forEach((src, sIdx) => {
+        for (let i = 0; i < src.count; i++) {
+          sPos[idx * 3]     = src.x;
+          sPos[idx * 3 + 1] = src.y;
+          sPos[idx * 3 + 2] = src.z;
+          sParams[idx * 4]     = (i / src.count) + sIdx * 0.17;
+          sParams[idx * 4 + 1] = 0.11 + (i % 3) * 0.018;
+          sParams[idx * 4 + 2] = src.maxH;
+          sParams[idx * 4 + 3] = src.scale;
+          sSeed[idx] = i * 1.9 + sIdx * 3.1;
+          idx++;
+        }
+      });
+      const sGeo = new THREE.BufferGeometry();
+      sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+      sGeo.setAttribute('aParams', new THREE.BufferAttribute(sParams, 4));
+      sGeo.setAttribute('aSeed', new THREE.BufferAttribute(sSeed, 1));
+      const sMat = new THREE.ShaderMaterial({
+        uniforms: smokeUniforms,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `
+          attribute vec4 aParams;
+          attribute float aSeed;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          varying float vAlpha;
+          void main() {
+            float age = fract(aParams.x + uTime * aParams.y);
+            float rise = age * aParams.z;
+            float swayX = sin(uTime * 0.92 + aSeed + age * 4.5) * (0.018 + age * 0.085) + age * 0.06;
+            float swayZ = cos(uTime * 0.76 + aSeed + age * 3.8) * (0.014 + age * 0.065);
+            vec3 wp = position + vec3(swayX, rise, swayZ);
+            vec4 mvPos = modelViewMatrix * vec4(wp, 1.0);
+            gl_Position = projectionMatrix * mvPos;
+            float worldSz = aParams.w * (0.45 + age * 1.55);
+            gl_PointSize = clamp(worldSz * uPixelRatio * (460.0 / max(1.2, -mvPos.z)), 4.0, 140.0);
+            float fadeIn = min(1.0, age * 4.5);
+            float fadeOut = pow(1.0 - age, 1.38);
+            vAlpha = fadeIn * fadeOut * 0.30;
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D uMap;
+          varying float vAlpha;
+          void main() {
+            vec4 tex = texture2D(uMap, gl_PointCoord);
+            float a = tex.a * vAlpha;
+            if (a < 0.006) discard;
+            gl_FragColor = vec4(0.92, 0.95, 0.98, a);
+          }
+        `
+      });
+      const smokePoints = new THREE.Points(sGeo, sMat);
+      smokePoints.frustumCulled = false;
+      smokeGroup.add(smokePoints);
+    }
     scene.add(smokeGroup);
     let smokeEnabled = true;
 
-    function updateSacredSmoke(timeSec) {
-      smokeGroup.visible = smokeEnabled;
-      if (!smokeEnabled) return;
-      for (let i = 0; i < smokeWisps.length; i++) {
-        const w = smokeWisps[i];
-        const age = (w.phase + timeSec * w.speed) % 1.0;
-        const rise = age * w.src.maxH;
-        const swayX = Math.sin(timeSec * 0.95 + w.swaySeed + age * 4.5) * (0.018 + age * 0.085) + age * 0.06;
-        const swayZ = Math.cos(timeSec * 0.78 + w.swaySeed + age * 3.8) * (0.014 + age * 0.065);
-        w.sp.position.set(w.src.x + swayX, w.src.y + rise, w.src.z + swayZ);
-        const sc = w.src.scale * (0.45 + age * 1.45);
-        w.sp.scale.set(sc, sc * 1.15, 1);
-        const fadeIn = Math.min(1, age * 4.5);
-        const fadeOut = Math.pow(1 - age, 1.35);
-        w.mat.opacity = fadeIn * fadeOut * 0.28;
-      }
-    }
+    // ĐÓNG BĂNG MA TRẬN TĨNH (matrixAutoUpdate = false) cho toàn bộ công trình & cảnh quan tĩnh -> tăng tốc CPU mỗi khung hình!
+    (function freezeStaticSceneObjects() {
+      const dynamicRoots = new Set([
+        skyDomeMesh, celestialGroup, moonGroup, celestialPoleRig,
+        sunLight, sunLight.target, fillLight, rimLight, altarWarmLight,
+        smokeGroup, astroEnvLinks.godRayMesh
+      ]);
+      scene.children.forEach(child => {
+        if (dynamicRoots.has(child)) return;
+        child.traverse(obj => {
+          if (dynamicRoots.has(obj)) return;
+          obj.updateMatrix();
+          obj.matrixAutoUpdate = false;
+        });
+      });
+      scene.updateMatrixWorld(true);
+    })();
 
     const CAM_PRESETS = {
-      overview:  { pos: [5.8, 4.3, 9.4],     tgt: [0, 0.95, -0.45] },
-      gate:      { pos: [0.0, 1.80, 9.8],    tgt: [0, 1.20, 4.4] },
-      scroll:    { pos: [0.0, 1.08, 6.25],   tgt: [0, 0.78, 4.45] },
-      sanctuary: { pos: [0.50, 2.00, 0.85],  tgt: [0, 1.62, -4.85] },
+      overview:  { pos: [5.8, 4.3, 9.4],      tgt: [0, 0.95, -0.45] },
+      gate:      { pos: [0.0, 1.80, 9.8],     tgt: [0, 1.20, 4.4] },
+      scroll:    { pos: [0.0, 1.08, 6.25],    tgt: [0, 0.78, 4.45] },
+      sanctuary: { pos: [0.50, 2.00, 0.85],   tgt: [0, 1.62, -4.85] },
       tombs:     { pos: [-2.10, 1.62, -0.25], tgt: [0, 0.72, -3.0] },
-      small:     { pos: [-1.75, 1.32, 5.20], tgt: [-3.08, 0.45, 4.55] },
-      fence:     { pos: [6.8, 2.2, 2.8],     tgt: [3.4, 0.65, -0.6] },
-      rear:      { pos: [-4.4, 3.1, -8.9],   tgt: [0.2, 1.05, 0.5] },
-      top:       { pos: [0.0, 17.8, 0.9],    tgt: [0, 0.0, 0.0] }
+      small:     { pos: [-1.75, 1.32, 5.20],  tgt: [-3.08, 0.45, 4.55] },
+      fence:     { pos: [6.8, 2.2, 2.8],      tgt: [3.4, 0.65, -0.6] },
+      rear:      { pos: [-4.4, 3.1, -8.9],    tgt: [0.2, 1.05, 0.5] },
+      minhduong: { pos: [-8.6, 3.8, 14.8],    tgt: [1.0, 0.35, 24.5] },
+      top:       { pos: [0.0, 17.8, 0.9],     tgt: [0, 0.0, 0.0] }
     };
 
-    // Đường bay điện ảnh nghệ thuật 6 điểm qua toàn bộ kiến trúc Lăng Mộ Đá
+    // Đường bay điện ảnh nghệ thuật 7 điểm qua toàn bộ kiến trúc Lăng Mộ Đá & Hồ Minh Đường
     const TOUR_POS_CURVE = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.0, 2.0, 10.8),
-      new THREE.Vector3(5.6, 3.8, 8.8),
+      new THREE.Vector3(0.0, 2.2, 12.2),
+      new THREE.Vector3(6.2, 4.0, 9.5),
       new THREE.Vector3(6.6, 2.4, 0.4),
       new THREE.Vector3(4.2, 3.0, -8.8),
       new THREE.Vector3(-4.5, 3.1, -8.6),
-      new THREE.Vector3(-5.8, 2.3, 1.8)
+      new THREE.Vector3(-6.0, 2.5, 2.2),
+      new THREE.Vector3(-6.8, 3.4, 13.8)
     ], true);
     const TOUR_TGT_CURVE = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.0, 1.15, 3.5),
       new THREE.Vector3(0.0, 1.05, -0.8),
       new THREE.Vector3(0.0, 1.15, -3.5),
       new THREE.Vector3(0.0, 1.20, -1.8),
-      new THREE.Vector3(0.2, 1.00, 0.8),
-      new THREE.Vector3(0.0, 0.95, -2.0)
+      new THREE.Vector3(0.2, 1.00, 1.8),
+      new THREE.Vector3(0.0, 0.95, -1.8),
+      new THREE.Vector3(0.5, 0.85, 6.0)
     ], true);
     let tourProgress = 0;
 
     function flyToPreset(key) {
       let p = CAM_PRESETS[key];
       if (key === 'sky') {
-        const sunDir = lastSolarVec.clone().normalize();
-        const cx = Math.max(-1.6, Math.min(1.6, -sunDir.x * 1.5));
-        const cz = Math.max(-1.4, Math.min(2.6, 0.75 - sunDir.z * 1.6));
-        const aimY = Math.max(2.6, Math.min(10.5, 1.3 + sunDir.y * 11.0));
+        let aimDir;
+        if (lastSolarData && (lastSolarData.isDay || lastSolarData.isTwilight)) {
+          aimDir = lastSolarVec.clone().normalize();
+        } else if (lastLunarData && lastLunarData.isUp && lastLunarData.elevation > 4) {
+          aimDir = lastMoonVec.clone().normalize();
+        } else {
+          // Đêm không trăng: ngước ngắm Sao Bắc Đẩu & Dải Ngân Hà trên cao
+          aimDir = geoAzElToWorldVec(25, 36, new THREE.Vector3()).normalize();
+        }
+        const cx = Math.max(-1.8, Math.min(1.8, -aimDir.x * 1.6));
+        const cz = Math.max(-1.4, Math.min(2.8, 0.75 - aimDir.z * 1.6));
+        const aimY = Math.max(2.6, Math.min(11.5, 1.35 + Math.max(0.15, aimDir.y) * 11.2));
         p = {
           pos: [cx, 1.35, cz],
-          tgt: [cx + sunDir.x * 9.0, aimY, cz + sunDir.z * 9.0]
+          tgt: [cx + aimDir.x * 9.0, aimY, cz + aimDir.z * 9.0]
         };
       }
       if (!p) return;
@@ -7140,8 +8335,8 @@
       TWEEN.removeAll();
       const sPos = { x: camera.position.x, y: camera.position.y, z: camera.position.z };
       const sTgt = { x: controls.target.x, y: controls.target.y, z: controls.target.z };
-      new TWEEN.Tween(sPos).to({ x: p.pos[0], y: p.pos[1], z: p.pos[2] }, 820).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => { camera.position.set(sPos.x, sPos.y, sPos.z); markDirty(4); }).start();
-      new TWEEN.Tween(sTgt).to({ x: p.tgt[0], y: p.tgt[1], z: p.tgt[2] }, 820).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => { controls.target.set(sTgt.x, sTgt.y, sTgt.z); markDirty(4); }).start();
+      new TWEEN.Tween(sPos).to({ x: p.pos[0], y: p.pos[1], z: p.pos[2] }, 860).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => { camera.position.set(sPos.x, sPos.y, sPos.z); markDirty(4); }).start();
+      new TWEEN.Tween(sTgt).to({ x: p.tgt[0], y: p.tgt[1], z: p.tgt[2] }, 860).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => { controls.target.set(sTgt.x, sTgt.y, sTgt.z); markDirty(4); }).start();
       markDirty(12);
     }
 
@@ -7175,6 +8370,15 @@
     }
     if (btnSmoke) btnSmoke.addEventListener('click', () => setSmokeState(!smokeEnabled));
     if (chkSmokeDrawer) chkSmokeDrawer.addEventListener('change', (e) => setSmokeState(e.target.checked));
+
+    const chkNatureFx = document.getElementById('chkNatureFx');
+    function setNatureFxState(enabled) {
+      natureFxEnabled = !!enabled;
+      if (chkNatureFx) chkNatureFx.checked = natureFxEnabled;
+      applySolarAtDate(lastSimDate, { forceHud: false });
+      markDirty(6);
+    }
+    if (chkNatureFx) chkNatureFx.addEventListener('change', (e) => setNatureFxState(e.target.checked));
 
     const btnSnap = document.getElementById('btnSnap');
     function captureCleanSnapshot() {
@@ -7210,7 +8414,7 @@
       if (vis) buildScientificCompass3D();
       if (sciCompassGroup) sciCompassGroup.visible = !!vis;
       if (chkCompass3D) chkCompass3D.checked = !!vis;
-      if (vis && lastSolarData) updateScientificCompassArc(lastSimDate, lastSolarData);
+      if (vis && lastSolarData) updateScientificCompassArc(lastSimDate, lastSolarData, lastLunarData);
       markDirty(6);
     }
     function setShadowVectorVisible(vis) {
@@ -7419,20 +8623,36 @@
         node.sy = sy;
         node.onScreen = inBounds;
         if (inBounds) {
-          node.el.style.display = 'grid';
-          node.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
-        } else {
+          if (node.lastVis !== true) {
+            node.el.style.display = 'grid';
+            node.lastVis = true;
+          }
+          const tx = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+          if (node.lastTx !== tx) {
+            node.el.style.transform = tx;
+            node.lastTx = tx;
+          }
+        } else if (node.lastVis !== false) {
           node.el.style.display = 'none';
+          node.lastVis = false;
         }
       }
       if (activeHotspotIdx >= 0) positionActiveBubble();
     }
 
-    // Bộ chuyển 3 mức Hiệu Năng Đồ Họa linh hoạt (Siêu nhẹ / Mượt cao / Siêu nét HD)
+    // Bộ chuyển 3 mức Hiệu Năng Đồ Họa linh hoạt (Siêu nhẹ / Mượt cao / Siêu nét HD) + Tự động đồng bộ GPU Shader
     let currentPerfTier = IS_MOBILE ? 'eco' : 'balanced';
+    let baseTargetPixelRatio = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.15 : 1.65);
+    let dynResScale = 1.0;
     const btnCyclePerf = document.getElementById('btnCyclePerf');
+    function syncShaderPixelRatios(pr) {
+      if (starUniforms) starUniforms.uPixelRatio.value = pr;
+      if (smokeUniforms) smokeUniforms.uPixelRatio.value = pr;
+      if (astroEnvLinks.motesUniforms) astroEnvLinks.motesUniforms.uPixelRatio.value = pr;
+    }
     function applyPerformanceTier(tier) {
       currentPerfTier = tier;
+      dynResScale = 1.0;
       const dpr = window.devicePixelRatio || 1;
       let targetPR = Math.min(dpr, 1.65);
       let shadowSz = 2048;
@@ -7441,12 +8661,18 @@
         targetPR = Math.min(dpr, 1.15);
         shadowSz = 1024;
         labelTxt = '⚡ Siêu Nhẹ';
+        skyUniforms.uCloudDetail.value = 0.0;
       } else if (tier === 'ultra') {
         targetPR = Math.min(dpr, 2.0);
         shadowSz = IS_MOBILE ? 2048 : 3072;
         labelTxt = '💎 Siêu Nét';
+        skyUniforms.uCloudDetail.value = 1.0;
+      } else {
+        skyUniforms.uCloudDetail.value = IS_MOBILE ? 0.0 : 1.0;
       }
+      baseTargetPixelRatio = targetPR;
       renderer.setPixelRatio(targetPR);
+      syncShaderPixelRatios(targetPR);
       const prRect = container.getBoundingClientRect();
       const prW = Math.max(1, Math.round(Math.max(prRect.width || 0, window.innerWidth, document.documentElement.clientWidth || 0)));
       const prH = Math.max(1, Math.round(Math.max(prRect.height || 0, window.innerHeight, document.documentElement.clientHeight || 0)));
@@ -7474,7 +8700,7 @@
     }
     if (IS_MOBILE) applyPerformanceTier('eco');
 
-    // Hệ thống điều khiển Ngày trong năm, Thời gian thực & Tua 24H Mặt Trời (Yên Hòa, Yên Thủy, Hòa Bình • 98° ĐN)
+    // Hệ thống điều khiển Ngày trong năm, Thời gian thực & Tua 24H Mặt Trời / Mặt Trăng (Yên Hòa, Yên Thủy • 98° ĐN)
     let solarRealtime = true;
     let solarPlaying24h = false;
     let simBaseDate = new Date();
@@ -7484,9 +8710,9 @@
     const solarSlider = document.getElementById('solarSlider');
     const solarDateInput = document.getElementById('solarDateInput');
 
-    function syncSolarFromMinutes(mins) {
+    function syncSolarFromMinutes(mins, opts = {}) {
       const simDate = new Date(simBaseDate.getFullYear(), simBaseDate.getMonth(), simBaseDate.getDate(), Math.floor(mins / 60) % 24, Math.floor(mins % 60), 0);
-      applySolarAtDate(simDate);
+      applySolarAtDate(simDate, opts);
     }
 
     function activateRealtimeSolar() {
@@ -7499,7 +8725,7 @@
       document.querySelectorAll('[data-season]').forEach(b => b.classList.toggle('active', b.dataset.season === 'today'));
       simBaseDate = new Date();
       solarMinutes = simBaseDate.getHours() * 60 + simBaseDate.getMinutes();
-      applySolarAtDate(simBaseDate);
+      applySolarAtDate(simBaseDate, { forceHud: true, forceShadow: true });
     }
 
     btnSolarRealtime.addEventListener('click', activateRealtimeSolar);
@@ -7513,7 +8739,7 @@
           btnSolarRealtime.classList.remove('active');
           document.querySelectorAll('[data-season]').forEach(b => b.classList.remove('active'));
           simBaseDate = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
-          syncSolarFromMinutes(solarMinutes);
+          syncSolarFromMinutes(solarMinutes, { forceHud: true, forceShadow: true });
         }
       });
     }
@@ -7529,11 +8755,30 @@
         btnSolarRealtime.classList.remove('active');
         document.querySelectorAll('[data-season]').forEach(b => b.classList.toggle('active', b === btn));
         const yr = new Date().getFullYear();
+        if (s === 'fullmoon') {
+          // Tự động tìm ngày Trăng Rằm tròn nhất gần nhất (~20:45) để Mặt Trăng 3D tỏa sáng rực rỡ trên bầu trời & hồ Minh Đường
+          const baseNow = new Date();
+          let bestDate = new Date(yr, 8, 25, 20, 45, 0);
+          let bestIllum = -1;
+          for (let dOff = 0; dOff < 30; dOff++) {
+            const cand = new Date(baseNow.getFullYear(), baseNow.getMonth(), baseNow.getDate() + dOff, 20, 45, 0);
+            const sol = calculateRealSolarPosition(cand);
+            const lun = calculateRealLunarPosition(cand, sol);
+            if (lun.illumination > bestIllum && lun.elevation > 15) {
+              bestIllum = lun.illumination;
+              bestDate = cand;
+            }
+          }
+          simBaseDate = bestDate;
+          solarMinutes = 20 * 60 + 45;
+          syncSolarFromMinutes(solarMinutes, { forceHud: true, forceShadow: true });
+          return;
+        }
         if (s === 'thanhminh') simBaseDate = new Date(yr, 3, 5, 12, 0, 0);
         else if (s === 'hachi') simBaseDate = new Date(yr, 5, 21, 12, 0, 0);
         else if (s === 'dongchi') simBaseDate = new Date(yr, 11, 21, 12, 0, 0);
-        if (solarMinutes < 390 || solarMinutes > 1050) solarMinutes = 570; // 09:30 sáng để quan sát rõ bóng các mùa
-        syncSolarFromMinutes(solarMinutes);
+        if (solarMinutes < 390 || solarMinutes > 1050) solarMinutes = 570;
+        syncSolarFromMinutes(solarMinutes, { forceHud: true, forceShadow: true });
       });
     });
 
@@ -7548,6 +8793,7 @@
       } else {
         btnSolarPlay.classList.remove('active');
         btnSolarPlay.textContent = '▶ 24H';
+        syncSolarFromMinutes(solarMinutes, { forceHud: true, forceShadow: true });
       }
       markDirty(6);
     }
@@ -7561,7 +8807,7 @@
       btnSolarPlay.textContent = '▶ 24H';
       document.querySelectorAll('.cam-btn[data-tod]').forEach(b => b.classList.remove('active'));
       solarMinutes = parseInt(e.target.value, 10) || 0;
-      syncSolarFromMinutes(solarMinutes);
+      syncSolarFromMinutes(solarMinutes, { forceHud: true, forceShadow: true });
     });
 
     document.querySelectorAll('.cam-btn[data-tod]').forEach(btn => {
@@ -7574,7 +8820,7 @@
         document.querySelectorAll('.cam-btn[data-tod]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         solarMinutes = parseInt(btn.dataset.tod, 10) || 540;
-        syncSolarFromMinutes(solarMinutes);
+        syncSolarFromMinutes(solarMinutes, { forceHud: true, forceShadow: true });
       });
     });
 
@@ -7583,7 +8829,7 @@
       if (solarRealtime && !solarPlaying24h) {
         simBaseDate = new Date();
         solarMinutes = simBaseDate.getHours() * 60 + simBaseDate.getMinutes();
-        applySolarAtDate(simBaseDate);
+        applySolarAtDate(simBaseDate, { forceHud: true, forceShadow: true });
       }
     }, 30000);
 
@@ -7591,13 +8837,15 @@
       document.body.classList.toggle('hud-hidden');
     });
 
-    // Phím tắt chuyên nghiệp cho máy tính (1-9 góc nhìn, Space tua 24H, C la bàn, V tia bóng, I bảng khoa học, H ẩn UI, P chụp ảnh)
+    // Phím tắt chuyên nghiệp (1-9 & 0 Minh Đường, Space tua 24H, C la bàn, V tia bóng, I khoa học, W thời tiết, H ẩn UI, P chụp ảnh)
     const keyCamMap = ['overview', 'gate', 'scroll', 'sanctuary', 'tombs', 'small', 'fence', 'rear', 'top'];
     window.addEventListener('keydown', (e) => {
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       const k = e.key.toLowerCase();
       if (k >= '1' && k <= '9') {
         activateCamPresetBtn(keyCamMap[parseInt(k, 10) - 1]);
+      } else if (k === '0') {
+        activateCamPresetBtn('minhduong');
       } else if (e.code === 'Space') {
         e.preventDefault();
         toggleSolar24hPlay();
@@ -7659,22 +8907,27 @@
     let lastIdleRenderMs = 0;
     let fpsFrames = 0;
     let fpsWindowStart = performance.now();
+    let smoothedFrameMs = 16.6;
+    let slowFrameStreak = 0;
+    let fastFrameStreak = 0;
     const perfStateBadge = document.getElementById('perfStateBadge');
     const prevCamPos = new THREE.Vector3().copy(camera.position);
     const prevTgtPos = new THREE.Vector3().copy(controls.target);
 
     function animate(time) {
       requestAnimationFrame(animate);
-      const dt = lastTimeMs ? Math.min(0.1, (time - lastTimeMs) / 1000) : 0.016;
+      const frameDeltaMs = lastTimeMs ? (time - lastTimeMs) : 16.6;
+      const dt = Math.min(0.1, frameDeltaMs / 1000);
       lastTimeMs = time;
+
       const hasTween = TWEEN.getAll().length > 0;
       if (hasTween) TWEEN.update(time);
       if (solarPlaying24h) {
-        solarMinutes = (solarMinutes + dt * 45) % 1440;
+        solarMinutes = (solarMinutes + dt * 42) % 1440;
         syncSolarFromMinutes(solarMinutes);
       }
       if (isTour) {
-        tourProgress = (tourProgress + dt * 0.022) % 1.0;
+        tourProgress = (tourProgress + dt * 0.020) % 1.0;
         const cp = TOUR_POS_CURVE.getPointAt(tourProgress);
         const tp = TOUR_TGT_CURVE.getPointAt(tourProgress);
         camera.position.copy(cp);
@@ -7682,7 +8935,8 @@
         controls.target.copy(tp);
       }
       controls.update();
-      // Cho phép ngước nhìn lên bầu trời thấy Mặt Trời mà không bị chui xuống dưới nền đất
+
+      // Cho phép ngước nhìn lên bầu trời thấy Mặt Trời/Trăng/Ngân Hà mà không bị chui xuống dưới nền đất
       if (!hasTween) {
         const minCamY = 0.36;
         if (camera.position.y < minCamY) {
@@ -7695,25 +8949,71 @@
           controls.target.y -= drop;
         }
       }
+
       const moved = camera.position.distanceToSquared(prevCamPos) + controls.target.distanceToSquared(prevTgtPos);
-      if (moved > 1e-7) {
+      const camMoved = moved > 1e-7;
+      if (camMoved) {
         prevCamPos.copy(camera.position);
         prevTgtPos.copy(controls.target);
         if (dirtyFrames < 3) dirtyFrames = 3;
       }
-      const smokeIntervalMs = IS_MOBILE || currentPerfTier === 'eco' ? 50 : 33;
-      const smokeActiveWindow = (performance.now() - lastActiveTimeMs) < 20000;
-      const smokeFrameDue = smokeEnabled && smokeActiveWindow && (time - lastIdleRenderMs >= smokeIntervalMs);
-      const shouldRender = isTour || solarPlaying24h || hasTween || dirtyFrames > 0 || !firstFrameDone || smokeFrameDue;
+
+      // Nhịp khung hình thông minh: Tương tác/Tour/24H = Full 60 FPS; Đứng yên = 26–30 FPS mượt mà trong 25s rồi nghỉ 0% GPU!
+      const ambientAnimActive = smokeEnabled || natureFxEnabled;
+      const ambientIntervalMs = IS_MOBILE || currentPerfTier === 'eco' ? 46 : 34;
+      const activeWindow = (performance.now() - lastActiveTimeMs) < 25000;
+      const ambientFrameDue = ambientAnimActive && activeWindow && (time - lastIdleRenderMs >= ambientIntervalMs);
+      const activeRender = isTour || solarPlaying24h || hasTween || dirtyFrames > 0 || !firstFrameDone;
+      const shouldRender = activeRender || ambientFrameDue;
 
       if (shouldRender) {
-        skyUniforms.uTime.value = time * 0.001;
-        updateSacredSmoke(time * 0.001);
+        const tSec = time * 0.001;
+        skyUniforms.uTime.value = tSec;
+        smokeUniforms.uTime.value = tSec;
+        starUniforms.uTime.value = tSec;
+        if (astroEnvLinks.waterUniforms) astroEnvLinks.waterUniforms.uTime.value = tSec;
+        if (astroEnvLinks.mistUniforms) astroEnvLinks.mistUniforms.uTime.value = tSec;
+        if (astroEnvLinks.godRayUniforms) astroEnvLinks.godRayUniforms.uTime.value = tSec;
+        if (astroEnvLinks.motesUniforms) astroEnvLinks.motesUniforms.uTime.value = tSec;
+        if (astroEnvLinks.birdsUniforms) astroEnvLinks.birdsUniforms.uTime.value = tSec;
+
         renderer.render(scene, camera);
-        updateHotspotsProjection();
+
+        // Chỉ chiếu lại 27 hotspot khi camera thật sự xoay/dịch chuyển hoặc khung hình đầu tiên (0 DOM thrash khi đứng yên!)
+        if (camMoved || !firstFrameDone) {
+          updateHotspotsProjection();
+        }
+
         lastIdleRenderMs = time;
         fpsFrames++;
         if (dirtyFrames > 0) dirtyFrames--;
+
+        // Tự động điều tiết độ phân giải động (Adaptive Resolution Guard) nếu GPU tạm thời tụt khung hình lúc tương tác nhanh
+        if (activeRender && currentPerfTier !== 'ultra' && frameDeltaMs < 120) {
+          smoothedFrameMs = smoothedFrameMs * 0.88 + frameDeltaMs * 0.12;
+          if (smoothedFrameMs > 30 && dynResScale > 0.78) {
+            slowFrameStreak++;
+            fastFrameStreak = 0;
+            if (slowFrameStreak >= 24) {
+              dynResScale = Math.max(0.78, dynResScale - 0.10);
+              const nextPR = Math.max(0.9, baseTargetPixelRatio * dynResScale);
+              renderer.setPixelRatio(nextPR);
+              syncShaderPixelRatios(nextPR);
+              slowFrameStreak = 0;
+            }
+          } else if (smoothedFrameMs < 19 && dynResScale < 1.0) {
+            fastFrameStreak++;
+            slowFrameStreak = 0;
+            if (fastFrameStreak >= 60) {
+              dynResScale = Math.min(1.0, dynResScale + 0.10);
+              const nextPR = baseTargetPixelRatio * dynResScale;
+              renderer.setPixelRatio(nextPR);
+              syncShaderPixelRatios(nextPR);
+              fastFrameStreak = 0;
+            }
+          }
+        }
+
         if (!firstFrameDone) {
           firstFrameDone = true;
           const loader = document.getElementById('loader');
@@ -7725,8 +9025,8 @@
         if (!shouldRender && fpsFrames === 0) {
           perfStateBadge.textContent = '💤 Nghỉ 0% GPU';
         } else {
-          const estFps = Math.min(60, Math.max(30, Math.round((fpsFrames * 1000) / (time - fpsWindowStart))));
-          perfStateBadge.textContent = moved > 1e-7 || isTour || solarPlaying24h ? `🟢 ${estFps} FPS` : '🟢 Mượt';
+          const estFps = Math.min(60, Math.max(24, Math.round((fpsFrames * 1000) / (time - fpsWindowStart))));
+          perfStateBadge.textContent = camMoved || isTour || solarPlaying24h ? `🟢 ${estFps} FPS` : '🟢 Mượt';
         }
         fpsFrames = 0;
         fpsWindowStart = time;
