@@ -1107,8 +1107,8 @@
         <span>💨 Khói hương linh thiêng (GPU Siêu nhẹ)</span>
         <input type="checkbox" id="chkSmokeDrawer" checked />
       </label>
-      <label class="sci-toggle-row" title="Hiệu ứng tự nhiên động GPU: Sóng nước hồ Minh Đường, tia nắng xiên, sương thung lũng, chim bay & đom đóm đêm">
-        <span>🌊 Sinh khí thiên nhiên (Nước, Tia nắng, Chim, Đom đóm)</span>
+      <label class="sci-toggle-row" title="Hiệu ứng tự nhiên động GPU: Sóng nước hồ Minh Đường, tia nắng xiên, sương thung lũng & đom đóm đêm">
+        <span>🌊 Sinh khí thiên nhiên (Nước, Tia nắng, Đom đóm)</span>
         <input type="checkbox" id="chkNatureFx" checked />
       </label>
       <label class="sci-toggle-row" title="Hiển thị 27 điểm sáng lục lăng xanh ngọc xem nhanh ảnh thực tế & thuyết minh (Phím A)">
@@ -1315,8 +1315,6 @@
       mistUniforms: null,
       godRayUniforms: null,
       motesUniforms: null,
-      birdsUniforms: null,
-      birdsMesh: null,
       godRayMesh: null,
       mistGroup: null,
       motesPoints: null,
@@ -2620,7 +2618,7 @@
         lanternNightLights[i].intensity = lanternGlow * 1.45;
       }
 
-      // ĐỒNG BỘ HÓA TỨC THỜI CÁC LỚP PHỐI CẢNH ĐỘNG GPU (Hồ Minh Đường, Sương thung lũng, Tia nắng xiên, Đom đóm, Chim bay)
+      // ĐỒNG BỘ HÓA TỨC THỜI CÁC LỚP PHỐI CẢNH ĐỘNG GPU (Hồ Minh Đường, Sương thung lũng, Tia nắng xiên, Đom đóm)
       if (astroEnvLinks.waterUniforms) {
         const wu = astroEnvLinks.waterUniforms;
         wu.uSunDir.value.copy(solar.isDay || solar.isTwilight ? lastSolarVec : lastMoonVec);
@@ -2655,9 +2653,6 @@
         astroEnvLinks.motesUniforms.uNightFactor.value = nightFactor;
         astroEnvLinks.motesUniforms.uOpacity.value = natureFxEnabled ? (0.38 + 0.62 * nightFactor) : 0.0;
         astroEnvLinks.motesPoints.visible = natureFxEnabled;
-      }
-      if (astroEnvLinks.birdsMesh) {
-        astroEnvLinks.birdsMesh.visible = natureFxEnabled && solar.isDay && el > 2.5;
       }
 
       // Cập nhật các lớp đo đạc khoa học 3D (nếu đang bật)
@@ -7872,8 +7867,8 @@
       }
 
       // =========================================================================
-      // 9. DẢI SƯƠNG MÙ THUNG LŨNG ĐÁ VÔI + TIA NẮNG XIÊN HOÀNG HÔN + ĐOM ĐÓM / BỤI NẮNG + CHIM BAY
-      //    (Tổng cộng chỉ 4 draw calls GPU Shader — 0% CPU overhead!)
+      // 9. DẢI SƯƠNG MÙ THUNG LŨNG ĐÁ VÔI + TIA NẮNG XIÊN HOÀNG HÔN + ĐOM ĐÓM / BỤI NẮNG
+      //    (Tổng cộng chỉ 3 draw calls GPU Shader — 0% CPU overhead!)
       // =========================================================================
       // 9A. Sương mù lững lờ chân núi Karst Hòa Bình
       {
@@ -8058,65 +8053,6 @@
         env.add(motesPoints);
         astroEnvLinks.motesUniforms = motesUniforms;
         astroEnvLinks.motesPoints = motesPoints;
-      }
-
-      // 9D. Đàn chim bay lượn êm trên thung lũng núi đá vôi ban ngày (1 draw call GPU Shader)
-      {
-        const birdCount = IS_MOBILE ? 6 : 9;
-        // Hình cánh chim V thanh thoát gồm 2 tam giác
-        const bPos = new Float32Array([
-          0.0, 0.0, -0.22,   -0.46, 0.02, 0.12,   0.0, 0.0, 0.14,
-          0.0, 0.0, -0.22,    0.0, 0.0, 0.14,     0.46, 0.02, 0.12
-        ]);
-        const bGeo = new THREE.BufferGeometry();
-        bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
-        const aOrbit = new Float32Array(birdCount * 4); // radius, speed, phase, height
-        for (let i = 0; i < birdCount; i++) {
-          aOrbit[i * 4]     = 26.0 + (i % 4) * 4.5 + rnd() * 3.0;
-          aOrbit[i * 4 + 1] = 0.055 + (i % 3) * 0.012;
-          aOrbit[i * 4 + 2] = (i / birdCount) * Math.PI * 2 + rnd() * 0.6;
-          aOrbit[i * 4 + 3] = 12.0 + (i % 4) * 2.2 + rnd() * 2.0;
-        }
-        bGeo.setAttribute('aOrbit', new THREE.InstancedBufferAttribute(aOrbit, 4));
-        const birdsUniforms = { uTime: { value: 0.0 } };
-        const birdsMat = new THREE.ShaderMaterial({
-          uniforms: birdsUniforms,
-          side: THREE.DoubleSide,
-          vertexShader: `
-            attribute vec4 aOrbit;
-            uniform float uTime;
-            void main() {
-              float R = aOrbit.x;
-              float spd = aOrbit.y;
-              float ph = aOrbit.z;
-              float hBase = aOrbit.w;
-              float ang = ph + uTime * spd;
-              vec3 pos = position;
-              // Nhịp vỗ cánh tự nhiên & lướt nhiệt
-              float flap = sin(uTime * (5.2 + spd * 18.0) + ph * 5.0) * 0.18;
-              pos.y += abs(pos.x) * flap;
-              // Xoay hướng thân chim tiếp tuyến với vòng bay
-              float yaw = -ang;
-              float cy = cos(yaw), sy = sin(yaw);
-              vec3 rotP = vec3(pos.x * cy - pos.z * sy, pos.y, pos.x * sy + pos.z * cy);
-              vec3 center = vec3(cos(ang) * R, hBase + sin(ang * 2.0 + ph) * 1.4, 14.0 + sin(ang) * R * 0.78);
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(center + rotP, 1.0);
-            }
-          `,
-          fragmentShader: `
-            void main() {
-              gl_FragColor = vec4(0.14, 0.18, 0.22, 0.88);
-            }
-          `
-        });
-        const birdsMesh = new THREE.InstancedMesh(bGeo, birdsMat, birdCount);
-        const identMat = new THREE.Matrix4();
-        for (let bi = 0; bi < birdCount; bi++) birdsMesh.setMatrixAt(bi, identMat);
-        birdsMesh.instanceMatrix.needsUpdate = true;
-        birdsMesh.frustumCulled = false;
-        env.add(birdsMesh);
-        astroEnvLinks.birdsUniforms = birdsUniforms;
-        astroEnvLinks.birdsMesh = birdsMesh;
       }
 
       scene.add(env);
@@ -8975,7 +8911,6 @@
         if (astroEnvLinks.mistUniforms) astroEnvLinks.mistUniforms.uTime.value = tSec;
         if (astroEnvLinks.godRayUniforms) astroEnvLinks.godRayUniforms.uTime.value = tSec;
         if (astroEnvLinks.motesUniforms) astroEnvLinks.motesUniforms.uTime.value = tSec;
-        if (astroEnvLinks.birdsUniforms) astroEnvLinks.birdsUniforms.uTime.value = tSec;
 
         renderer.render(scene, camera);
 
